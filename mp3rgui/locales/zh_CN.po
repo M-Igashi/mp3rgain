@@ -1,0 +1,808 @@
+# Translators:
+# xmlans (https://github.com/xmlans)
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: mp3rgui\n"
+"Report-Msgid-Bugs-To: https://github.com/M-Igashi/mp3rgain/issues\n"
+"POT-Creation-Date: 2026-11-03 08:45+0000\n"
+"PO-Revision-Date: 2026-11-29 23:30+0000\n"
+"Last-Translator: xmlans\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/app.rs:46
+msgid "Analyzing..."
+msgstr "分析中..."
+
+#: src/app.rs:47
+msgid "OK"
+msgstr "OK"
+
+#: src/app.rs:48
+msgid "Applying..."
+msgstr "应用中..."
+
+#: src/app.rs:49
+msgid "Undoing..."
+msgstr "撤销中..."
+
+#: src/app.rs:50
+msgid "Done"
+msgstr "完成"
+
+#: src/app.rs:51
+msgid "Done (from tags)"
+msgstr "完成（来自标签）"
+
+#: src/app.rs:52
+msgid "Done ({n} frames unparsed)"
+msgstr "完成（{n} 帧未能解析）"
+
+#: src/app.rs:53
+msgid "Nothing to undo"
+msgstr "没有可撤销的更改"
+
+#: src/app.rs:61
+msgid "Dry run: {} steps (capped)"
+msgstr "试运行：{} 步（已限幅）"
+
+#: src/app.rs:63
+msgid "Dry run: {} steps"
+msgstr "试运行：{} 步"
+
+#: src/app.rs:66
+msgid "Error"
+msgstr "错误"
+
+#: src/app.rs:870
+msgid "{} file(s) queued, will be added when processing finishes"
+msgstr "{} 个文件已排队，处理完成后添加"
+
+#: src/app.rs:913
+msgid "Added {} file(s), {} duplicate(s) skipped"
+msgstr "已添加 {} 个文件，跳过 {} 个重复项"
+
+#: src/app.rs:915
+msgid "Added {} file(s)"
+msgstr "已添加 {} 个文件"
+
+#: src/app.rs:1039
+msgid "Cancelling..."
+msgstr "取消中..."
+
+#: src/app.rs:1049
+msgid "Could not open file location: {}"
+msgstr "无法打开文件所在位置：{}"
+
+#: src/app.rs:1135
+msgid "Analyzing {} file(s) without stored tags..."
+msgstr "正在分析 {} 个没有已存储标签的文件..."
+
+#: src/app.rs:1190
+msgid "No track gain values — run Track Analysis first"
+msgstr "没有音轨增益值，请先运行“音轨分析”"
+
+#: src/app.rs:1420
+msgid "Channel gain only applies to MP3 — selection had no eligible files"
+msgstr "声道增益仅适用于 MP3，所选内容中没有符合条件的文件"
+
+#: src/app.rs:1489
+msgid "Analyzing {} file(s) without consistent stored album tags..."
+msgstr "正在分析 {} 个没有一致专辑标签的文件..."
+
+#: src/app.rs:1576
+msgid "No album gain values — run Album Analysis first"
+msgstr "没有专辑增益值，请先运行“专辑分析”"
+
+#: src/app.rs:1605
+msgid "Analyzing tracks..."
+msgstr "正在分析音轨..."
+
+#: src/app.rs:1606
+msgid "Analyzing album..."
+msgstr "正在分析专辑..."
+
+#: src/app.rs:1607
+msgid "Applying track gain..."
+msgstr "正在应用音轨增益..."
+
+#: src/app.rs:1608
+msgid "Applying album gain..."
+msgstr "正在应用专辑增益..."
+
+#: src/app.rs:1609
+msgid "Applying manual gain..."
+msgstr "正在应用手动增益..."
+
+#: src/app.rs:1610
+msgid "Applying channel gain..."
+msgstr "正在应用声道增益..."
+
+#: src/app.rs:1611
+msgid "Undoing gain changes..."
+msgstr "正在撤销增益更改..."
+
+#: src/app.rs:1612
+msgid "Checking stored tags..."
+msgstr "正在检查已存储的标签..."
+
+#: src/app.rs:1613
+msgid "Finding max amplitude..."
+msgstr "正在查找最大振幅..."
+
+#: src/app.rs:1614
+msgid "Deleting stored tags..."
+msgstr "正在删除已存储的标签..."
+
+#: src/app.rs:1615
+msgid "Reading existing ReplayGain values..."
+msgstr "正在读取现有的 ReplayGain 值..."
+
+#: src/app.rs:1721
+msgid "Album analysis failed: {}"
+msgstr "专辑分析失败：{}"
+
+#: src/app.rs:1811
+msgid "Cancelled"
+msgstr "已取消"
+
+#: src/i18n.rs:60
+msgctxt "language name"
+msgid "English"
+msgstr "简体中文"
+
+#: src/i18n.rs:105 src/ui/menu.rs:66
+msgid "Add Files..."
+msgstr "添加文件..."
+
+#: src/i18n.rs:136 src/i18n.rs:140 src/ui/menu.rs:18
+msgid "System default"
+msgstr "跟随系统"
+
+#: src/ui/menu.rs:16
+msgid "Language"
+msgstr "语言"
+
+#: src/ui/menu.rs:51
+msgid "Help"
+msgstr "帮助"
+
+#: src/ui/menu.rs:52 src/ui/mod.rs:26
+msgid "About mp3rgui"
+msgstr "关于 mp3rgui"
+
+#: src/ui/menu.rs:57
+msgid "Bake'n Deck for DJs"
+msgstr "面向 DJ 的 Bake'n Deck"
+
+#: src/ui/menu.rs:65
+msgid "File"
+msgstr "文件"
+
+#: src/ui/menu.rs:70
+msgid "Add Folder..."
+msgstr "添加文件夹..."
+
+#: src/ui/menu.rs:74
+msgid "Add Folder (with subfolders)..."
+msgstr "添加文件夹（含子文件夹）..."
+
+#: src/ui/menu.rs:79
+msgid "Clear File List"
+msgstr "清空文件列表"
+
+#: src/ui/menu.rs:84 src/ui/status.rs:14
+msgid "Exit"
+msgstr "退出"
+
+#: src/ui/menu.rs:91
+msgid "Analysis"
+msgstr "分析"
+
+#: src/ui/menu.rs:93 src/ui/toolbar.rs:24
+msgid "Track Analysis"
+msgstr "音轨分析"
+
+#: src/ui/menu.rs:97 src/ui/toolbar.rs:27
+msgid "Album Analysis"
+msgstr "专辑分析"
+
+#: src/ui/menu.rs:101
+msgid "Find Max Amplitude"
+msgstr "查找最大振幅"
+
+#: src/ui/menu.rs:106
+msgid "Check Stored Tags"
+msgstr "检查已存储的标签"
+
+#: src/ui/menu.rs:115
+msgid "Modify Gain"
+msgstr "修改增益"
+
+#: src/ui/menu.rs:117
+msgid "Apply Track Gain"
+msgstr "应用音轨增益"
+
+#: src/ui/menu.rs:121
+msgid "Apply Album Gain"
+msgstr "应用专辑增益"
+
+#: src/ui/menu.rs:125
+msgid "Apply Manual Gain..."
+msgstr "应用手动增益..."
+
+#: src/ui/menu.rs:129
+msgid "Apply Channel Gain (MP3)..."
+msgstr "应用声道增益（MP3）..."
+
+#: src/ui/menu.rs:135
+msgid "Undo All"
+msgstr "全部撤销"
+
+#: src/ui/menu.rs:137
+msgid "Undo Selected"
+msgstr "撤销所选"
+
+#: src/ui/menu.rs:144
+msgid "Delete Stored Tags (All)..."
+msgstr "删除已存储的标签（全部）..."
+
+#: src/ui/menu.rs:146
+msgid "Delete Stored Tags (Selected)..."
+msgstr "删除已存储的标签（所选）..."
+
+#: src/ui/options.rs:13
+msgid "Options:"
+msgstr "选项："
+
+#: src/ui/options.rs:17
+msgid "Prevent clipping"
+msgstr "防止削波"
+
+#: src/ui/options.rs:20
+msgid "Cap the applied gain at the available headroom so the output cannot clip. Equivalent to the CLI's -k flag."
+msgstr "把应用的增益限制在可用余量以内，使输出不会削波。相当于命令行的 -k 参数。"
+
+#: src/ui/options.rs:26
+msgid "Preserve mtime"
+msgstr "保留修改时间"
+
+#: src/ui/options.rs:29
+msgid "Restore the file's last-modified timestamp after writing so it doesn't jump to the top of playlists sorted by date. CLI -p."
+msgstr "写入后恢复文件的最后修改时间，避免它在按日期排序的播放列表里跳到最前面。命令行 -p。"
+
+#: src/ui/options.rs:34
+msgid "Wrap mode"
+msgstr "回绕模式"
+
+#: src/ui/options.rs:36
+msgid "Allow gain values to wrap around 0–255 instead of saturating. Disables the clipping check. CLI -w. Rarely useful — leave off."
+msgstr "允许增益值在 0–255 之间回绕，而不是在边界处截止。会关闭削波检查。命令行 -w。很少用得上，建议保持关闭。"
+
+#: src/ui/options.rs:41
+msgid "MP3 tags:"
+msgstr "MP3 标签："
+
+#: src/ui/options.rs:45 src/ui/options.rs:53
+msgid "ReplayGain in ID3v2"
+msgstr "ReplayGain 存于 ID3v2"
+
+#: src/ui/options.rs:46 src/ui/options.rs:60
+msgid "All in APEv2"
+msgstr "全部存于 APEv2"
+
+#: src/ui/options.rs:47 src/ui/options.rs:65
+msgid "All in ID3v2"
+msgstr "全部存于 ID3v2"
+
+#: src/ui/options.rs:56
+msgid "Default. REPLAYGAIN_* in ID3v2 TXXX where players look, MP3GAIN_UNDO / MINMAX in APEv2 where mp3gain looks."
+msgstr "默认。REPLAYGAIN_* 写入播放器读取的 ID3v2 TXXX，MP3GAIN_UNDO / MINMAX 写入 mp3gain 读取的 APEv2。"
+
+#: src/ui/options.rs:62
+msgid "Byte-for-byte mp3gain behaviour. ReplayGain-aware players will not find the values. CLI -s a."
+msgstr "与 mp3gain 的行为逐字节一致。支持 ReplayGain 的播放器将读不到这些值。命令行 -s a。"
+
+#: src/ui/options.rs:67
+msgid "Undo and ReplayGain both in ID3v2 TXXX frames. CLI -s i."
+msgstr "撤销信息和 ReplayGain 都写入 ID3v2 TXXX 帧。命令行 -s i。"
+
+#: src/ui/options.rs:75
+msgid "Dry run"
+msgstr "试运行"
+
+#: src/ui/options.rs:77
+msgid "Preview Apply Track / Album Gain without modifying any file. The Status column shows the steps that would be applied. CLI -n."
+msgstr "预览“应用音轨 / 专辑增益”的结果，不修改任何文件。“状态”列会显示将要应用的步数。命令行 -n。"
+
+#: src/ui/options.rs:88
+msgid "Use stored tags"
+msgstr "使用已存储的标签"
+
+#: src/ui/options.rs:91
+msgid "Apply Track / Album Gain from stored REPLAYGAIN_* tags instead of re-analyzing; only files without usable tags are rescanned. Album Gain reuses tags only when every file in the album carries a consistent set; any gap rescans the whole album. CLI -s R. RG 1.0 mode only."
+msgstr "根据已存储的 REPLAYGAIN_* 标签应用音轨 / 专辑增益，而不重新分析；只有没有可用标签的文件才会重新扫描。专辑增益只有在专辑内每个文件都带有一致的标签时才会复用；只要有一处缺失，就会重新扫描整张专辑。命令行 -s R。仅限 RG 1.0 模式。"
+
+#. What one album is, for Album Analysis / Apply Album Gain.
+#. The CLI's --album-by, in the same three units (issue #338).
+#: src/ui/options.rs:102
+msgid "Album:"
+msgstr "专辑："
+
+#: src/ui/options.rs:106
+msgid "Per folder"
+msgstr "按文件夹"
+
+#: src/ui/options.rs:109
+msgid "Each folder is its own album. A release whose discs live in subfolders gets one album gain per disc, so use By tags for those. CLI --album-by=dir."
+msgstr "每个文件夹算作一张专辑。分碟存放在子文件夹里的专辑会每张碟各得一个专辑增益，这种情况请用“按标签”。命令行 --album-by=dir。"
+
+#: src/ui/options.rs:113
+msgid "By tags"
+msgstr "按标签"
+
+#: src/ui/options.rs:115
+msgid "One album per release, read from ALBUMARTIST / ALBUM (and MUSICBRAINZ_ALBUMID when present), so discs in subfolders share one album gain. Files with no ALBUM tag fall back to their own folder. CLI --album-by=tag."
+msgstr "每个发行版算作一张专辑，依据 ALBUMARTIST / ALBUM（以及存在时的 MUSICBRAINZ_ALBUMID）判断，所以放在子文件夹里的各张碟共用一个专辑增益。没有 ALBUM 标签的文件按所在文件夹归组。命令行 --album-by=tag。"
+
+#: src/ui/options.rs:123
+msgid "Single album"
+msgstr "单张专辑"
+
+#: src/ui/options.rs:126
+msgid "Treat every loaded file as one album, ignoring folders. Select rows first to group just those, which is how to handle a release that has no usable tags. CLI -a."
+msgstr "把所有已加载的文件当作一张专辑，忽略文件夹。先选中若干行可以只把它们归为一组，没有可用标签的专辑就这样处理。命令行 -a。"
+
+#: src/ui/options.rs:131
+msgid "Filename only"
+msgstr "仅显示文件名"
+
+#: src/ui/options.rs:133
+msgid "Show only the file name in the Path/File column instead of the full path. The full path is still shown on hover."
+msgstr "在“路径/文件”列中只显示文件名，不显示完整路径。鼠标悬停时仍会显示完整路径。"
+
+#. Loudness measurement mode (issue #272). Switching modes
+#. invalidates cached analysis results — RG1 and BS.1770
+#. numbers live on different scales.
+#: src/ui/options.rs:142
+msgid "Analysis:"
+msgstr "分析："
+
+#: src/ui/options.rs:144
+msgid "RG 1.0"
+msgstr "RG 1.0"
+
+#: src/ui/options.rs:145
+msgid "ReplayGain 1.0 (default): mp3gain-compatible values, 89 dB reference. Keeps re-scans consistent with libraries normalized by mp3gain."
+msgstr "ReplayGain 1.0（默认）：与 mp3gain 兼容的数值，参考电平 89 dB。重新扫描的结果与用 mp3gain 标准化过的曲库保持一致。"
+
+#: src/ui/options.rs:148
+msgid "RG 2.0"
+msgstr "RG 2.0"
+
+#: src/ui/options.rs:150
+msgid "ReplayGain 2.0: BS.1770 integrated loudness, -18 LUFS reference (same perceived level as 89 dB). CLI --rg2."
+msgstr "ReplayGain 2.0：BS.1770 综合响度，参考电平 -18 LUFS（听感上与 89 dB 相同）。命令行 --rg2。"
+
+#: src/ui/options.rs:154
+msgid "R128"
+msgstr "R128"
+
+#: src/ui/options.rs:155
+msgid "EBU R128: BS.1770 integrated loudness, -23 LUFS broadcast target. CLI --r128."
+msgstr "EBU R128：BS.1770 综合响度，广播目标 -23 LUFS。命令行 --r128。"
+
+#: src/ui/status.rs:6
+msgid "Progress:"
+msgstr "进度："
+
+#: src/ui/status.rs:26
+msgid "No files loaded"
+msgstr "未加载文件"
+
+#: src/ui/status.rs:28
+msgid "1 file"
+msgstr "1 个文件"
+
+#: src/ui/status.rs:30
+msgid "{} files"
+msgstr "{} 个文件"
+
+#: src/ui/table.rs:12
+msgid "none"
+msgstr "无"
+
+#: src/ui/table.rs:13
+msgid "No stored tags found ({} container)"
+msgstr "未找到已存储的标签（{} 容器）"
+
+#: src/ui/table.rs:20
+msgid "Container: {}"
+msgstr "容器：{}"
+
+#: src/ui/table.rs:51
+msgid "{name}: {value}"
+msgstr "{name}：{value}"
+
+#: src/ui/table.rs:81
+msgid "Click to sort"
+msgstr "点击排序"
+
+#: src/ui/table.rs:96
+msgid "Volume (LUFS)"
+msgstr "音量 (LUFS)"
+
+#: src/ui/table.rs:96
+msgid "Album (LUFS)"
+msgstr "专辑 (LUFS)"
+
+#: src/ui/table.rs:98
+msgid "Volume"
+msgstr "音量"
+
+#: src/ui/table.rs:98
+msgid "Album Vol"
+msgstr "专辑音量"
+
+#: src/ui/table.rs:101
+msgid "Track Analysis: BS.1770 integrated loudness in LUFS. Find Max Amplitude: available headroom in dB before clipping. Click to sort."
+msgstr "音轨分析：以 LUFS 表示的 BS.1770 综合响度。查找最大振幅：削波前可用的余量（dB）。点击排序。"
+
+#: src/ui/table.rs:106
+msgid "Track Analysis: current loudness relative to ReplayGain reference (89 dB). Find Max Amplitude: available headroom in dB before clipping. Click to sort."
+msgstr "音轨分析：当前响度相对于 ReplayGain 参考电平（89 dB）的差值。查找最大振幅：削波前可用的余量（dB）。点击排序。"
+
+#: src/ui/table.rs:140
+msgid "Path/File"
+msgstr "路径/文件"
+
+#: src/ui/table.rs:146
+msgid "Clip"
+msgstr "削波"
+
+#: src/ui/table.rs:149 src/ui/toolbar.rs:36
+msgid "Track Gain"
+msgstr "音轨增益"
+
+#: src/ui/table.rs:152
+msgid "Clip(T)"
+msgstr "削波 (T)"
+
+#: src/ui/table.rs:158 src/ui/toolbar.rs:39
+msgid "Album Gain"
+msgstr "专辑增益"
+
+#: src/ui/table.rs:161
+msgid "Clip(A)"
+msgstr "削波 (A)"
+
+#: src/ui/table.rs:164
+msgid "Stored RG"
+msgstr "已存储 RG"
+
+#: src/ui/table.rs:165
+msgid "Existing ReplayGain/undo tags read from the file. Run Analysis > Check Stored Tags to populate. Hover a cell for full tag details."
+msgstr "从文件读取的现有 ReplayGain / 撤销标签。运行“分析 > 检查已存储的标签”来填充。鼠标悬停在单元格上可查看完整的标签详情。"
+
+#: src/ui/table.rs:174
+msgid "Bitrate"
+msgstr "码率"
+
+#: src/ui/table.rs:176
+msgid "Average bitrate, read when files are added. Click to sort."
+msgstr "平均码率，在添加文件时读取。点击排序。"
+
+#: src/ui/table.rs:183
+msgid "CBR/VBR"
+msgstr "CBR/VBR"
+
+#: src/ui/table.rs:186
+msgid "MP3 only: CBR when every frame has the same bitrate, VBR otherwise. AAC frames vary in size whatever the encoder setting, so M4A rows stay empty. Click to sort."
+msgstr "仅限 MP3：所有帧码率相同时为 CBR，否则为 VBR。无论编码器如何设置，AAC 帧的大小都不固定，所以 M4A 行留空。点击排序。"
+
+#: src/ui/table.rs:193
+msgid "Status"
+msgstr "状态"
+
+#: src/ui/table.rs:244
+msgid "Open file location"
+msgstr "打开文件所在位置"
+
+#: src/ui/table.rs:258 src/ui/table.rs:273 src/ui/table.rs:300
+msgid "Y"
+msgstr "是"
+
+#: src/ui/table.rs:268 src/ui/table.rs:288
+msgid "{} dB"
+msgstr "{} dB"
+
+#: src/ui/table.rs:294
+msgid "Album: {}"
+msgstr "专辑：{}"
+
+#: src/ui/table.rs:308
+msgid "{} kbps"
+msgstr "{} kbps"
+
+#: src/ui/table.rs:313
+msgid "CBR"
+msgstr "CBR"
+
+#: src/ui/table.rs:314
+msgid "VBR"
+msgstr "VBR"
+
+#: src/ui/table.rs:323
+msgid "These AAC frames could not be parsed and kept their original gain, which can be heard as clicks. Undo restores the file. Please report it at https://github.com/M-Igashi/mp3rgain/issues"
+msgstr "这些 AAC 帧无法解析，保留了原来的增益，播放时可能听到咔哒声。撤销可以恢复文件。请到 https://github.com/M-Igashi/mp3rgain/issues 报告此问题"
+
+#: src/ui/toolbar.rs:11
+msgid "Add Files"
+msgstr "添加文件"
+
+#: src/ui/toolbar.rs:15
+msgid "Add Folder"
+msgstr "添加文件夹"
+
+#: src/ui/toolbar.rs:50
+msgid "Remove"
+msgstr "移除"
+
+#: src/ui/toolbar.rs:57
+msgid "Clear All"
+msgstr "全部清空"
+
+#: src/ui/toolbar.rs:66 src/ui/mod.rs:71
+msgid "Cancel"
+msgstr "取消"
+
+#. Target volume. Stored on the 89 dB scale and shown on the
+#. selected mode's scale, so one offset carries across modes:
+#. 95 dB in RG 1.0 is -12 LUFS in RG 2.0 (issues #272, #364).
+#: src/ui/toolbar.rs:76
+msgid "Target:"
+msgstr "目标："
+
+#: src/ui/toolbar.rs:88
+msgid "Level to normalize to. One setting shared by all analysis modes as an offset from the reference: 95 dB in RG 1.0 is -12 LUFS in RG 2.0 and -17 LUFS in R128. Equivalent to the CLI's -d."
+msgstr "标准化的目标电平。所有分析模式共用这一设置，以相对参考电平的偏移量表示：RG 1.0 中的 95 dB 相当于 RG 2.0 中的 -12 LUFS 和 R128 中的 -17 LUFS。相当于命令行的 -d。"
+
+#: src/ui/mod.rs:32
+msgid "mp3rgui {}"
+msgstr "mp3rgui {}"
+
+#: src/ui/mod.rs:34
+msgid "Lossless MP3 and AAC volume normalizer using ReplayGain"
+msgstr "基于 ReplayGain 的 MP3 和 AAC 无损音量标准化工具"
+
+#: src/ui/mod.rs:38
+msgid "{} License"
+msgstr "{} 许可证"
+
+#: src/ui/mod.rs:101
+msgid "Apply channel gain"
+msgstr "应用声道增益"
+
+#: src/ui/mod.rs:103 src/ui/mod.rs:155
+msgid "Apply"
+msgstr "应用"
+
+#: src/ui/mod.rs:106
+msgid "Target: {} file(s) (MP3 only)"
+msgstr "目标：{} 个文件（仅限 MP3）"
+
+#: src/ui/mod.rs:109
+msgid "Channel:"
+msgstr "声道："
+
+#: src/ui/mod.rs:113
+msgid "Left"
+msgstr "左"
+
+#: src/ui/mod.rs:118
+msgid "Right"
+msgstr "右"
+
+#: src/ui/mod.rs:122 src/ui/mod.rs:161
+msgid "Steps:"
+msgstr "步数："
+
+#: src/ui/mod.rs:129 src/ui/mod.rs:168
+msgid "= {} dB"
+msgstr "= {} dB"
+
+#: src/ui/mod.rs:132
+msgid "Stereo / Dual Channel MP3s only. Mono and joint stereo files are refused."
+msgstr "仅限立体声 / 双声道 MP3。单声道和联合立体声文件会被拒绝。"
+
+#: src/ui/mod.rs:153
+msgid "Apply manual gain"
+msgstr "应用手动增益"
+
+#: src/ui/mod.rs:158
+msgid "Target: {} file(s)"
+msgstr "目标：{} 个文件"
+
+#: src/ui/mod.rs:170
+msgid "1 step ≈ 1.5 dB. Negative values lower the volume."
+msgstr "1 步 ≈ 1.5 dB。负值会降低音量。"
+
+#: src/ui/mod.rs:188
+msgid "Delete stored tags"
+msgstr "删除已存储的标签"
+
+#: src/ui/mod.rs:190
+msgid "Delete"
+msgstr "删除"
+
+#: src/ui/mod.rs:194
+msgid "Delete stored ReplayGain / undo tags from {} file(s)?"
+msgstr "要从 {} 个文件中删除已存储的 ReplayGain / 撤销标签吗？"
+
+#: src/ui/mod.rs:197
+msgid "This cannot be undone."
+msgstr "此操作无法撤销。"
+
+#: src/ui/mod.rs:234
+msgid "Audio files"
+msgstr "音频文件"
+
+#: src/ui/mod.rs:273
+msgid "Drag and drop MP3 files here, or use the toolbar buttons to add files"
+msgstr "把 MP3 文件拖放到这里，或使用工具栏按钮添加文件"
+
+#: src/worker.rs:288
+msgid "Analyzed {} file(s), {} error(s)"
+msgstr "已分析 {} 个文件，{} 个错误"
+
+#: src/worker.rs:290
+msgid "Analyzed {} file(s)"
+msgstr "已分析 {} 个文件"
+
+#: src/worker.rs:577
+msgid "Gain applied, but MP3GAIN_ALBUM_MINMAX was not written: {e}"
+msgstr "增益已应用，但未能写入 MP3GAIN_ALBUM_MINMAX：{e}"
+
+#: src/worker.rs:677
+msgid "Undone {} file(s)"
+msgstr "已撤销 {} 个文件"
+
+#: src/worker.rs:679
+msgid "Undone {} file(s), {} had no changes to undo"
+msgstr "已撤销 {} 个文件，{} 个没有可撤销的更改"
+
+#: src/worker.rs:683
+msgid "Undone {} file(s), {} error(s)"
+msgstr "已撤销 {} 个文件，{} 个错误"
+
+#: src/worker.rs:685
+msgid "Undone {} file(s), {} had no changes to undo, {} error(s)"
+msgstr "已撤销 {} 个文件，{} 个没有可撤销的更改，{} 个错误"
+
+#: src/worker.rs:763
+msgid "Deleted stored tags from {} file(s), {} error(s)"
+msgstr "已删除 {} 个文件的已存储标签，{} 个错误"
+
+#: src/worker.rs:768
+msgid "Deleted stored tags from {} file(s)"
+msgstr "已删除 {} 个文件的已存储标签"
+
+#: src/worker.rs:834
+msgid "Max amplitude scanned on {} file(s), {} error(s)"
+msgstr "已扫描 {} 个文件的最大振幅，{} 个错误"
+
+#: src/worker.rs:839
+msgid "Max amplitude scanned on {} file(s)"
+msgstr "已扫描 {} 个文件的最大振幅"
+
+#: src/worker.rs:893
+msgid "Checked stored tags for {} file(s)"
+msgstr "已检查 {} 个文件的已存储标签"
+
+#: src/worker.rs:1005
+msgid "Applied track gain on {} file(s)"
+msgstr "已对 {} 个文件应用音轨增益"
+
+#: src/worker.rs:1008
+msgid "Applied track gain on {} file(s), {} error(s)"
+msgstr "已对 {} 个文件应用音轨增益，{} 个错误"
+
+#: src/worker.rs:1013
+msgid "Dry-ran track gain on {} file(s)"
+msgstr "已对 {} 个文件试运行音轨增益"
+
+#: src/worker.rs:1016
+msgid "Dry-ran track gain on {} file(s), {} error(s)"
+msgstr "已对 {} 个文件试运行音轨增益，{} 个错误"
+
+#: src/worker.rs:1021
+msgid "Applied manual gain on {} file(s)"
+msgstr "已对 {} 个文件应用手动增益"
+
+#: src/worker.rs:1024
+msgid "Applied manual gain on {} file(s), {} error(s)"
+msgstr "已对 {} 个文件应用手动增益，{} 个错误"
+
+#: src/worker.rs:1029
+msgid "Dry-ran manual gain on {} file(s)"
+msgstr "已对 {} 个文件试运行手动增益"
+
+#: src/worker.rs:1032
+msgid "Dry-ran manual gain on {} file(s), {} error(s)"
+msgstr "已对 {} 个文件试运行手动增益，{} 个错误"
+
+#: src/worker.rs:1037
+msgid "Applied channel gain on {} file(s)"
+msgstr "已对 {} 个文件应用声道增益"
+
+#: src/worker.rs:1040
+msgid "Applied channel gain on {} file(s), {} error(s)"
+msgstr "已对 {} 个文件应用声道增益，{} 个错误"
+
+#: src/worker.rs:1045
+msgid "Dry-ran channel gain on {} file(s)"
+msgstr "已对 {} 个文件试运行声道增益"
+
+#: src/worker.rs:1048
+msgid "Dry-ran channel gain on {} file(s), {} error(s)"
+msgstr "已对 {} 个文件试运行声道增益，{} 个错误"
+
+#: src/worker.rs:1053
+msgid "Applied album gain on {} file(s)"
+msgstr "已对 {} 个文件应用专辑增益"
+
+#: src/worker.rs:1056
+msgid "Applied album gain on {} file(s), {} error(s)"
+msgstr "已对 {} 个文件应用专辑增益，{} 个错误"
+
+#: src/worker.rs:1061
+msgid "Dry-ran album gain on {} file(s)"
+msgstr "已对 {} 个文件试运行专辑增益"
+
+#: src/worker.rs:1064
+msgid "Dry-ran album gain on {} file(s), {} error(s)"
+msgstr "已对 {} 个文件试运行专辑增益，{} 个错误"
+
+#: src/worker.rs:1084
+msgid "Album analysis complete ({} tracks)"
+msgstr "专辑分析完成（{} 首音轨）"
+
+#: src/worker.rs:1086
+msgid "Album analysis complete ({} tracks); {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "专辑分析完成（{} 首音轨）；{} 张专辑包含不止一个发行版（艺人和专辑标签相同）。将鼠标悬停在“专辑增益”上可查看分组。"
+
+#: src/worker.rs:1092
+msgid "Album analysis complete ({} tracks, {} skipped)"
+msgstr "专辑分析完成（{} 首音轨，跳过 {} 首）"
+
+#: src/worker.rs:1097
+msgid "Album analysis complete ({} tracks, {} skipped); {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "专辑分析完成（{} 首音轨，跳过 {} 首）；{} 张专辑包含不止一个发行版（艺人和专辑标签相同）。将鼠标悬停在“专辑增益”上可查看分组。"
+
+#: src/worker.rs:1104
+msgid "Album analysis complete ({} albums, {} tracks)"
+msgstr "专辑分析完成（{} 张专辑，{} 首音轨）"
+
+#: src/worker.rs:1109
+msgid "Album analysis complete ({} albums, {} tracks); {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "专辑分析完成（{} 张专辑，{} 首音轨）；{} 张专辑包含不止一个发行版（艺人和专辑标签相同）。将鼠标悬停在“专辑增益”上可查看分组。"
+
+#: src/worker.rs:1116
+msgid "Album analysis complete ({} albums, {} tracks, {} skipped)"
+msgstr "专辑分析完成（{} 张专辑，{} 首音轨，跳过 {} 首）"
+
+#: src/worker.rs:1122
+msgid "Album analysis complete ({} albums, {} tracks, {} skipped); {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "专辑分析完成（{} 张专辑，{} 首音轨，跳过 {} 首）；{} 张专辑包含不止一个发行版（艺人和专辑标签相同）。将鼠标悬停在“专辑增益”上可查看分组。"
+
+#: src/worker.rs:1131
+msgid "Album analysis: {} tracks analyzed, {} skipped, {} album(s) failed"
+msgstr "专辑分析：已分析 {} 首音轨，跳过 {} 首，{} 张专辑失败"
+
+#: src/worker.rs:1137
+msgid "Album analysis: {} tracks analyzed, {} skipped, {} album(s) failed; {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "专辑分析：已分析 {} 首音轨，跳过 {} 首，{} 张专辑失败；{} 张专辑包含不止一个发行版（艺人和专辑标签相同）。将鼠标悬停在“专辑增益”上可查看分组。"
