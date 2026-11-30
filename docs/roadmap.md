@@ -12,7 +12,7 @@ What ships today:
 - Tags-only mode, album grouping by directory, release tags, or depth, reuse of stored tags (`-s R`)
 - Parallel processing across and within files, JSON and TSV output
 - An audio hash (`--audio-hash`) that tags, the container, and gain changes leave alone, for finding copies of one encode
-- GUI (mp3rgui) for macOS, Windows, and Linux, in English, Brazilian Portuguese, German, Indonesian, Italian, Japanese, and Turkish
+- GUI (mp3rgui) for macOS, Windows, and Linux, in English, Brazilian Portuguese, German, Indonesian, Italian, Japanese, Simplified Chinese, Spanish, and Turkish
 - A documented library API on crates.io and docs.rs
 - Distribution through crates.io, Homebrew, winget, .deb with an apt repository, Ubuntu PPA (deprecated, updated until 2026-12-31), AUR (GUI), MacPorts, pkgx, Termux (TUR), a Nix flake, and a GHCR Docker image
 
@@ -39,7 +39,8 @@ What ships today:
 
 ## Unreleased
 
-Nothing yet.
+- mp3rgui translations: Spanish (@agamora123) and Simplified Chinese (@xmlans) (#440, #508, #509)
+- mp3rgui: the System default language finds the Simplified Chinese catalogue on macOS, which reports the language with its script (`zh-Hans-CN`); `zh-Hant` maps to `zh_TW`, ready for a Traditional Chinese one (#440)
 
 ## Release history
 
