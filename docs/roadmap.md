@@ -1,6 +1,6 @@
 # mp3rgain Roadmap
 
-## Current status: v3.17.2 (2026-11-26)
+## Current status: v3.18.0 (2026-11-30)
 
 mp3rgain is a ReplayGain tool in the mp3gain lineage. It analyses loudness, writes standard `REPLAYGAIN_*` tags, and can bake the correction into the bitstream losslessly. For MP3 it is a modern drop-in replacement for mp3gain. For AAC it is the only actively maintained command-line tool that does this: aacgain's last release was 2.0.0 in 2019 and its last commit was in 2022, and foobar2000, the reference-grade ReplayGain suite, offers a comparable scalefactor-based AAC rewrite ("Apply ReplayGain to file content") but only as a Windows GUI with no undo.
 
@@ -39,12 +39,18 @@ What ships today:
 
 ## Unreleased
 
-- mp3rgui translations: Spanish (@agamora123) and Simplified Chinese (@xmlans) (#440, #508, #509)
-- mp3rgui: the System default language finds the Simplified Chinese catalogue on macOS, which reports the language with its script (`zh-Hans-CN`); `zh-Hant` maps to `zh_TW`, ready for a Traditional Chinese one (#440)
+Nothing yet.
 
 ## Release history
 
 One line per change. The [release notes](https://github.com/M-Igashi/mp3rgain/releases) and the linked issues have the details.
+
+### v3.18.0 - mp3rgui in Spanish & Simplified Chinese
+
+mp3rgui gains two languages; the CLI, the analysis, and the applied gains are unchanged.
+
+- mp3rgui translations: Spanish (@agamora123) and Simplified Chinese (@xmlans) (#440, #508, #509)
+- mp3rgui: the System default language finds the Simplified Chinese catalogue on macOS, which reports the language with its script (`zh-Hans-CN`); `zh-Hant` maps to `zh_TW`, ready for a Traditional Chinese one (#440)
 
 ### v3.17.2 - The Audio Hash as a Library Feature
 
