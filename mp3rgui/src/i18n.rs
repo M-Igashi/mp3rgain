@@ -40,10 +40,20 @@ fn system_locale() -> Option<String> {
     sys_locale::get_locale().map(|raw| gettext_code(&raw))
 }
 
-/// `pt-BR` and `pt_BR.UTF-8` both become `pt_BR`.
+/// `pt-BR` and `pt_BR.UTF-8` both become `pt_BR`. macOS names Chinese by
+/// script (`zh-Hans-CN`, `zh-Hant-TW`), which gettext spells `zh_CN` and
+/// `zh_TW`.
 pub fn gettext_code(raw: &str) -> String {
-    let code = raw.split(['.', '@']).next().unwrap_or(raw);
-    code.replace('-', "_")
+    let code = raw
+        .split(['.', '@'])
+        .next()
+        .unwrap_or(raw)
+        .replace('-', "_");
+    match code.get(..7).map(str::to_ascii_lowercase).as_deref() {
+        Some("zh_hans") => "zh_CN".to_string(),
+        Some("zh_hant") => "zh_TW".to_string(),
+        _ => code,
+    }
 }
 
 /// msgid of the Language menu's own-name entry. Each catalogue translates
@@ -76,7 +86,20 @@ mod tests {
         assert_eq!(gettext_code("pt_BR.UTF-8"), "pt_BR");
         assert_eq!(gettext_code("en-US"), "en_US");
         assert_eq!(gettext_code("zh-CN"), "zh_CN");
+        assert_eq!(gettext_code("zh-Hans-CN"), "zh_CN");
+        assert_eq!(gettext_code("zh-Hans"), "zh_CN");
+        assert_eq!(gettext_code("zh-Hant-TW"), "zh_TW");
         assert_eq!(gettext_code("C"), "C");
+    }
+
+    /// macOS reports Simplified Chinese as `zh-Hans-CN`; the System default
+    /// setting must still find zh_CN.po.
+    #[test]
+    fn macos_chinese_locale_finds_the_catalogue() {
+        let _guard = locale_lock();
+        assert!(translators::set_locale(&gettext_code("zh-Hans-CN")));
+        assert_eq!(language_name_msgid(), "简体中文");
+        let _ = translators::set_locale("en");
     }
 
     /// Issue #452: a CJK UI language picks its own font group, any other
