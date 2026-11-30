@@ -23,6 +23,10 @@ updates:
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "rfd"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # sha2 0.11 needs Rust 1.88 and the MSRV is 1.85 (docs/design-decisions.md).
+      # #507 moved it to 0.11 before this entry existed.
+      - dependency-name: "sha2"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: github-actions
     directory: /
