@@ -365,7 +365,6 @@ msgstr "Álbum único"
 
 #: src/ui/options.rs:126
 msgid "Treat every loaded file as one album, ignoring folders. Select rows first to group just those, which is how to handle a release that has no usable tags. CLI -a."
-
 msgstr "Trata todos los archivos cargados como un solo álbum, ignorando las carpetas. Selecciona filas primero para agrupar solo esas, útil para lanzamientos sin etiquetas válidas. CLI -a."
 
 #: src/ui/options.rs:131
@@ -817,4 +816,3 @@ msgstr "Análisis de álbum: {} pistas analizadas, {} omitidas, {} álbum(es) fa
 #: src/worker.rs:1137
 msgid "Album analysis: {} tracks analyzed, {} skipped, {} album(s) failed; {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
 msgstr "Análisis de álbum: {} pistas analizadas, {} omitidas, {} álbum(es) fallidos; {} álbum(es) contienen más de un lanzamiento (misma etiqueta de artista y álbum). Pasa el ratón por Ganancia de álbum para ver la agrupación."
-
