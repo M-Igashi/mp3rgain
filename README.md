@@ -22,7 +22,7 @@ mp3rgain makes MP3 and AAC files play at the same loudness without re-encoding t
 - **mp3gain compatible**: mp3gain's flags, TSV output, and `MP3GAIN_UNDO` tag, so scripts and tools built around mp3gain keep working.
 - **Built for whole libraries**: recursive scans (`-R`), one album per folder or per release, parallel processing, JSON and TSV output.
 - **One binary**: no runtime or codecs to install. macOS (universal), Linux, and Windows, each on x86_64 and ARM64.
-- **GUI**: `mp3rgui`, a desktop app with drag and drop that follows the classic MP3Gain workflow, in seven languages.
+- **GUI**: `mp3rgui`, a desktop app with drag and drop that follows the classic MP3Gain workflow, in nine languages.
 - **Memory safe**: written in Rust with no `unsafe` blocks of its own, and none of the C code behind the published mp3gain and aacgain CVEs ([docs/security.md](docs/security.md)).
 
 > [!IMPORTANT]
