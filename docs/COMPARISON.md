@@ -158,6 +158,9 @@ winget install M-Igashi.mp3rgain
 # Debian 12+ / Ubuntu 22.04+, 26.04 included (apt repository, amd64 and arm64; key setup in the README)
 sudo apt install mp3rgain
 
+# Debian unstable (sid), from the Debian archive
+sudo apt install mp3rgain
+
 # Arch Linux (community-maintained AUR package)
 yay -S mp3rgain-bin
 

@@ -44,6 +44,7 @@ mp3rgain makes MP3 and AAC files play at the same loudness without re-encoding t
 | macOS (MacPorts) | `sudo port install mp3rgain` |
 | Windows (winget) | `winget install M-Igashi.mp3rgain` |
 | Debian 12+ / Ubuntu 22.04+ (apt, 26.04 included) | Add the [apt repository](#debian-and-ubuntu-apt-repository), then `sudo apt install mp3rgain` |
+| Debian unstable (sid), from the Debian archive | `sudo apt install mp3rgain` |
 | Arch Linux (AUR, third-party) | `yay -S mp3rgain-bin` |
 | Nix | `nix profile install github:M-Igashi/mp3rgain` |
 | pkgx (macOS / Linux) | `pkgx mp3rgain` |

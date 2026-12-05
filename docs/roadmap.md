@@ -23,7 +23,7 @@ What ships today:
 - [ ] Upgrade mp3rgui's egui/eframe stack, which retires the quick-xml audit ignores in `ci.yml` and would let right-to-left and complex scripts be translated
 - [ ] More mp3rgui translations, one `.po` file per language (#440); `pt_PT` is offered
 - [ ] Homebrew core formula (#8); today it is in the `M-Igashi/tap` tap
-- [ ] Official Debian archive package (#394, ITP [#1126519](https://bugs.debian.org/1126519)): `id3` and `mp3rgain` are packaged in `debcargo-conf` (merge requests [!1542](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1542) and [!1543](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1543)) and wait for a sponsor's upload; `indicatif` 0.18 is only in experimental, so the package builds against 0.17 for now
+- [ ] Official Debian archive package (#394, ITP [#1126519](https://bugs.debian.org/1126519)): `rust-mp3rgain` 3.17.2-1 and its new dependency `rust-id3` 1.17.4-1 are in unstable, so `sudo apt install mp3rgain` works on sid since 2026-12-05. Migration to testing waits on an `id3` unit test that assumes a little-endian host and fails on s390x; `indicatif` 0.18 is only in experimental, so the package builds against 0.17 for now
 - [ ] Fedora/RPM package
 - [ ] Flatpak package
 - [ ] FLAC support
