@@ -1,6 +1,6 @@
 # mp3rgain Roadmap
 
-## Current status: v3.18.0 (2026-11-30)
+## Current status: v3.19.0 (2026-12-09)
 
 mp3rgain is a ReplayGain tool in the mp3gain lineage. It analyses loudness, writes standard `REPLAYGAIN_*` tags, and can bake the correction into the bitstream losslessly. For MP3 it is a modern drop-in replacement for mp3gain. For AAC it is the only actively maintained command-line tool that does this: aacgain's last release was 2.0.0 in 2019 and its last commit was in 2022, and foobar2000, the reference-grade ReplayGain suite, offers a comparable scalefactor-based AAC rewrite ("Apply ReplayGain to file content") but only as a Windows GUI with no undo.
 
@@ -39,12 +39,19 @@ What ships today:
 
 ## Unreleased
 
-- mp3rgui translation: European Portuguese (@cfgnunes) (#440, #514)
-- Linux CLI for 32-bit ARM (ARMv7): `mp3rgain-<version>-linux-armv7.tar.gz` and the version-free `mp3rgain-linux-armv7.tar.gz`, a static musl binary (#513)
+Nothing yet.
 
 ## Release history
 
 One line per change. The [release notes](https://github.com/M-Igashi/mp3rgain/releases) and the linked issues have the details.
+
+### v3.19.0 - ARMv7 Linux CLI & mp3rgui in European Portuguese
+
+A new 32-bit ARM Linux build and a tenth GUI language; the analysis and the applied gains are unchanged.
+
+- mp3rgui translation: European Portuguese (@cfgnunes) (#440, #514)
+- Linux CLI for 32-bit ARM (ARMv7): `mp3rgain-<version>-linux-armv7.tar.gz` and the version-free `mp3rgain-linux-armv7.tar.gz`, a static musl binary (#513)
+- serde_json 1.0.157 for RUSTSEC-2026-0649, 0650, and 0659
 
 ### v3.18.0 - mp3rgui in Spanish & Simplified Chinese
 
