@@ -12,7 +12,7 @@ What ships today:
 - Tags-only mode, album grouping by directory, release tags, or depth, reuse of stored tags (`-s R`)
 - Parallel processing across and within files, JSON and TSV output
 - An audio hash (`--audio-hash`) that tags, the container, and gain changes leave alone, for finding copies of one encode
-- GUI (mp3rgui) for macOS, Windows, and Linux, in English, Brazilian Portuguese, German, Indonesian, Italian, Japanese, Simplified Chinese, Spanish, and Turkish
+- GUI (mp3rgui) for macOS, Windows, and Linux, in English, Brazilian Portuguese, European Portuguese, German, Indonesian, Italian, Japanese, Simplified Chinese, Spanish, and Turkish
 - A documented library API on crates.io and docs.rs
 - Distribution through crates.io, Homebrew, winget, .deb with an apt repository, Ubuntu PPA (deprecated, updated until 2026-12-31), AUR (GUI), MacPorts, pkgx, Termux (TUR), a Nix flake, and a GHCR Docker image
 
@@ -21,7 +21,7 @@ What ships today:
 - [ ] Renew the Developer ID certificate before 2027-02-01 (#355)
 - [ ] Retire the Ubuntu PPA after 2026-12-31, and decide whether to delete the two Launchpad PPAs
 - [ ] Upgrade mp3rgui's egui/eframe stack, which retires the quick-xml audit ignores in `ci.yml` and would let right-to-left and complex scripts be translated
-- [ ] More mp3rgui translations, one `.po` file per language (#440); `pt_PT` is offered
+- [ ] More mp3rgui translations, one `.po` file per language (#440)
 - [ ] Homebrew core formula (#8); today it is in the `M-Igashi/tap` tap
 - [ ] Official Debian archive package (#394, ITP [#1126519](https://bugs.debian.org/1126519)): `rust-mp3rgain` 3.17.2-1 and its new dependency `rust-id3` 1.17.4-1 are in unstable, so `sudo apt install mp3rgain` works on sid since 2026-12-05. Migration to testing waits on an `id3` unit test that assumes a little-endian host and fails on s390x; `indicatif` 0.18 is only in experimental, so the package builds against 0.17 for now
 - [ ] Fedora/RPM package
@@ -39,7 +39,7 @@ What ships today:
 
 ## Unreleased
 
-Nothing yet.
+- mp3rgui translation: European Portuguese (@cfgnunes) (#440, #514)
 
 ## Release history
 
