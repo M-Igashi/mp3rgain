@@ -104,6 +104,31 @@ jobs:
       - name: Build the library without audio-hash
         run: cargo build --lib --no-default-features --features replaygain,aac --verbose
 
+  # The armv7 release binary (#513) is 32-bit, which no other job builds.
+  # qemu-user-binfmt lets the CLI tests spawn the ARM binary directly.
+  test-armv7:
+    name: Test on armv7 (qemu)
+    runs-on: ubuntu-latest
+    env:
+      CARGO_TARGET_ARMV7_UNKNOWN_LINUX_MUSLEABIHF_LINKER: rust-lld
+      CARGO_TARGET_ARMV7_UNKNOWN_LINUX_MUSLEABIHF_RUNNER: qemu-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable
+        with:
+          targets: armv7-unknown-linux-musleabihf
+
+      - name: Install qemu
+        timeout-minutes: 10
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends qemu-user qemu-user-binfmt
+
+      - name: Run tests
+        run: cargo test --release --locked --features replaygain --target armv7-unknown-linux-musleabihf
+
   gui:
     name: GUI on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
