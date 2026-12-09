@@ -40,6 +40,7 @@ What ships today:
 ## Unreleased
 
 - mp3rgui translation: European Portuguese (@cfgnunes) (#440, #514)
+- Linux CLI for 32-bit ARM (ARMv7): `mp3rgain-<version>-linux-armv7.tar.gz` and the version-free `mp3rgain-linux-armv7.tar.gz`, a static musl binary (#513)
 
 ## Release history
 

@@ -184,7 +184,7 @@ The image is published for `linux/amd64` and `linux/arm64` with the tags `latest
       ghcr.io/m-igashi/mp3rgain:latest -r -k -R /music
 ```
 
-Or download a release binary. `mp3rgain-linux-x86_64.tar.gz` and `mp3rgain-linux-arm64.tar.gz` always come from the latest release:
+Or download a release binary. `mp3rgain-linux-x86_64.tar.gz`, `mp3rgain-linux-arm64.tar.gz`, and `mp3rgain-linux-armv7.tar.gz` always come from the latest release:
 
 ```yaml
 - run: |

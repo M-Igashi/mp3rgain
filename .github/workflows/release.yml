@@ -25,6 +25,10 @@ jobs:
             os: ubuntu-latest
           - target: aarch64-unknown-linux-musl
             os: ubuntu-24.04-arm
+          # 32-bit ARM (#513). No hosted runner executes AArch32, so this is a
+          # cross build, linked by the rust-lld that ships with rustup.
+          - target: armv7-unknown-linux-musleabihf
+            os: ubuntu-latest
           - target: x86_64-pc-windows-msvc
             os: windows-latest
           - target: aarch64-pc-windows-msvc
@@ -46,6 +50,16 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
           RUSTFLAGS: ${{ contains(matrix.target, 'windows') && '-C target-feature=+crt-static' || '' }}
+          CARGO_TARGET_ARMV7_UNKNOWN_LINUX_MUSLEABIHF_LINKER: rust-lld
+
+      - name: Smoke test under qemu (armv7)
+        if: matrix.target == 'armv7-unknown-linux-musleabihf'
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends qemu-user
+          qemu-arm "target/$TARGET/release/mp3rgain" --version
+        env:
+          TARGET: ${{ matrix.target }}
 
       - name: Upload artifact (Unix)
         if: runner.os != 'Windows'
@@ -227,6 +241,18 @@ jobs:
           cp "mp3rgain-${TAG}-linux-arm64.tar.gz" mp3rgain-linux-arm64.tar.gz
           shasum -a 256 mp3rgain-linux-arm64.tar.gz > mp3rgain-linux-arm64.tar.gz.sha256
 
+      - name: Create Linux ARMv7 tarball
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd artifacts/mp3rgain-armv7-unknown-linux-musleabihf
+          chmod +x mp3rgain
+          tar -czvf "../../dist/mp3rgain-${TAG}-linux-armv7.tar.gz" mp3rgain
+          cd ../../dist
+          shasum -a 256 "mp3rgain-${TAG}-linux-armv7.tar.gz" > "mp3rgain-${TAG}-linux-armv7.tar.gz.sha256"
+          cp "mp3rgain-${TAG}-linux-armv7.tar.gz" mp3rgain-linux-armv7.tar.gz
+          shasum -a 256 mp3rgain-linux-armv7.tar.gz > mp3rgain-linux-armv7.tar.gz.sha256
+
       - name: Create Windows x86_64 zip
         env:
           TAG: ${{ github.ref_name }}
@@ -400,10 +426,14 @@ jobs:
             dist/mp3rgain-${{ github.ref_name }}-linux-x86_64.tar.gz.sha256
             dist/mp3rgain-${{ github.ref_name }}-linux-arm64.tar.gz
             dist/mp3rgain-${{ github.ref_name }}-linux-arm64.tar.gz.sha256
+            dist/mp3rgain-${{ github.ref_name }}-linux-armv7.tar.gz
+            dist/mp3rgain-${{ github.ref_name }}-linux-armv7.tar.gz.sha256
             dist/mp3rgain-linux-x86_64.tar.gz
             dist/mp3rgain-linux-x86_64.tar.gz.sha256
             dist/mp3rgain-linux-arm64.tar.gz
             dist/mp3rgain-linux-arm64.tar.gz.sha256
+            dist/mp3rgain-linux-armv7.tar.gz
+            dist/mp3rgain-linux-armv7.tar.gz.sha256
             dist/mp3rgain-${{ github.ref_name }}-windows-x86_64.zip
             dist/mp3rgain-${{ github.ref_name }}-windows-x86_64.zip.sha256
             dist/mp3rgain-${{ github.ref_name }}-windows-arm64.zip
