@@ -1,0 +1,819 @@
+# mp3rgui translation template.
+#
+# Translate only the msgstr lines. Leave msgid and msgctxt unchanged.
+# Keep placeholders such as {count}, {n}, and {} exactly as they appear;
+# named ones may be reordered. An empty msgstr shows the English text.
+# Do not mark an entry fuzzy: that flag is compiled as a finished translation.
+# Name yourself in your language file, in a header comment:
+#   # Translators:
+#   # Your Name
+# The entry whose context is "language name" is this language's own name
+# in the Language menu, for example "Português (Brasil)".
+# Refresh this file with scripts/update-mp3rgui-pot.sh when the GUI text changes.
+
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-03 08:45+0000\n"
+"PO-Revision-Date: 2026-12-11 00:00+0100\n"
+"Last-Translator: jokinzengotita\n"
+"Language-Team: Basque\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/app.rs:46
+msgid "Analyzing..."
+msgstr "Aztertzen..."
+
+#: src/app.rs:47
+msgid "OK"
+msgstr "Ados"
+
+#: src/app.rs:48
+msgid "Applying..."
+msgstr "Aplikatzen..."
+
+#: src/app.rs:49
+msgid "Undoing..."
+msgstr "Desegiten..."
+
+#: src/app.rs:50
+msgid "Done"
+msgstr "Eginda"
+
+#: src/app.rs:51
+msgid "Done (from tags)"
+msgstr "Eginda (etiketetatik)"
+
+#: src/app.rs:52
+msgid "Done ({n} frames unparsed)"
+msgstr "Eginda ({n} trama analizatu gabe)"
+
+#: src/app.rs:53
+msgid "Nothing to undo"
+msgstr "Ez dago desegiteko ezer"
+
+#: src/app.rs:61
+msgid "Dry run: {} steps (capped)"
+msgstr "Simulazioa: {} urrats (mugatuta)"
+
+#: src/app.rs:63
+msgid "Dry run: {} steps"
+msgstr "Simulazioa: {} urrats"
+
+#: src/app.rs:66
+msgid "Error"
+msgstr "Errorea"
+
+#: src/app.rs:870
+msgid "{} file(s) queued, will be added when processing finishes"
+msgstr "{} fitxategi ilaran; prozesatzea amaitzean gehituko dira"
+
+#: src/app.rs:913
+msgid "Added {} file(s), {} duplicate(s) skipped"
+msgstr "{} fitxategi gehitu dira; {} bikoiztu saltatu dira"
+
+#: src/app.rs:915
+msgid "Added {} file(s)"
+msgstr "{} fitxategi gehitu dira"
+
+#: src/app.rs:1039
+msgid "Cancelling..."
+msgstr "Bertan behera uzten..."
+
+#: src/app.rs:1049
+msgid "Could not open file location: {}"
+msgstr "Ezin izan da fitxategiaren kokapena ireki: {}"
+
+#: src/app.rs:1135
+msgid "Analyzing {} file(s) without stored tags..."
+msgstr "Gordetako etiketarik gabeko {} fitxategi aztertzen..."
+
+#: src/app.rs:1190
+msgid "No track gain values — run Track Analysis first"
+msgstr "Ez dago pistaren irabazi-baliorik — exekutatu lehenik Pistaren azterketa"
+
+#: src/app.rs:1420
+msgid "Channel gain only applies to MP3 — selection had no eligible files"
+msgstr "Kanalaren irabazia MP3ri soilik aplikatzen zaio — hautapenean ez zegoen fitxategi egokirik"
+
+#: src/app.rs:1489
+msgid "Analyzing {} file(s) without consistent stored album tags..."
+msgstr "Albumeko etiketa koherenterik gorde gabeko {} fitxategi aztertzen..."
+
+#: src/app.rs:1576
+msgid "No album gain values — run Album Analysis first"
+msgstr "Ez dago albumaren irabazi-baliorik — exekutatu lehenik Albumaren azterketa"
+
+#: src/app.rs:1605
+msgid "Analyzing tracks..."
+msgstr "Pistak aztertzen..."
+
+#: src/app.rs:1606
+msgid "Analyzing album..."
+msgstr "Albuma aztertzen..."
+
+#: src/app.rs:1607
+msgid "Applying track gain..."
+msgstr "Pistaren irabazia aplikatzen..."
+
+#: src/app.rs:1608
+msgid "Applying album gain..."
+msgstr "Albumaren irabazia aplikatzen..."
+
+#: src/app.rs:1609
+msgid "Applying manual gain..."
+msgstr "Eskuzko irabazia aplikatzen..."
+
+#: src/app.rs:1610
+msgid "Applying channel gain..."
+msgstr "Kanalaren irabazia aplikatzen..."
+
+#: src/app.rs:1611
+msgid "Undoing gain changes..."
+msgstr "Irabazi-aldaketak desegiten..."
+
+#: src/app.rs:1612
+msgid "Checking stored tags..."
+msgstr "Gordetako etiketak egiaztatzen..."
+
+#: src/app.rs:1613
+msgid "Finding max amplitude..."
+msgstr "Anplitude maximoa bilatzen..."
+
+#: src/app.rs:1614
+msgid "Deleting stored tags..."
+msgstr "Gordetako etiketak ezabatzen..."
+
+#: src/app.rs:1615
+msgid "Reading existing ReplayGain values..."
+msgstr "Lehendik dauden ReplayGain balioak irakurtzen..."
+
+#: src/app.rs:1721
+msgid "Album analysis failed: {}"
+msgstr "Albumaren azterketak huts egin du: {}"
+
+#: src/app.rs:1811
+msgid "Cancelled"
+msgstr "Bertan behera utzita"
+
+#: src/i18n.rs:60
+msgctxt "language name"
+msgid "English"
+msgstr "Euskara"
+
+#: src/i18n.rs:105 src/ui/menu.rs:66
+msgid "Add Files..."
+msgstr "Gehitu fitxategiak..."
+
+#: src/i18n.rs:136 src/i18n.rs:140 src/ui/menu.rs:18
+msgid "System default"
+msgstr "Sistemaren lehenetsia"
+
+#: src/ui/menu.rs:16
+msgid "Language"
+msgstr "Hizkuntza"
+
+#: src/ui/menu.rs:51
+msgid "Help"
+msgstr "Laguntza"
+
+#: src/ui/menu.rs:52 src/ui/mod.rs:26
+msgid "About mp3rgui"
+msgstr "mp3rgui-ri buruz"
+
+#: src/ui/menu.rs:57
+msgid "Bake'n Deck for DJs"
+msgstr "Bake'n Deck DJentzat"
+
+#: src/ui/menu.rs:65
+msgid "File"
+msgstr "Fitxategia"
+
+#: src/ui/menu.rs:70
+msgid "Add Folder..."
+msgstr "Gehitu karpeta..."
+
+#: src/ui/menu.rs:74
+msgid "Add Folder (with subfolders)..."
+msgstr "Gehitu karpeta (azpikarpetekin)..."
+
+#: src/ui/menu.rs:79
+msgid "Clear File List"
+msgstr "Garbitu fitxategi-zerrenda"
+
+#: src/ui/menu.rs:84 src/ui/status.rs:14
+msgid "Exit"
+msgstr "Irten"
+
+#: src/ui/menu.rs:91
+msgid "Analysis"
+msgstr "Azterketa"
+
+#: src/ui/menu.rs:93 src/ui/toolbar.rs:24
+msgid "Track Analysis"
+msgstr "Pistaren azterketa"
+
+#: src/ui/menu.rs:97 src/ui/toolbar.rs:27
+msgid "Album Analysis"
+msgstr "Albumaren azterketa"
+
+#: src/ui/menu.rs:101
+msgid "Find Max Amplitude"
+msgstr "Bilatu anplitude maximoa"
+
+#: src/ui/menu.rs:106
+msgid "Check Stored Tags"
+msgstr "Egiaztatu gordetako etiketak"
+
+#: src/ui/menu.rs:115
+msgid "Modify Gain"
+msgstr "Aldatu irabazia"
+
+#: src/ui/menu.rs:117
+msgid "Apply Track Gain"
+msgstr "Aplikatu pistaren irabazia"
+
+#: src/ui/menu.rs:121
+msgid "Apply Album Gain"
+msgstr "Aplikatu albumaren irabazia"
+
+#: src/ui/menu.rs:125
+msgid "Apply Manual Gain..."
+msgstr "Aplikatu eskuzko irabazia..."
+
+#: src/ui/menu.rs:129
+msgid "Apply Channel Gain (MP3)..."
+msgstr "Aplikatu kanalaren irabazia (MP3)..."
+
+#: src/ui/menu.rs:135
+msgid "Undo All"
+msgstr "Desegin dena"
+
+#: src/ui/menu.rs:137
+msgid "Undo Selected"
+msgstr "Desegin hautatutakoak"
+
+#: src/ui/menu.rs:144
+msgid "Delete Stored Tags (All)..."
+msgstr "Ezabatu gordetako etiketak (guztiak)..."
+
+#: src/ui/menu.rs:146
+msgid "Delete Stored Tags (Selected)..."
+msgstr "Ezabatu gordetako etiketak (hautatutakoak)..."
+
+#: src/ui/options.rs:13
+msgid "Options:"
+msgstr "Aukerak:"
+
+#: src/ui/options.rs:17
+msgid "Prevent clipping"
+msgstr "Saihestu mozketa (clipping)"
+
+#: src/ui/options.rs:20
+msgid "Cap the applied gain at the available headroom so the output cannot clip. Equivalent to the CLI's -k flag."
+msgstr "Mugatu aplikatutako irabazia erabilgarri dagoen marjinara, irteeran mozketarik gerta ez dadin. CLIko -k aukeraren baliokidea."
+
+#: src/ui/options.rs:26
+msgid "Preserve mtime"
+msgstr "Mantendu aldatze-data (mtime)"
+
+#: src/ui/options.rs:29
+msgid "Restore the file's last-modified timestamp after writing so it doesn't jump to the top of playlists sorted by date. CLI -p."
+msgstr "Leheneratu fitxategiaren azken aldaketaren data idatzi ondoren, dataren arabera ordenatutako erreprodukzio-zerrendetan gorenera igo ez dadin. CLI -p."
+
+#: src/ui/options.rs:34
+msgid "Wrap mode"
+msgstr "Bira-modua (wrap)"
+
+#: src/ui/options.rs:36
+msgid "Allow gain values to wrap around 0–255 instead of saturating. Disables the clipping check. CLI -w. Rarely useful — leave off."
+msgstr "Irabazi-balioei 0–255 tartean bira ematen uzten die, saturatu beharrean. Mozketa-egiaztapena desgaitzen du. CLI -w. Oso gutxitan da erabilgarria — utzi desaktibatuta."
+
+#: src/ui/options.rs:41
+msgid "MP3 tags:"
+msgstr "MP3 etiketak:"
+
+#: src/ui/options.rs:45 src/ui/options.rs:53
+msgid "ReplayGain in ID3v2"
+msgstr "ReplayGain ID3v2-n"
+
+#: src/ui/options.rs:46 src/ui/options.rs:60
+msgid "All in APEv2"
+msgstr "Dena APEv2-n"
+
+#: src/ui/options.rs:47 src/ui/options.rs:65
+msgid "All in ID3v2"
+msgstr "Dena ID3v2-n"
+
+#: src/ui/options.rs:56
+msgid "Default. REPLAYGAIN_* in ID3v2 TXXX where players look, MP3GAIN_UNDO / MINMAX in APEv2 where mp3gain looks."
+msgstr "Lehenetsia. REPLAYGAIN_* ID3v2 TXXX-en, erreproduzigailuek bilatzen duten tokian; MP3GAIN_UNDO / MINMAX APEv2-n, mp3gain-ek bilatzen duen tokian."
+
+#: src/ui/options.rs:62
+msgid "Byte-for-byte mp3gain behaviour. ReplayGain-aware players will not find the values. CLI -s a."
+msgstr "mp3gain-en portaera berdin-berdina, bytez byte. ReplayGain onartzen duten erreproduzigailuek ez dituzte balioak aurkituko. CLI -s a."
+
+#: src/ui/options.rs:67
+msgid "Undo and ReplayGain both in ID3v2 TXXX frames. CLI -s i."
+msgstr "Desegiteko datuak eta ReplayGain, biak ID3v2 TXXX trametan. CLI -s i."
+
+#: src/ui/options.rs:75
+msgid "Dry run"
+msgstr "Simulazioa"
+
+#: src/ui/options.rs:77
+msgid "Preview Apply Track / Album Gain without modifying any file. The Status column shows the steps that would be applied. CLI -n."
+msgstr "Aurreikusi «Aplikatu pistaren / albumaren irabazia» fitxategirik aldatu gabe. Egoera zutabeak aplikatuko liratekeen urratsak erakusten ditu. CLI -n."
+
+#: src/ui/options.rs:88
+msgid "Use stored tags"
+msgstr "Erabili gordetako etiketak"
+
+#: src/ui/options.rs:91
+msgid "Apply Track / Album Gain from stored REPLAYGAIN_* tags instead of re-analyzing; only files without usable tags are rescanned. Album Gain reuses tags only when every file in the album carries a consistent set; any gap rescans the whole album. CLI -s R. RG 1.0 mode only."
+msgstr "Aplikatu pistaren / albumaren irabazia gordetako REPLAYGAIN_* etiketetatik, berriro aztertu beharrean; etiketa erabilgarririk ez duten fitxategiak soilik eskaneatzen dira berriro. Albumaren irabaziak etiketak berrerabiltzen ditu albumeko fitxategi guztiek multzo koherente bat dutenean soilik; hutsuneren bat badago, album osoa eskaneatzen da berriro. CLI -s R. RG 1.0 moduan soilik."
+
+#. What one album is, for Album Analysis / Apply Album Gain.
+#. The CLI's --album-by, in the same three units (issue #338).
+#: src/ui/options.rs:102
+msgid "Album:"
+msgstr "Albuma:"
+
+#: src/ui/options.rs:106
+msgid "Per folder"
+msgstr "Karpetaka"
+
+#: src/ui/options.rs:109
+msgid "Each folder is its own album. A release whose discs live in subfolders gets one album gain per disc, so use By tags for those. CLI --album-by=dir."
+msgstr "Karpeta bakoitza album bat da. Diskoak azpikarpetetan dituen argitalpen batek albumaren irabazi bat jasoko du disko bakoitzeko; beraz, erabili Etiketen arabera kasu horietan. CLI --album-by=dir."
+
+#: src/ui/options.rs:113
+msgid "By tags"
+msgstr "Etiketen arabera"
+
+#: src/ui/options.rs:115
+msgid "One album per release, read from ALBUMARTIST / ALBUM (and MUSICBRAINZ_ALBUMID when present), so discs in subfolders share one album gain. Files with no ALBUM tag fall back to their own folder. CLI --album-by=tag."
+msgstr "Album bat argitalpen bakoitzeko, ALBUMARTIST / ALBUM etiketetatik irakurrita (eta MUSICBRAINZ_ALBUMID, badago); horrela, azpikarpetetako diskoek albumaren irabazi bera partekatzen dute. ALBUM etiketarik ez duten fitxategiek beren karpeta erabiltzen dute. CLI --album-by=tag."
+
+#: src/ui/options.rs:123
+msgid "Single album"
+msgstr "Album bakarra"
+
+#: src/ui/options.rs:126
+msgid "Treat every loaded file as one album, ignoring folders. Select rows first to group just those, which is how to handle a release that has no usable tags. CLI -a."
+msgstr "Kargatutako fitxategi guztiak album bakartzat hartzen ditu, karpetak kontuan hartu gabe. Hautatu errenkadak lehenik horiek bakarrik taldekatzeko; horrela kudeatzen dira etiketa erabilgarririk gabeko argitalpenak. CLI -a."
+
+#: src/ui/options.rs:131
+msgid "Filename only"
+msgstr "Fitxategi-izena soilik"
+
+#: src/ui/options.rs:133
+msgid "Show only the file name in the Path/File column instead of the full path. The full path is still shown on hover."
+msgstr "Bidea/Fitxategia zutabean fitxategiaren izena soilik erakusten du, bide osoaren ordez. Bide osoa ikusgai dago oraindik sagua gainetik pasatzean."
+
+#. Loudness measurement mode (issue #272). Switching modes
+#. invalidates cached analysis results — RG1 and BS.1770
+#. numbers live on different scales.
+#: src/ui/options.rs:142
+msgid "Analysis:"
+msgstr "Azterketa:"
+
+#: src/ui/options.rs:144
+msgid "RG 1.0"
+msgstr "RG 1.0"
+
+#: src/ui/options.rs:145
+msgid "ReplayGain 1.0 (default): mp3gain-compatible values, 89 dB reference. Keeps re-scans consistent with libraries normalized by mp3gain."
+msgstr "ReplayGain 1.0 (lehenetsia): mp3gain-ekin bateragarriak diren balioak, 89 dB-ko erreferentzia. Berriro eskaneatzean, emaitzak bat etorriko dira mp3gain-ekin normalizatutako liburutegiekin."
+
+#: src/ui/options.rs:148
+msgid "RG 2.0"
+msgstr "RG 2.0"
+
+#: src/ui/options.rs:150
+msgid "ReplayGain 2.0: BS.1770 integrated loudness, -18 LUFS reference (same perceived level as 89 dB). CLI --rg2."
+msgstr "ReplayGain 2.0: BS.1770 ozentasun integratua, -18 LUFS-eko erreferentzia (89 dB-ren pertzepzio-maila bera). CLI --rg2."
+
+#: src/ui/options.rs:154
+msgid "R128"
+msgstr "R128"
+
+#: src/ui/options.rs:155
+msgid "EBU R128: BS.1770 integrated loudness, -23 LUFS broadcast target. CLI --r128."
+msgstr "EBU R128: BS.1770 ozentasun integratua, -23 LUFS-eko emisio-helburua. CLI --r128."
+
+#: src/ui/status.rs:6
+msgid "Progress:"
+msgstr "Aurrerapena:"
+
+#: src/ui/status.rs:26
+msgid "No files loaded"
+msgstr "Ez dago fitxategirik kargatuta"
+
+#: src/ui/status.rs:28
+msgid "1 file"
+msgstr "1 fitxategi"
+
+#: src/ui/status.rs:30
+msgid "{} files"
+msgstr "{} fitxategi"
+
+#: src/ui/table.rs:12
+msgid "none"
+msgstr "bat ere ez"
+
+#: src/ui/table.rs:13
+msgid "No stored tags found ({} container)"
+msgstr "Ez da gordetako etiketarik aurkitu ({} edukiontzia)"
+
+#: src/ui/table.rs:20
+msgid "Container: {}"
+msgstr "Edukiontzia: {}"
+
+#: src/ui/table.rs:51
+msgid "{name}: {value}"
+msgstr "{name}: {value}"
+
+#: src/ui/table.rs:81
+msgid "Click to sort"
+msgstr "Egin klik ordenatzeko"
+
+#: src/ui/table.rs:96
+msgid "Volume (LUFS)"
+msgstr "Bolumena (LUFS)"
+
+#: src/ui/table.rs:96
+msgid "Album (LUFS)"
+msgstr "Albuma (LUFS)"
+
+#: src/ui/table.rs:98
+msgid "Volume"
+msgstr "Bolumena"
+
+#: src/ui/table.rs:98
+msgid "Album Vol"
+msgstr "Album bol."
+
+#: src/ui/table.rs:101
+msgid "Track Analysis: BS.1770 integrated loudness in LUFS. Find Max Amplitude: available headroom in dB before clipping. Click to sort."
+msgstr "Pistaren azterketa: BS.1770 ozentasun integratua, LUFS-etan. Bilatu anplitude maximoa: mozketa gertatu aurretik erabilgarri dagoen marjina, dB-etan. Egin klik ordenatzeko."
+
+#: src/ui/table.rs:106
+msgid "Track Analysis: current loudness relative to ReplayGain reference (89 dB). Find Max Amplitude: available headroom in dB before clipping. Click to sort."
+msgstr "Pistaren azterketa: uneko ozentasuna, ReplayGain erreferentziarekiko (89 dB). Bilatu anplitude maximoa: mozketa gertatu aurretik erabilgarri dagoen marjina, dB-etan. Egin klik ordenatzeko."
+
+#: src/ui/table.rs:140
+msgid "Path/File"
+msgstr "Bidea/Fitxategia"
+
+#: src/ui/table.rs:146
+msgid "Clip"
+msgstr "Mozketa"
+
+#: src/ui/table.rs:149 src/ui/toolbar.rs:36
+msgid "Track Gain"
+msgstr "Pistaren irabazia"
+
+#: src/ui/table.rs:152
+msgid "Clip(T)"
+msgstr "Mozketa(P)"
+
+#: src/ui/table.rs:158 src/ui/toolbar.rs:39
+msgid "Album Gain"
+msgstr "Albumaren irabazia"
+
+#: src/ui/table.rs:161
+msgid "Clip(A)"
+msgstr "Mozketa(A)"
+
+#: src/ui/table.rs:164
+msgid "Stored RG"
+msgstr "Gordetako RG"
+
+#: src/ui/table.rs:165
+msgid "Existing ReplayGain/undo tags read from the file. Run Analysis > Check Stored Tags to populate. Hover a cell for full tag details."
+msgstr "Fitxategitik irakurritako ReplayGain/desegite-etiketak. Exekutatu Azterketa > Egiaztatu gordetako etiketak betetzeko. Pasatu sagua gelaxka baten gainetik etiketaren xehetasun guztiak ikusteko."
+
+#: src/ui/table.rs:174
+msgid "Bitrate"
+msgstr "Bit-tasa"
+
+#: src/ui/table.rs:176
+msgid "Average bitrate, read when files are added. Click to sort."
+msgstr "Batez besteko bit-tasa, fitxategiak gehitzean irakurria. Egin klik ordenatzeko."
+
+#: src/ui/table.rs:183
+msgid "CBR/VBR"
+msgstr "CBR/VBR"
+
+#: src/ui/table.rs:186
+msgid "MP3 only: CBR when every frame has the same bitrate, VBR otherwise. AAC frames vary in size whatever the encoder setting, so M4A rows stay empty. Click to sort."
+msgstr "MP3 soilik: CBR trama guztiek bit-tasa bera dutenean, eta VBR bestela. AAC tramen tamaina aldatu egiten da kodetzailearen ezarpena edozein dela ere; beraz, M4A errenkadak hutsik geratzen dira. Egin klik ordenatzeko."
+
+#: src/ui/table.rs:193
+msgid "Status"
+msgstr "Egoera"
+
+#: src/ui/table.rs:244
+msgid "Open file location"
+msgstr "Ireki fitxategiaren kokapena"
+
+#: src/ui/table.rs:258 src/ui/table.rs:273 src/ui/table.rs:300
+msgid "Y"
+msgstr "B"
+
+#: src/ui/table.rs:268 src/ui/table.rs:288
+msgid "{} dB"
+msgstr "{} dB"
+
+#: src/ui/table.rs:294
+msgid "Album: {}"
+msgstr "Albuma: {}"
+
+#: src/ui/table.rs:308
+msgid "{} kbps"
+msgstr "{} kbps"
+
+#: src/ui/table.rs:313
+msgid "CBR"
+msgstr "CBR"
+
+#: src/ui/table.rs:314
+msgid "VBR"
+msgstr "VBR"
+
+#: src/ui/table.rs:323
+msgid "These AAC frames could not be parsed and kept their original gain, which can be heard as clicks. Undo restores the file. Please report it at https://github.com/M-Igashi/mp3rgain/issues"
+msgstr "AAC trama hauek ezin izan dira analizatu eta jatorrizko irabazia mantendu dute; klik gisa entzun daiteke. Desegin aukerak fitxategia leheneratzen du. Mesedez, jakinarazi hemen: https://github.com/M-Igashi/mp3rgain/issues"
+
+#: src/ui/toolbar.rs:11
+msgid "Add Files"
+msgstr "Gehitu fitxategiak"
+
+#: src/ui/toolbar.rs:15
+msgid "Add Folder"
+msgstr "Gehitu karpeta"
+
+#: src/ui/toolbar.rs:50
+msgid "Remove"
+msgstr "Kendu"
+
+#: src/ui/toolbar.rs:57
+msgid "Clear All"
+msgstr "Garbitu dena"
+
+#: src/ui/toolbar.rs:66 src/ui/mod.rs:71
+msgid "Cancel"
+msgstr "Utzi"
+
+#. Target volume. Stored on the 89 dB scale and shown on the
+#. selected mode's scale, so one offset carries across modes:
+#. 95 dB in RG 1.0 is -12 LUFS in RG 2.0 (issues #272, #364).
+#: src/ui/toolbar.rs:76
+msgid "Target:"
+msgstr "Helburua:"
+
+#: src/ui/toolbar.rs:88
+msgid "Level to normalize to. One setting shared by all analysis modes as an offset from the reference: 95 dB in RG 1.0 is -12 LUFS in RG 2.0 and -17 LUFS in R128. Equivalent to the CLI's -d."
+msgstr "Normalizatzeko maila. Azterketa-modu guztiek partekatzen duten ezarpen bakarra, erreferentziarekiko desplazamendu gisa: RG 1.0-ko 95 dB RG 2.0-ko -12 LUFS eta R128-ko -17 LUFS dira. CLIko -d aukeraren baliokidea."
+
+#: src/ui/mod.rs:32
+msgid "mp3rgui {}"
+msgstr "mp3rgui {}"
+
+#: src/ui/mod.rs:34
+msgid "Lossless MP3 and AAC volume normalizer using ReplayGain"
+msgstr "Galerarik gabeko MP3 eta AAC bolumen-normalizatzailea, ReplayGain erabiliz"
+
+#: src/ui/mod.rs:38
+msgid "{} License"
+msgstr "{} lizentzia"
+
+#: src/ui/mod.rs:101
+msgid "Apply channel gain"
+msgstr "Aplikatu kanalaren irabazia"
+
+#: src/ui/mod.rs:103 src/ui/mod.rs:155
+msgid "Apply"
+msgstr "Aplikatu"
+
+#: src/ui/mod.rs:106
+msgid "Target: {} file(s) (MP3 only)"
+msgstr "Helburua: {} fitxategi (MP3 soilik)"
+
+#: src/ui/mod.rs:109
+msgid "Channel:"
+msgstr "Kanala:"
+
+#: src/ui/mod.rs:113
+msgid "Left"
+msgstr "Ezkerra"
+
+#: src/ui/mod.rs:118
+msgid "Right"
+msgstr "Eskuina"
+
+#: src/ui/mod.rs:122 src/ui/mod.rs:161
+msgid "Steps:"
+msgstr "Urratsak:"
+
+#: src/ui/mod.rs:129 src/ui/mod.rs:168
+msgid "= {} dB"
+msgstr "= {} dB"
+
+#: src/ui/mod.rs:132
+msgid "Stereo / Dual Channel MP3s only. Mono and joint stereo files are refused."
+msgstr "Estereo / kanal bikoitzeko MP3ak soilik. Mono eta joint stereo fitxategiak baztertu egiten dira."
+
+#: src/ui/mod.rs:153
+msgid "Apply manual gain"
+msgstr "Aplikatu eskuzko irabazia"
+
+#: src/ui/mod.rs:158
+msgid "Target: {} file(s)"
+msgstr "Helburua: {} fitxategi"
+
+#: src/ui/mod.rs:170
+msgid "1 step ≈ 1.5 dB. Negative values lower the volume."
+msgstr "1 urrats ≈ 1,5 dB. Balio negatiboek bolumena jaisten dute."
+
+#: src/ui/mod.rs:188
+msgid "Delete stored tags"
+msgstr "Ezabatu gordetako etiketak"
+
+#: src/ui/mod.rs:190
+msgid "Delete"
+msgstr "Ezabatu"
+
+#: src/ui/mod.rs:194
+msgid "Delete stored ReplayGain / undo tags from {} file(s)?"
+msgstr "Gordetako ReplayGain / desegite-etiketak ezabatu nahi dituzu {} fitxategitatik?"
+
+#: src/ui/mod.rs:197
+msgid "This cannot be undone."
+msgstr "Ezin da desegin."
+
+#: src/ui/mod.rs:234
+msgid "Audio files"
+msgstr "Audio-fitxategiak"
+
+#: src/ui/mod.rs:273
+msgid "Drag and drop MP3 files here, or use the toolbar buttons to add files"
+msgstr "Arrastatu eta jaregin MP3 fitxategiak hemen, edo erabili tresna-barrako botoiak fitxategiak gehitzeko"
+
+#: src/worker.rs:288
+msgid "Analyzed {} file(s), {} error(s)"
+msgstr "{} fitxategi aztertu dira, {} errore"
+
+#: src/worker.rs:290
+msgid "Analyzed {} file(s)"
+msgstr "{} fitxategi aztertu dira"
+
+#: src/worker.rs:577
+msgid "Gain applied, but MP3GAIN_ALBUM_MINMAX was not written: {e}"
+msgstr "Irabazia aplikatu da, baina ez da MP3GAIN_ALBUM_MINMAX idatzi: {e}"
+
+#: src/worker.rs:677
+msgid "Undone {} file(s)"
+msgstr "Aldaketak desegin dira {} fitxategitan"
+
+#: src/worker.rs:679
+msgid "Undone {} file(s), {} had no changes to undo"
+msgstr "Aldaketak desegin dira {} fitxategitan; {} fitxategik ez zuten desegiteko aldaketarik"
+
+#: src/worker.rs:683
+msgid "Undone {} file(s), {} error(s)"
+msgstr "Aldaketak desegin dira {} fitxategitan, {} errore"
+
+#: src/worker.rs:685
+msgid "Undone {} file(s), {} had no changes to undo, {} error(s)"
+msgstr "Aldaketak desegin dira {} fitxategitan; {} fitxategik ez zuten desegiteko aldaketarik, {} errore"
+
+#: src/worker.rs:763
+msgid "Deleted stored tags from {} file(s), {} error(s)"
+msgstr "Gordetako etiketak ezabatu dira {} fitxategitatik, {} errore"
+
+#: src/worker.rs:768
+msgid "Deleted stored tags from {} file(s)"
+msgstr "Gordetako etiketak ezabatu dira {} fitxategitatik"
+
+#: src/worker.rs:834
+msgid "Max amplitude scanned on {} file(s), {} error(s)"
+msgstr "Anplitude maximoa eskaneatu da {} fitxategitan, {} errore"
+
+#: src/worker.rs:839
+msgid "Max amplitude scanned on {} file(s)"
+msgstr "Anplitude maximoa eskaneatu da {} fitxategitan"
+
+#: src/worker.rs:893
+msgid "Checked stored tags for {} file(s)"
+msgstr "Gordetako etiketak egiaztatu dira {} fitxategitan"
+
+#: src/worker.rs:1005
+msgid "Applied track gain on {} file(s)"
+msgstr "Pistaren irabazia aplikatu da {} fitxategitan"
+
+#: src/worker.rs:1008
+msgid "Applied track gain on {} file(s), {} error(s)"
+msgstr "Pistaren irabazia aplikatu da {} fitxategitan, {} errore"
+
+#: src/worker.rs:1013
+msgid "Dry-ran track gain on {} file(s)"
+msgstr "Pistaren irabaziaren simulazioa egin da {} fitxategitan"
+
+#: src/worker.rs:1016
+msgid "Dry-ran track gain on {} file(s), {} error(s)"
+msgstr "Pistaren irabaziaren simulazioa egin da {} fitxategitan, {} errore"
+
+#: src/worker.rs:1021
+msgid "Applied manual gain on {} file(s)"
+msgstr "Eskuzko irabazia aplikatu da {} fitxategitan"
+
+#: src/worker.rs:1024
+msgid "Applied manual gain on {} file(s), {} error(s)"
+msgstr "Eskuzko irabazia aplikatu da {} fitxategitan, {} errore"
+
+#: src/worker.rs:1029
+msgid "Dry-ran manual gain on {} file(s)"
+msgstr "Eskuzko irabaziaren simulazioa egin da {} fitxategitan"
+
+#: src/worker.rs:1032
+msgid "Dry-ran manual gain on {} file(s), {} error(s)"
+msgstr "Eskuzko irabaziaren simulazioa egin da {} fitxategitan, {} errore"
+
+#: src/worker.rs:1037
+msgid "Applied channel gain on {} file(s)"
+msgstr "Kanalaren irabazia aplikatu da {} fitxategitan"
+
+#: src/worker.rs:1040
+msgid "Applied channel gain on {} file(s), {} error(s)"
+msgstr "Kanalaren irabazia aplikatu da {} fitxategitan, {} errore"
+
+#: src/worker.rs:1045
+msgid "Dry-ran channel gain on {} file(s)"
+msgstr "Kanalaren irabaziaren simulazioa egin da {} fitxategitan"
+
+#: src/worker.rs:1048
+msgid "Dry-ran channel gain on {} file(s), {} error(s)"
+msgstr "Kanalaren irabaziaren simulazioa egin da {} fitxategitan, {} errore"
+
+#: src/worker.rs:1053
+msgid "Applied album gain on {} file(s)"
+msgstr "Albumaren irabazia aplikatu da {} fitxategitan"
+
+#: src/worker.rs:1056
+msgid "Applied album gain on {} file(s), {} error(s)"
+msgstr "Albumaren irabazia aplikatu da {} fitxategitan, {} errore"
+
+#: src/worker.rs:1061
+msgid "Dry-ran album gain on {} file(s)"
+msgstr "Albumaren irabaziaren simulazioa egin da {} fitxategitan"
+
+#: src/worker.rs:1064
+msgid "Dry-ran album gain on {} file(s), {} error(s)"
+msgstr "Albumaren irabaziaren simulazioa egin da {} fitxategitan, {} errore"
+
+#: src/worker.rs:1084
+msgid "Album analysis complete ({} tracks)"
+msgstr "Albumaren azterketa osatu da ({} pista)"
+
+#: src/worker.rs:1086
+msgid "Album analysis complete ({} tracks); {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "Albumaren azterketa osatu da ({} pista); {} albumek argitalpen bat baino gehiago dute (artista- eta album-etiketa berdinak). Pasatu sagua Albumaren irabazia gainetik taldekatzea ikusteko."
+
+#: src/worker.rs:1092
+msgid "Album analysis complete ({} tracks, {} skipped)"
+msgstr "Albumaren azterketa osatu da ({} pista, {} saltatuta)"
+
+#: src/worker.rs:1097
+msgid "Album analysis complete ({} tracks, {} skipped); {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "Albumaren azterketa osatu da ({} pista, {} saltatuta); {} albumek argitalpen bat baino gehiago dute (artista- eta album-etiketa berdinak). Pasatu sagua Albumaren irabazia gainetik taldekatzea ikusteko."
+
+#: src/worker.rs:1104
+msgid "Album analysis complete ({} albums, {} tracks)"
+msgstr "Albumaren azterketa osatu da ({} album, {} pista)"
+
+#: src/worker.rs:1109
+msgid "Album analysis complete ({} albums, {} tracks); {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "Albumaren azterketa osatu da ({} album, {} pista); {} albumek argitalpen bat baino gehiago dute (artista- eta album-etiketa berdinak). Pasatu sagua Albumaren irabazia gainetik taldekatzea ikusteko."
+
+#: src/worker.rs:1116
+msgid "Album analysis complete ({} albums, {} tracks, {} skipped)"
+msgstr "Albumaren azterketa osatu da ({} album, {} pista, {} saltatuta)"
+
+#: src/worker.rs:1122
+msgid "Album analysis complete ({} albums, {} tracks, {} skipped); {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "Albumaren azterketa osatu da ({} album, {} pista, {} saltatuta); {} albumek argitalpen bat baino gehiago dute (artista- eta album-etiketa berdinak). Pasatu sagua Albumaren irabazia gainetik taldekatzea ikusteko."
+
+#: src/worker.rs:1131
+msgid "Album analysis: {} tracks analyzed, {} skipped, {} album(s) failed"
+msgstr "Albumaren azterketa: {} pista aztertuta, {} saltatuta, {} albumek huts egin dute"
+
+#: src/worker.rs:1137
+msgid "Album analysis: {} tracks analyzed, {} skipped, {} album(s) failed; {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "Albumaren azterketa: {} pista aztertuta, {} saltatuta, {} albumek huts egin dute; {} albumek argitalpen bat baino gehiago dute (artista- eta album-etiketa berdinak). Pasatu sagua Albumaren irabazia gainetik taldekatzea ikusteko."
