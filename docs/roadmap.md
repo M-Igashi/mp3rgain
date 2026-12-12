@@ -1,6 +1,6 @@
 # mp3rgain Roadmap
 
-## Current status: v3.19.0 (2026-12-09)
+## Current status: v3.20.0 (2026-12-12)
 
 mp3rgain is a ReplayGain tool in the mp3gain lineage. It analyses loudness, writes standard `REPLAYGAIN_*` tags, and can bake the correction into the bitstream losslessly. For MP3 it is a modern drop-in replacement for mp3gain. For AAC it is the only actively maintained command-line tool that does this: aacgain's last release was 2.0.0 in 2019 and its last commit was in 2022, and foobar2000, the reference-grade ReplayGain suite, offers a comparable scalefactor-based AAC rewrite ("Apply ReplayGain to file content") but only as a Windows GUI with no undo.
 
@@ -39,14 +39,21 @@ What ships today:
 
 ## Unreleased
 
-- mp3rgui translation: French (@kartikbhai23) (#440, #516)
-- mp3rgui translation: Basque (@jokinzengotita) (#440, #518)
-- Library: `undo_gain_auto_with_options` and `delete_gain_tags_auto_with_options` take `TagWriteOptions` and can keep the file's mtime, so the CLI and mp3rgui no longer restore it themselves (as #463 did for the album range)
-- Internal cleanup after a whole-codebase review, with no change in output or written files
+Nothing yet.
 
 ## Release history
 
 One line per change. The [release notes](https://github.com/M-Igashi/mp3rgain/releases) and the linked issues have the details.
+
+### v3.20.0 - mp3rgui in French & Basque
+
+Two more GUI languages and an additive library API; the analysis and the applied gains are unchanged.
+
+- mp3rgui translation: French (@kartikbhai23) (#440, #516)
+- mp3rgui translation: Basque (@jokinzengotita) (#440, #518)
+- Library: `undo_gain_auto_with_options` and `delete_gain_tags_auto_with_options` take `TagWriteOptions` and can keep the file's mtime, so the CLI and mp3rgui no longer restore it themselves (as #463 did for the album range)
+- Internal cleanup after a whole-codebase review, with no change in output or written files (#519)
+- id3 1.17.6 (#517)
 
 ### v3.19.0 - ARMv7 Linux CLI & mp3rgui in European Portuguese
 
