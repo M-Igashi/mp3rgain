@@ -1,20 +1,10 @@
-# mp3rgui translation template.
+# Translators:
+# Jokin Zengotitabengoa Arenaza (https://github.com/jokinzengotita)
 #
-# Translate only the msgstr lines. Leave msgid and msgctxt unchanged.
-# Keep placeholders such as {count}, {n}, and {} exactly as they appear;
-# named ones may be reordered. An empty msgstr shows the English text.
-# Do not mark an entry fuzzy: that flag is compiled as a finished translation.
-# Name yourself in your language file, in a header comment:
-#   # Translators:
-#   # Your Name
-# The entry whose context is "language name" is this language's own name
-# in the Language menu, for example "Português (Brasil)".
-# Refresh this file with scripts/update-mp3rgui-pot.sh when the GUI text changes.
-
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: mp3rgui\n"
+"Report-Msgid-Bugs-To: https://github.com/M-Igashi/mp3rgain/issues\n"
 "POT-Creation-Date: 2026-11-03 08:45+0000\n"
 "PO-Revision-Date: 2026-12-11 00:00+0100\n"
 "Last-Translator: jokinzengotita\n"

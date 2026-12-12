@@ -22,7 +22,7 @@ mp3rgain makes MP3 and AAC files play at the same loudness without re-encoding t
 - **mp3gain compatible**: mp3gain's flags, TSV output, and `MP3GAIN_UNDO` tag, so scripts and tools built around mp3gain keep working.
 - **Built for whole libraries**: recursive scans (`-R`), one album per folder or per release, parallel processing, JSON and TSV output.
 - **One binary**: no runtime or codecs to install. macOS (universal), Linux, and Windows, each on x86_64 and ARM64, and the command line tool also on 32-bit ARM Linux (ARMv7).
-- **GUI**: `mp3rgui`, a desktop app with drag and drop that follows the classic MP3Gain workflow, in eleven languages.
+- **GUI**: `mp3rgui`, a desktop app with drag and drop that follows the classic MP3Gain workflow, in twelve languages.
 - **Memory safe**: written in Rust with no `unsafe` blocks of its own, and none of the C code behind the published mp3gain and aacgain CVEs ([docs/security.md](docs/security.md)).
 
 > [!IMPORTANT]
@@ -144,7 +144,7 @@ Where it differs from the CLI:
 - Clipping prevention and timestamp preservation are on by default (`-k` and `-p` are off in the CLI).
 - There is no tags-only mode and no true-peak option; use the CLI for those.
 
-Languages: mp3rgui follows the system language and has a Language menu. It ships in English, Brazilian Portuguese, European Portuguese, French, German, Indonesian, Italian, Japanese, Simplified Chinese, Spanish, and Turkish; the command line stays English. Each language is one gettext `.po` file compiled into the app, and adding yours needs no programming: see [#440](https://github.com/M-Igashi/mp3rgain/issues/440).
+Languages: mp3rgui follows the system language and has a Language menu. It ships in English, Basque, Brazilian Portuguese, European Portuguese, French, German, Indonesian, Italian, Japanese, Simplified Chinese, Spanish, and Turkish; the command line stays English. Each language is one gettext `.po` file compiled into the app, and adding yours needs no programming: see [#440](https://github.com/M-Igashi/mp3rgain/issues/440).
 
 Platform notes: the macOS app needs macOS 11 or later. macOS and Linux draw with OpenGL 2.0+; Windows uses Direct3D 12 or Vulkan with a software fallback, and `MP3RGUI_RENDERER=glow` switches it to OpenGL. If the window cannot open, mp3rgui shows a dialog explaining why and pointing to the CLI. File names in Japanese, Chinese, or Korean are rendered with a CJK font already installed on your system; set `MP3RGUI_FONT` to a font file path to pick a different one.
 
