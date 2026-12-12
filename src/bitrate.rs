@@ -1,6 +1,6 @@
 //! Average bitrate and bitrate mode of an audio file, for display (issue #408).
 
-use crate::frame::{frame_at, iterate_frames, open_after_id3v2};
+use crate::frame::{frame_at, is_vbri_frame, iterate_frames, open_after_id3v2};
 use crate::mp4meta;
 use std::fs;
 use std::io::Read;
@@ -78,10 +78,9 @@ fn header_bitrate(data: &[u8]) -> Option<Bitrate> {
         // Flag bits 0 and 1 mark the frame and byte counts, which follow the
         // flags in that order.
         b"Xing" if field(xing + 4)? & 3 == 3 => (field(xing + 8)?, field(xing + 12)?),
-        // VBRI sits 32 bytes after the header whatever the side info length,
-        // followed by version, delay and quality (2 bytes each), the byte
-        // count and the frame count.
-        _ if data.get(pos + 36..pos + 40) == Some(&b"VBRI"[..]) => (field(50)?, field(46)?),
+        // VBRI is followed by version, delay and quality (2 bytes each), the
+        // byte count and the frame count.
+        _ if is_vbri_frame(&data[pos..]) => (field(50)?, field(46)?),
         _ => return None,
     };
     if frames == 0 || bytes == 0 {

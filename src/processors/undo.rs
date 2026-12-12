@@ -1,6 +1,6 @@
 use anyhow::Result;
 use colored::*;
-use mp3rgain::undo_gain_auto;
+use mp3rgain::undo_gain_auto_with_options;
 use std::fmt::Write as _;
 use std::path::Path;
 
@@ -8,7 +8,7 @@ use crate::cli::options::{Options, OutputFormat};
 use crate::json_output::{FileStatus, JsonFileResult};
 use crate::util::{get_filename, get_path};
 
-use super::utils::{report_file_error, restore_timestamp, save_original_mtime};
+use super::utils::{report_file_error, tag_write_options};
 
 pub fn process_undo(file: &Path, opts: &Options) -> Result<(JsonFileResult, String)> {
     let mut out = String::new();
@@ -18,8 +18,6 @@ pub fn process_undo(file: &Path, opts: &Options) -> Result<(JsonFileResult, Stri
 
 fn process_undo_into(file: &Path, opts: &Options, out: &mut String) -> Result<JsonFileResult> {
     let filename = get_filename(file);
-
-    let original_mtime = save_original_mtime(file, opts);
 
     if opts.dry_run {
         if opts.text_output() {
@@ -36,7 +34,7 @@ fn process_undo_into(file: &Path, opts: &Options, out: &mut String) -> Result<Js
         });
     }
 
-    let undo_result = undo_gain_auto(file, opts.tag_layout);
+    let undo_result = undo_gain_auto_with_options(file, &tag_write_options(opts));
 
     match undo_result {
         Ok(frames) => {
@@ -55,11 +53,6 @@ fn process_undo_into(file: &Path, opts: &Options, out: &mut String) -> Result<Js
                     ..Default::default()
                 })
             } else {
-                // Restore timestamp if needed
-                if let Some(mtime) = original_mtime {
-                    restore_timestamp(file, mtime);
-                }
-
                 if opts.text_output() {
                     writeln!(
                         out,

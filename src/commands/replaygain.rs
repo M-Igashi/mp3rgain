@@ -703,40 +703,30 @@ fn run_album(
                     })
                     .collect::<Result<Vec<_>>>()?;
 
-                for (_, _, text, _) in &collected {
+                let mut by_index: Vec<Option<JsonFileResult>> =
+                    (0..files.len()).map(|_| None).collect();
+                for (file_idx, result, text, range) in collected {
                     if !text.is_empty() {
                         sink.out().write_all(text.as_bytes())?;
                     }
+                    range_by_idx[file_idx] = range;
+                    applied[file_idx] = result.status == Some(FileStatus::Success);
+                    by_index[file_idx] = Some(result);
                 }
 
-                for (file_idx, result, _, range) in &collected {
-                    range_by_idx[*file_idx] = *range;
-                    applied[*file_idx] = result.status == Some(FileStatus::Success);
-                }
-
-                // Re-assemble json_results in input file order, interleaving
+                // Re-assemble the results in input file order, interleaving
                 // failures with successes so the JSON output stays aligned
                 // with the input list.
-                if opts.output_format == OutputFormat::Json {
-                    let mut by_index: Vec<Option<JsonFileResult>> =
-                        (0..files.len()).map(|_| None).collect();
-                    for (file_idx, result, _, _) in &collected {
-                        by_index[*file_idx] = Some(result.clone());
+                for (i, slot) in by_index.iter_mut().enumerate() {
+                    if let (None, Some(entry)) = (&slot, left_out_at(i)) {
+                        *slot = Some(unanalyzed_result(&files[i], Some(entry)));
                     }
-                    for (i, slot) in by_index.iter_mut().enumerate() {
-                        if let (None, Some(entry)) = (&slot, left_out_at(i)) {
-                            *slot = Some(unanalyzed_result(&files[i], Some(entry)));
-                        }
-                    }
-                    for entry in by_index.into_iter().flatten() {
-                        update_counters(&entry, &mut successful, &mut failed);
+                }
+                for entry in by_index.into_iter().flatten() {
+                    update_counters(&entry, &mut successful, &mut failed);
+                    if opts.output_format == OutputFormat::Json {
                         json_results.push(entry);
                     }
-                } else {
-                    for (_, result, _, _) in collected {
-                        update_counters(&result, &mut successful, &mut failed);
-                    }
-                    failed += failure_count;
                 }
             } else {
                 for (i, file) in files.iter().enumerate() {

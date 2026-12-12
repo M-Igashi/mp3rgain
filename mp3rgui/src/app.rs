@@ -1174,10 +1174,7 @@ impl Mp3rgainApp {
                         path: f.path.clone(),
                         steps: db_to_steps(gain_db),
                         track_result: f.apply_track_result(),
-                        album_info: None,
-                        channel: None,
-                        from_stored: false,
-                        clipping_prevented: false,
+                        ..Default::default()
                     });
                 }
                 let (gain_db, peak) = trusted_track_tags(f)?;
@@ -1191,10 +1188,8 @@ impl Mp3rgainApp {
                         AudioFileType::from_path(&f.path),
                         AnalysisMode::Rg1,
                     )),
-                    album_info: None,
-                    channel: None,
                     from_stored: true,
-                    clipping_prevented: false,
+                    ..Default::default()
                 })
             })
             .collect();
@@ -1247,6 +1242,13 @@ impl Mp3rgainApp {
     /// REPLAYGAIN_ALGORITHM cannot distinguish the BS.1770 targets.
     fn stored_reuse_active(&self) -> bool {
         self.use_stored_tags && self.analysis_mode == AnalysisMode::Rg1
+    }
+
+    /// Every row of the album group carries a fresh album analysis.
+    fn album_analyzed(&self, group: &[(usize, PathBuf)]) -> bool {
+        group
+            .iter()
+            .all(|&(idx, _)| self.files.get(idx).is_some_and(|f| f.album_info.is_some()))
     }
 
     /// Group-level `-s R` check (issue #302), the same rule as the CLI's
@@ -1399,11 +1401,7 @@ impl Mp3rgainApp {
                     idx,
                     path: f.path.clone(),
                     steps,
-                    track_result: None,
-                    album_info: None,
-                    channel: None,
-                    from_stored: false,
-                    clipping_prevented: false,
+                    ..Default::default()
                 })
             })
             .collect();
@@ -1431,11 +1429,8 @@ impl Mp3rgainApp {
                 idx,
                 path: f.path.clone(),
                 steps,
-                track_result: None,
-                album_info: None,
                 channel: Some(channel),
-                from_stored: false,
-                clipping_prevented: false,
+                ..Default::default()
             })
             .collect();
         if jobs.is_empty() {
@@ -1485,11 +1480,7 @@ impl Mp3rgainApp {
         let groups = self.album_groups(&self.target_indices());
         if self.stored_reuse_active() {
             let needs_rescan = |g: &AlbumGroup| {
-                let all_fresh = g
-                    .rows
-                    .iter()
-                    .all(|&(idx, _)| self.files.get(idx).is_some_and(|f| f.album_info.is_some()));
-                !all_fresh && self.trusted_album_group(&g.rows).is_none()
+                !self.album_analyzed(&g.rows) && self.trusted_album_group(&g.rows).is_none()
             };
             if groups.iter().any(needs_rescan) {
                 let rescan: Vec<AlbumGroup> =
@@ -1535,11 +1526,7 @@ impl Mp3rgainApp {
         let mut jobs: Vec<ApplyJob> = Vec::new();
         for group in &groups {
             let rows = &group.rows;
-            let all_fresh = || {
-                rows.iter()
-                    .all(|&(idx, _)| self.files.get(idx).is_some_and(|f| f.album_info.is_some()))
-            };
-            if reuse && !all_fresh() {
+            if reuse && !self.album_analyzed(rows) {
                 if let Some(info) = self.trusted_album_group(rows) {
                     let steps = db_to_steps(target_offset + info.album_gain_db);
                     for &(idx, _) in rows {
@@ -1560,9 +1547,8 @@ impl Mp3rgainApp {
                                 AnalysisMode::Rg1,
                             )),
                             album_info: Some(info),
-                            channel: None,
                             from_stored: true,
-                            clipping_prevented: false,
+                            ..Default::default()
                         });
                     }
                     continue;
@@ -1582,9 +1568,7 @@ impl Mp3rgainApp {
                         steps: db_to_steps(gain_db),
                         track_result: f.apply_track_result(),
                         album_info: f.apply_album_info(),
-                        channel: None,
-                        from_stored: false,
-                        clipping_prevented: false,
+                        ..Default::default()
                     });
                 }
             }
@@ -2334,10 +2318,7 @@ mod tests {
             track_result: peak.map(|p| {
                 ReplayGainResult::from_stored_tags(0.0, p, AudioFileType::Mp3, AnalysisMode::Rg1)
             }),
-            album_info: None,
-            channel: None,
-            from_stored: false,
-            clipping_prevented: false,
+            ..Default::default()
         };
         let group = |rows: &[usize]| AlbumGroup {
             label: None,

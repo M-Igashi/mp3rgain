@@ -41,6 +41,8 @@ What ships today:
 
 - mp3rgui translation: French (@kartikbhai23) (#440, #516)
 - mp3rgui translation: Basque (@jokinzengotita) (#440, #518)
+- Library: `undo_gain_auto_with_options` and `delete_gain_tags_auto_with_options` take `TagWriteOptions` and can keep the file's mtime, so the CLI and mp3rgui no longer restore it themselves (as #463 did for the album range)
+- Internal cleanup after a whole-codebase review, with no change in output or written files
 
 ## Release history
 

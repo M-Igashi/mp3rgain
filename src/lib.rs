@@ -233,23 +233,7 @@ pub fn undo_gain_auto(file_path: &Path, layout: TagLayout) -> Result<usize> {
         #[cfg(not(feature = "aac"))]
         _ => return Err(Error::aac_unavailable()),
     }
-    let ape_has_undo = || {
-        ape::read_ape_tag_from_file(file_path)
-            .ok()
-            .flatten()
-            .is_some_and(|t| t.get(TAG_MP3GAIN_UNDO).is_some())
-    };
-    let id3v2_has_undo = || {
-        id3v2::read_id3v2_replaygain(file_path)
-            .ok()
-            .is_some_and(|rg| rg.undo.is_some())
-    };
-
-    let use_id3v2 = if layout.mp3gain_in_id3v2() {
-        id3v2_has_undo() || !ape_has_undo()
-    } else {
-        !ape_has_undo() && id3v2_has_undo()
-    };
+    let (use_id3v2, _) = mp3_undo_source(file_path, layout);
 
     // Issue #306: under the split layout the REPLAYGAIN_* values live in the
     // container that did not hold the undo tag, and they described the
@@ -285,6 +269,43 @@ pub fn delete_gain_tags_auto(file_path: &Path, layout: TagLayout) -> Result<()> 
             ape::delete_ape_tag(file_path)
         }
     }
+}
+
+/// Configuration for [`undo_gain_auto_with_options`] and
+/// [`delete_gain_tags_auto_with_options`].
+///
+/// Construct via `TagWriteOptions::default()` and set fields directly.
+#[derive(Debug, Clone, Default)]
+#[non_exhaustive]
+pub struct TagWriteOptions {
+    /// Which container the MP3 tags are in, as for [`undo_gain_auto`].
+    pub tag_layout: TagLayout,
+    /// `-p`: restore the file's mtime after the write, as
+    /// [`ApplyOptions::preserve_timestamp`] does for an apply.
+    pub preserve_timestamp: bool,
+}
+
+/// [`undo_gain_auto`] that can also keep the file's mtime, so a frontend does
+/// not have to wrap the call to restore it (as #463 did for the album range).
+/// The mtime is restored only when the undo changed something.
+pub fn undo_gain_auto_with_options(file_path: &Path, opts: &TagWriteOptions) -> Result<usize> {
+    let mtime = apply::read_mtime_if(file_path, opts.preserve_timestamp);
+    let frames = undo_gain_auto(file_path, opts.tag_layout)?;
+    if let (Some(mtime), true) = (mtime, frames > 0) {
+        apply::restore_timestamp(file_path, mtime);
+    }
+    Ok(frames)
+}
+
+/// [`delete_gain_tags_auto`] that can also keep the file's mtime, as
+/// [`undo_gain_auto_with_options`] does.
+pub fn delete_gain_tags_auto_with_options(file_path: &Path, opts: &TagWriteOptions) -> Result<()> {
+    let mtime = apply::read_mtime_if(file_path, opts.preserve_timestamp);
+    delete_gain_tags_auto(file_path, opts.tag_layout)?;
+    if let Some(mtime) = mtime {
+        apply::restore_timestamp(file_path, mtime);
+    }
+    Ok(())
 }
 
 /// Tag store a [`StoredGainTags`] snapshot was read from.
@@ -358,6 +379,26 @@ impl StoredGainTags {
             undo: rg.undo,
             minmax: rg.minmax,
             album_minmax: None,
+        }
+    }
+
+    /// Snapshot of an APEv2 tag's ReplayGain and mp3gain items, or of a file
+    /// without one.
+    fn from_ape(tag: Option<ape::ApeTag>) -> Self {
+        let Some(tag) = tag else {
+            return Self::empty(GainTagSource::Ape { tag_present: false });
+        };
+        let get = |key: &str| tag.get(key).map(str::to_string);
+        Self {
+            source: GainTagSource::Ape { tag_present: true },
+            track_gain: get(TAG_REPLAYGAIN_TRACK_GAIN),
+            track_peak: get(TAG_REPLAYGAIN_TRACK_PEAK),
+            album_gain: get(TAG_REPLAYGAIN_ALBUM_GAIN),
+            album_peak: get(TAG_REPLAYGAIN_ALBUM_PEAK),
+            algorithm: get(TAG_REPLAYGAIN_ALGORITHM),
+            undo: get(TAG_MP3GAIN_UNDO),
+            minmax: get(TAG_MP3GAIN_MINMAX),
+            album_minmax: get(TAG_MP3GAIN_ALBUM_MINMAX),
         }
     }
 
@@ -477,49 +518,22 @@ pub fn read_gain_tags_auto(file_path: &Path, layout: TagLayout) -> Result<Stored
     }
     if layout == TagLayout::Split {
         let (id3, id3_album_minmax) = id3v2::read_id3v2_stored(file_path)?;
-        let ape_tag = ape::read_ape_tag_from_file(file_path)?;
-        let ape_get = |key: &str| {
-            ape_tag
-                .as_ref()
-                .and_then(|t| t.get(key))
-                .map(str::to_string)
-        };
+        let ape = StoredGainTags::from_ape(ape::read_ape_tag_from_file(file_path)?);
         return Ok(StoredGainTags {
             source: GainTagSource::Split,
-            track_gain: id3
-                .track_gain
-                .or_else(|| ape_get(TAG_REPLAYGAIN_TRACK_GAIN)),
-            track_peak: id3
-                .track_peak
-                .or_else(|| ape_get(TAG_REPLAYGAIN_TRACK_PEAK)),
-            album_gain: id3
-                .album_gain
-                .or_else(|| ape_get(TAG_REPLAYGAIN_ALBUM_GAIN)),
-            album_peak: id3
-                .album_peak
-                .or_else(|| ape_get(TAG_REPLAYGAIN_ALBUM_PEAK)),
-            algorithm: id3.algorithm.or_else(|| ape_get(TAG_REPLAYGAIN_ALGORITHM)),
-            undo: ape_get(TAG_MP3GAIN_UNDO).or(id3.undo),
-            minmax: ape_get(TAG_MP3GAIN_MINMAX).or(id3.minmax),
-            album_minmax: ape_get(TAG_MP3GAIN_ALBUM_MINMAX).or(id3_album_minmax),
+            track_gain: id3.track_gain.or(ape.track_gain),
+            track_peak: id3.track_peak.or(ape.track_peak),
+            album_gain: id3.album_gain.or(ape.album_gain),
+            album_peak: id3.album_peak.or(ape.album_peak),
+            algorithm: id3.algorithm.or(ape.algorithm),
+            undo: ape.undo.or(id3.undo),
+            minmax: ape.minmax.or(id3.minmax),
+            album_minmax: ape.album_minmax.or(id3_album_minmax),
         });
     }
-    match ape::read_ape_tag_from_file(file_path)? {
-        Some(tag) => Ok(StoredGainTags {
-            source: GainTagSource::Ape { tag_present: true },
-            track_gain: tag.get(TAG_REPLAYGAIN_TRACK_GAIN).map(str::to_string),
-            track_peak: tag.get(TAG_REPLAYGAIN_TRACK_PEAK).map(str::to_string),
-            album_gain: tag.get(TAG_REPLAYGAIN_ALBUM_GAIN).map(str::to_string),
-            album_peak: tag.get(TAG_REPLAYGAIN_ALBUM_PEAK).map(str::to_string),
-            algorithm: tag.get(TAG_REPLAYGAIN_ALGORITHM).map(str::to_string),
-            undo: tag.get(TAG_MP3GAIN_UNDO).map(str::to_string),
-            minmax: tag.get(TAG_MP3GAIN_MINMAX).map(str::to_string),
-            album_minmax: tag.get(TAG_MP3GAIN_ALBUM_MINMAX).map(str::to_string),
-        }),
-        None => Ok(StoredGainTags::empty(GainTagSource::Ape {
-            tag_present: false,
-        })),
-    }
+    Ok(StoredGainTags::from_ape(ape::read_ape_tag_from_file(
+        file_path,
+    )?))
 }
 
 /// One file's stored RG1 values in album mode, from
@@ -602,32 +616,45 @@ pub fn read_undo_channel_steps(file_path: &Path, layout: TagLayout) -> Option<(i
         let (left, right) = ape::parse_undo_values(Some(undo));
         (left.wrapping_neg(), right.wrapping_neg())
     };
-    let from_ape = || {
-        let tag = ape::read_ape_tag_from_file(file_path).ok().flatten()?;
-        tag.get(TAG_MP3GAIN_UNDO).map(applied)
-    };
-    let from_id3v2 = || {
-        let rg = id3v2::read_id3v2_replaygain(file_path).ok()?;
-        rg.undo.as_deref().map(applied)
-    };
     match AudioFileType::from_path(file_path) {
         AudioFileType::Aac => {
             let undo_tags = mp4meta::read_undo_tags(file_path).ok()?;
             // AAC already stores the applied gain.
-            return undo_tags
+            undo_tags
                 .undo()
-                .map(|undo| ape::parse_undo_values(Some(undo)));
+                .map(|undo| ape::parse_undo_values(Some(undo)))
         }
         // Raw ADTS keeps the MP3 undo-delta convention, in ID3v2 only.
-        AudioFileType::Adts => return from_id3v2(),
-        _ => {}
+        AudioFileType::Adts => id3v2_undo(file_path).as_deref().map(applied),
+        // The container undo_gain_auto would roll back from.
+        _ => mp3_undo_source(file_path, layout).1.as_deref().map(applied),
     }
-    // Same fallback order as undo_gain_auto, so the reported value matches
-    // what an undo would actually roll back.
-    if layout.mp3gain_in_id3v2() {
-        from_id3v2().or_else(from_ape)
-    } else {
-        from_ape().or_else(from_id3v2)
+}
+
+fn id3v2_undo(file_path: &Path) -> Option<String> {
+    id3v2::read_id3v2_replaygain(file_path).ok()?.undo
+}
+
+/// Which container an MP3's undo comes from, `true` for ID3v2, with its
+/// `MP3GAIN_UNDO` value: the layout's own container, unless only the other
+/// one holds an undo tag. With neither, the layout's own, so the undo reports
+/// that container's missing tag.
+fn mp3_undo_source(file_path: &Path, layout: TagLayout) -> (bool, Option<String>) {
+    let read = |id3v2: bool| {
+        if id3v2 {
+            id3v2_undo(file_path)
+        } else {
+            let tag = ape::read_ape_tag_from_file(file_path).ok().flatten()?;
+            tag.get(TAG_MP3GAIN_UNDO).map(str::to_string)
+        }
+    };
+    let own = layout.mp3gain_in_id3v2();
+    match read(own) {
+        Some(undo) => (own, Some(undo)),
+        None => match read(!own) {
+            Some(undo) => (!own, Some(undo)),
+            None => (own, None),
+        },
     }
 }
 

@@ -203,7 +203,7 @@ pub struct ReplayGainResult {
 }
 
 impl ReplayGainResult {
-    #[allow(dead_code)]
+    #[cfg_attr(not(feature = "replaygain"), allow(dead_code))]
     pub(crate) fn new(
         loudness_db: f64,
         gain_db: f64,
@@ -359,7 +359,7 @@ pub struct AlbumGainResult {
 }
 
 impl AlbumGainResult {
-    #[allow(dead_code)]
+    #[cfg_attr(not(feature = "replaygain"), allow(dead_code))]
     pub(crate) fn new(
         tracks: Vec<ReplayGainResult>,
         album_loudness_db: f64,
@@ -1556,13 +1556,11 @@ fn analyze_track_decoded(
 }
 
 /// Analyze a single track and calculate ReplayGain
-#[cfg(feature = "replaygain")]
 pub fn analyze_track(file_path: &Path) -> Result<ReplayGainResult> {
     analyze_track_with_index(file_path, None)
 }
 
 /// Analyze a single track with optional track index selection
-#[cfg(feature = "replaygain")]
 pub fn analyze_track_with_index(
     file_path: &Path,
     track_index: Option<u32>,
@@ -1576,7 +1574,6 @@ pub fn analyze_track_with_index(
 /// other modes measure BS.1770 integrated loudness and compute the gain
 /// against the mode's target level. `on_progress` behaves like
 /// [`analyze_track_with_progress`].
-#[cfg(feature = "replaygain")]
 pub fn analyze_track_with_mode(
     file_path: &Path,
     track_index: Option<u32>,
@@ -1648,7 +1645,6 @@ pub fn analyze_track_with_options(
 /// decoded packet. Use this to drive a progress bar during analysis.
 ///
 /// Originally requested by @Sappharad in #106 (mp3gain-style byte progress).
-#[cfg(feature = "replaygain")]
 pub fn analyze_track_with_progress(
     file_path: &Path,
     track_index: Option<u32>,
@@ -2437,7 +2433,6 @@ pub struct AlbumAnalysisOptions<'a> {
 /// Convenience wrapper over [`analyze_album_with_options`]. A file that
 /// [`Error::drops_from_album`] names is left out even here, so the album can
 /// hold fewer tracks than `files`; use the full report to tell which.
-#[cfg(feature = "replaygain")]
 pub fn analyze_album(files: &[&Path]) -> Result<AlbumGainResult> {
     Ok(analyze_album_with_options(files, &AlbumAnalysisOptions::default())?.album)
 }
@@ -2637,72 +2632,10 @@ impl<'a> AlbumFold<'a> {
 /// Always fails with [`Error::FeatureNotAvailable`] in a build without the
 /// `replaygain` feature.
 #[cfg(not(feature = "replaygain"))]
-pub fn analyze_track(_file_path: &Path) -> Result<ReplayGainResult> {
-    Err(Error::FeatureNotAvailable {
-        feature: "ReplayGain analysis",
-        feature_flag: "replaygain",
-    })
-}
-
-/// Always fails with [`Error::FeatureNotAvailable`] in a build without the
-/// `replaygain` feature.
-#[cfg(not(feature = "replaygain"))]
-pub fn analyze_track_with_index(
-    _file_path: &Path,
-    _track_index: Option<u32>,
-) -> Result<ReplayGainResult> {
-    Err(Error::FeatureNotAvailable {
-        feature: "ReplayGain analysis",
-        feature_flag: "replaygain",
-    })
-}
-
-/// Always fails with [`Error::FeatureNotAvailable`] in a build without the
-/// `replaygain` feature.
-#[cfg(not(feature = "replaygain"))]
-pub fn analyze_track_with_mode(
-    _file_path: &Path,
-    _track_index: Option<u32>,
-    _mode: AnalysisMode,
-    _on_progress: Option<&(dyn Fn(u64, u64) + Sync)>,
-) -> Result<ReplayGainResult> {
-    Err(Error::FeatureNotAvailable {
-        feature: "ReplayGain analysis",
-        feature_flag: "replaygain",
-    })
-}
-
-/// Always fails with [`Error::FeatureNotAvailable`] in a build without the
-/// `replaygain` feature.
-#[cfg(not(feature = "replaygain"))]
 pub fn analyze_track_with_options(
     _file_path: &Path,
     _opts: &TrackAnalysisOptions,
 ) -> Result<ReplayGainResult> {
-    Err(Error::FeatureNotAvailable {
-        feature: "ReplayGain analysis",
-        feature_flag: "replaygain",
-    })
-}
-
-/// Always fails with [`Error::FeatureNotAvailable`] in a build without the
-/// `replaygain` feature.
-#[cfg(not(feature = "replaygain"))]
-pub fn analyze_track_with_progress(
-    _file_path: &Path,
-    _track_index: Option<u32>,
-    _on_progress: &(dyn Fn(u64, u64) + Sync),
-) -> Result<ReplayGainResult> {
-    Err(Error::FeatureNotAvailable {
-        feature: "ReplayGain analysis",
-        feature_flag: "replaygain",
-    })
-}
-
-/// Always fails with [`Error::FeatureNotAvailable`] in a build without the
-/// `replaygain` feature.
-#[cfg(not(feature = "replaygain"))]
-pub fn analyze_album(_files: &[&Path]) -> Result<AlbumGainResult> {
     Err(Error::FeatureNotAvailable {
         feature: "ReplayGain analysis",
         feature_flag: "replaygain",
@@ -2738,7 +2671,7 @@ pub struct PeakAmplitudeResult {
 }
 
 impl PeakAmplitudeResult {
-    #[allow(dead_code)]
+    #[cfg_attr(not(feature = "replaygain"), allow(dead_code))]
     pub(crate) fn new(peak: f64, peak_pcm: f64, sample_rate: u32) -> Self {
         Self {
             peak,

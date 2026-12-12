@@ -38,7 +38,6 @@ impl Mp3Analysis {
         min_gain: u8,
         max_gain: u8,
         avg_gain: f64,
-        headroom_steps: i32,
     ) -> Self {
         Self {
             frame_count,
@@ -47,7 +46,7 @@ impl Mp3Analysis {
             min_gain,
             max_gain,
             avg_gain,
-            headroom_steps,
+            headroom_steps: (MAX_GAIN - max_gain) as i32,
         }
     }
 
@@ -255,7 +254,6 @@ pub fn analyze_data(data: &[u8]) -> Result<Mp3Analysis> {
     })?;
 
     let avg_gain = total_gain as f64 / gain_count as f64;
-    let headroom_steps = (MAX_GAIN - max_gain) as i32;
 
     Ok(Mp3Analysis::new(
         frame_count,
@@ -264,7 +262,6 @@ pub fn analyze_data(data: &[u8]) -> Result<Mp3Analysis> {
         min_gain,
         max_gain,
         avg_gain,
-        headroom_steps,
     ))
 }
 
@@ -364,16 +361,11 @@ pub fn read_channel_mode(file_path: &Path) -> Result<ChannelMode> {
     let read_err = |e| Error::io_read(file_path, e);
     let mut file = open_after_id3v2(file_path).map_err(|e| Error::io_open(file_path, e))?;
 
-    let mut window = vec![0u8; WINDOW];
-    let mut filled = 0;
-    while filled < window.len() {
-        let n = file.read(&mut window[filled..]).map_err(read_err)?;
-        if n == 0 {
-            break;
-        }
-        filled += n;
-    }
-    window.truncate(filled);
+    let mut window = Vec::with_capacity(WINDOW);
+    file.by_ref()
+        .take(WINDOW as u64)
+        .read_to_end(&mut window)
+        .map_err(read_err)?;
     if let Some(header) = first_frame_header(&window) {
         return Ok(header.channel_mode);
     }

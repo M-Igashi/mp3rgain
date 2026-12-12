@@ -451,7 +451,7 @@ pub(crate) fn write_with_ape_tag(path: &Path, data: &[u8], tag: &ApeTag) -> std:
 fn rewrite_ape_tail(
     file_path: &Path,
     flush: Flush,
-    mutate: impl FnOnce(&mut ApeTag),
+    mutate: impl FnOnce(&mut ApeTag) -> bool,
 ) -> Result<()> {
     let read_only = crate::apply::is_read_only(file_path);
     let mut file = fs::OpenOptions::new()
@@ -501,10 +501,11 @@ fn rewrite_ape_tail(
         id3v1 = probe[probe.len() - 128..].to_vec();
     }
 
-    mutate(&mut tag);
-    // No tag before and none after: the tail would be rewritten byte for byte,
-    // so leave the file (and its mtime) alone.
-    if !had_tag && tag.items.is_empty() {
+    // `mutate` changed nothing, or there was no tag before and none after:
+    // the tail would be rewritten byte for byte, so leave the file (and its
+    // mtime) alone.
+    let changed = mutate(&mut tag);
+    if !changed || (!had_tag && tag.items.is_empty()) {
         return Ok(());
     }
     if read_only {
@@ -541,7 +542,10 @@ enum Flush {
 
 /// Write APEv2 tag to file, replacing any existing tag (tail-only rewrite).
 pub fn write_ape_tag(file_path: &Path, tag: &ApeTag) -> Result<()> {
-    rewrite_ape_tail(file_path, Flush::Now, |t| *t = tag.clone())
+    rewrite_ape_tail(file_path, Flush::Now, |t| {
+        *t = tag.clone();
+        true
+    })
 }
 
 /// ReplayGain analysis values written into an APEv2 tag (issue #204).
@@ -571,7 +575,10 @@ pub struct ApeReplayGain {
 /// `MP3GAIN_MINMAX`) are preserved — only the ReplayGain keys present in
 /// `rg` are set.
 pub fn write_ape_replaygain(file_path: &Path, rg: &ApeReplayGain) -> Result<()> {
-    rewrite_ape_tail(file_path, Flush::Now, |tag| tag.set_replaygain(rg))
+    rewrite_ape_tail(file_path, Flush::Now, |tag| {
+        tag.set_replaygain(rg);
+        true
+    })
 }
 
 /// Drop the `REPLAYGAIN_*` items from `file_path`'s APEv2 tag, keeping
@@ -582,12 +589,11 @@ pub fn write_ape_replaygain(file_path: &Path, rg: &ApeReplayGain) -> Result<()> 
 /// `-s a` run would go stale the moment the ID3v2 values are rewritten. Files
 /// with no APEv2 ReplayGain items are left untouched rather than rewritten.
 pub(crate) fn remove_ape_replaygain(file_path: &Path) -> Result<()> {
-    let has_rg = read_ape_tag_from_file(file_path)?
-        .is_some_and(|tag| REPLAYGAIN_KEYS.iter().any(|k| tag.get(k).is_some()));
-    if !has_rg {
-        return Ok(());
-    }
-    rewrite_ape_tail(file_path, Flush::Now, |tag| tag.remove_replaygain())
+    rewrite_ape_tail(file_path, Flush::Now, |tag| {
+        let has_rg = REPLAYGAIN_KEYS.iter().any(|k| tag.get(k).is_some());
+        tag.remove_replaygain();
+        has_rg
+    })
 }
 
 /// The values mp3gain keeps in its tag, whichever container that is: the undo
@@ -609,20 +615,16 @@ pub(crate) const MP3GAIN_VALUE_KEYS: [&str; 8] = [
 /// them into ID3v2, as mp3gain's `-s i` does (issue #449). A file with none is
 /// left untouched. For a temp file only, which is synced at its rename.
 pub(crate) fn take_ape_mp3gain_values(file_path: &Path) -> Result<Vec<(String, String)>> {
-    let Some(tag) = read_ape_tag_from_file(file_path)? else {
-        return Ok(Vec::new());
-    };
-    let values: Vec<(String, String)> = MP3GAIN_VALUE_KEYS
-        .iter()
-        .filter_map(|&key| tag.get(key).map(|v| (key.to_string(), v.to_string())))
-        .collect();
-    if !values.is_empty() {
-        rewrite_ape_tail(file_path, Flush::AtRename, |tag| {
-            for (key, _) in &values {
+    let mut values = Vec::new();
+    rewrite_ape_tail(file_path, Flush::AtRename, |tag| {
+        for key in MP3GAIN_VALUE_KEYS {
+            if let Some(value) = tag.get(key) {
+                values.push((key.to_string(), value.to_string()));
                 tag.remove(key);
             }
-        })?;
-    }
+        }
+        !values.is_empty()
+    })?;
     Ok(values)
 }
 
@@ -644,15 +646,12 @@ pub(crate) const UNDONE_KEYS: [&str; 6] = [
 /// untouched rather than rewritten. For a temp file only, which is synced at
 /// its rename.
 pub(crate) fn remove_ape_undone_gain_values(file_path: &Path) -> Result<()> {
-    let has_stale = read_ape_tag_from_file(file_path)?
-        .is_some_and(|tag| UNDONE_KEYS.iter().any(|k| tag.get(k).is_some()));
-    if !has_stale {
-        return Ok(());
-    }
     rewrite_ape_tail(file_path, Flush::AtRename, |tag| {
+        let has_stale = UNDONE_KEYS.iter().any(|k| tag.get(k).is_some());
         for key in UNDONE_KEYS {
             tag.remove(key);
         }
+        has_stale
     })
 }
 
@@ -661,13 +660,8 @@ pub(crate) fn remove_ape_undone_gain_values(file_path: &Path) -> Result<()> {
 /// Files carrying none of them are left untouched rather than rewritten. For
 /// a temp file only, which is synced at its rename.
 pub(crate) fn shift_ape_stored_gain(file_path: &Path, steps: i32, wrap: bool) -> Result<()> {
-    let has_values = read_ape_tag_from_file(file_path)?
-        .is_some_and(|mut tag| tag.shift_stored_gain(steps, wrap));
-    if !has_values {
-        return Ok(());
-    }
     rewrite_ape_tail(file_path, Flush::AtRename, |tag| {
-        tag.shift_stored_gain(steps, wrap);
+        tag.shift_stored_gain(steps, wrap)
     })
 }
 
@@ -677,7 +671,8 @@ pub(crate) fn shift_ape_stored_gain(file_path: &Path, steps: i32, wrap: bool) ->
 /// #210); the same value is stored on every file in the album.
 pub fn write_ape_album_minmax(file_path: &Path, min: u8, max: u8) -> Result<()> {
     rewrite_ape_tail(file_path, Flush::Now, |tag| {
-        tag.set(TAG_MP3GAIN_ALBUM_MINMAX, &format_minmax(min, max))
+        tag.set(TAG_MP3GAIN_ALBUM_MINMAX, &format_minmax(min, max));
+        true
     })
 }
 
@@ -685,13 +680,19 @@ pub fn write_ape_album_minmax(file_path: &Path, min: u8, max: u8) -> Result<()> 
 /// preserving all other items (issue #437). For a temp file only, which is
 /// synced at its rename.
 pub(crate) fn write_ape_minmax(file_path: &Path, min: u8, max: u8) -> Result<()> {
-    rewrite_ape_tail(file_path, Flush::AtRename, |tag| tag.set_minmax(min, max))
+    rewrite_ape_tail(file_path, Flush::AtRename, |tag| {
+        tag.set_minmax(min, max);
+        true
+    })
 }
 
 /// Delete APEv2 tag from file (tail-only truncate; a trailing ID3v1 block
 /// is preserved)
 pub fn delete_ape_tag(file_path: &Path) -> Result<()> {
-    rewrite_ape_tail(file_path, Flush::Now, |tag| tag.items.clear())
+    rewrite_ape_tail(file_path, Flush::Now, |tag| {
+        tag.items.clear();
+        true
+    })
 }
 
 /// Format an undo tag value: `+LLL,+RRR,W|N`.

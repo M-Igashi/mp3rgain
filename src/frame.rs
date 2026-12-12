@@ -374,6 +374,12 @@ pub(crate) fn is_xing_frame(data: &[u8], frame_offset: usize, header: &FrameHead
     marker == b"Xing" || marker == b"Info"
 }
 
+/// A Fraunhofer VBRI header sits 32 bytes after the 4-byte frame header,
+/// whatever the MPEG version, channel mode, or CRC.
+pub(crate) fn is_vbri_frame(frame: &[u8]) -> bool {
+    frame.get(36..40) == Some(b"VBRI".as_slice())
+}
+
 /// Header of the frame starting at `pos`, if it is a valid one: another sync
 /// word follows it, or it ends exactly at `audio_end`.
 pub(crate) fn frame_at(data: &[u8], pos: usize, audio_end: usize) -> Option<FrameHeader> {

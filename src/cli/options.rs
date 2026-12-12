@@ -19,6 +19,18 @@ pub enum StoredTagMode {
     Skip,   // -s s: Skip (don't write) stored tag info
 }
 
+impl StoredTagMode {
+    /// The `-s` flag that selects this mode, for conflict messages.
+    pub fn flag(self) -> Option<&'static str> {
+        match self {
+            Self::None => None,
+            Self::Check => Some("-s c"),
+            Self::Delete => Some("-s d"),
+            Self::Skip => Some("-s s"),
+        }
+    }
+}
+
 /// `--album-by`: what counts as one album under `-a` (issues #324, #331, #333).
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub enum AlbumGrouping {

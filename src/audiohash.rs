@@ -230,12 +230,6 @@ fn mp3_gain(frame: &[u8], loc: &GainLocation) -> u8 {
     }
 }
 
-/// A Fraunhofer VBRI header sits 32 bytes after the 4-byte frame header,
-/// whatever the MPEG version, channel mode, or CRC.
-fn is_vbri_frame(frame: &[u8]) -> bool {
-    frame.get(36..40) == Some(b"VBRI".as_slice())
-}
-
 /// `frame` as hashed: the private, copyright, and original bits cleared, the
 /// `global_gain` fields at `gains` set to 0, and the CRC left out.
 fn mp3_body(body: &mut Vec<u8>, frame: &[u8], header: &FrameHeader, gains: &[GainLocation]) {
@@ -273,7 +267,7 @@ fn mp3(data: &[u8]) -> Result<[u8; 32]> {
     }; MAX_GAIN_LOCATIONS];
     let first_nonzero = frames.iter().find_map(|(frame_pos, header)| {
         let frame = &data[*frame_pos..frame_pos + header.frame_size];
-        if is_vbri_frame(frame) {
+        if frame::is_vbri_frame(frame) {
             return None;
         }
         let len = frame::calculate_gain_locations(0, header, &mut locations);
@@ -289,7 +283,7 @@ fn mp3(data: &[u8]) -> Result<[u8; 32]> {
     for (frame_pos, header) in &frames {
         mp3_other_frames(&mut units, &mut body, data, gap_start, *frame_pos);
         let frame = &data[*frame_pos..frame_pos + header.frame_size];
-        if !is_vbri_frame(frame) {
+        if !frame::is_vbri_frame(frame) {
             let len = frame::calculate_gain_locations(0, header, &mut locations);
             let gains = &locations[..len];
             mp3_body(&mut body, frame, header, gains);
@@ -318,7 +312,7 @@ fn mp3_other_frames(units: &mut Units, body: &mut Vec<u8>, data: &[u8], start: u
                     || (next + 4 <= end && frame::parse_header(&data[next..]).is_some()));
             if chained {
                 let frame = &data[pos..next];
-                if !frame::is_xing_frame(data, pos, &header) && !is_vbri_frame(frame) {
+                if !frame::is_xing_frame(data, pos, &header) && !frame::is_vbri_frame(frame) {
                     mp3_body(body, frame, &header, &[]);
                     units.push(MP3_OTHER_FRAME, body, []);
                 }
