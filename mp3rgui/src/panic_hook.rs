@@ -18,7 +18,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 /// Where panics are recorded: next to eframe's own `app.ron`, so a portable
 /// install leaves no new directory behind. `None` if eframe has no data dir.
 fn log_path() -> Option<PathBuf> {
-    eframe::storage_dir("mp3rgain").map(|dir| dir.join("panic.log"))
+    eframe::storage_dir(crate::APP_NAME).map(|dir| dir.join("panic.log"))
 }
 
 /// Appends normally; a log past this size is truncated first so repeated

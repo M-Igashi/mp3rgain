@@ -89,8 +89,8 @@ impl BoxHeader {
             Err(e) => return Err(e),
         }
 
-        let size = u32::from_be_bytes([buf[0], buf[1], buf[2], buf[3]]);
-        let box_type = u32::from_be_bytes([buf[4], buf[5], buf[6], buf[7]]);
+        let size = read_u32_be(&buf, 0);
+        let box_type = read_u32_be(&buf, 4);
 
         let (size, header_size) = if size == 1 {
             // Extended size
@@ -328,7 +328,7 @@ pub struct UndoTags {
 }
 
 impl UndoTags {
-    #[allow(dead_code)]
+    #[cfg_attr(not(feature = "aac"), allow(dead_code))]
     pub(crate) fn new(undo: Option<String>, minmax: Option<String>) -> Self {
         Self { undo, minmax }
     }
@@ -1590,7 +1590,7 @@ fn trak_bitrate_kbps(data: &[u8], trak_start: usize, trak_size: usize) -> Option
         let sizes = stsz.get(12..12 + sample_count.checked_mul(4)?)?;
         sizes
             .chunks_exact(4)
-            .map(|b| u32::from_be_bytes([b[0], b[1], b[2], b[3]]) as u64)
+            .map(|b| read_u32_be(b, 0) as u64)
             .sum()
     };
 

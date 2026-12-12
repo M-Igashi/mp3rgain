@@ -289,11 +289,7 @@ fn apply_with_options_inner(file_path: &Path, opts: &ApplyOptions) -> Result<App
     #[cfg(feature = "aac")]
     if is_aac && actual_steps != 0 {
         if aac_analysis.is_none() {
-            aac_analysis = if container == AudioFileType::Adts {
-                adts::analyze_adts_gains(file_path).ok()
-            } else {
-                aac::analyze_aac_gains(file_path).ok()
-            };
+            aac_analysis = analyze_aac_container(file_path, container);
         }
         for loc in aac_analysis.iter().flat_map(|a| a.gain_locations()) {
             saturation.tally(loc.original_gain(), actual_steps);
@@ -391,6 +387,15 @@ fn predict_apply_inner(file_path: &Path, opts: &ApplyOptions) -> Result<ApplyRep
     })
 }
 
+#[cfg(feature = "aac")]
+fn analyze_aac_container(file_path: &Path, container: AudioFileType) -> AacAnalysisCache {
+    if container == AudioFileType::Adts {
+        adts::analyze_adts_gains(file_path).ok()
+    } else {
+        aac::analyze_aac_gains(file_path).ok()
+    }
+}
+
 fn check_clipping(
     file_path: &Path,
     opts: &ApplyOptions,
@@ -446,11 +451,7 @@ fn check_clipping(
     let headroom = if container.is_aac_bitstream() {
         #[cfg(feature = "aac")]
         {
-            let analysis = if container == AudioFileType::Adts {
-                adts::analyze_adts_gains(file_path).ok()
-            } else {
-                aac::analyze_aac_gains(file_path).ok()
-            };
+            let analysis = analyze_aac_container(file_path, container);
             let headroom = analysis
                 .as_ref()
                 .map(|a| (MAX_GAIN as i32).saturating_sub(a.max_gain() as i32));

@@ -119,6 +119,14 @@ pub fn save_original_mtime(file: &Path, opts: &Options) -> Option<SystemTime> {
     mp3rgain::apply::read_mtime_if(file, opts.preserve_timestamp && !opts.dry_run)
 }
 
+/// The tag layout and `-p` for the library's undo and tag delete.
+pub fn tag_write_options(opts: &Options) -> mp3rgain::TagWriteOptions {
+    let mut write_opts = mp3rgain::TagWriteOptions::default();
+    write_opts.tag_layout = opts.tag_layout;
+    write_opts.preserve_timestamp = opts.preserve_timestamp;
+    write_opts
+}
+
 /// Render the user-visible clipping warning after a real or predicted apply.
 ///
 /// Handles both diagnostics from [`mp3rgain::ApplyReport`]: headroom-based

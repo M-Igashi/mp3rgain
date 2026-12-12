@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 use crate::cli::options::{Options, OutputFormat};
 use crate::commands::utils::{finish_with_summary, finish_without_summary, for_each_file};
 use crate::json_output::{FileStatus, JsonFileResult};
-use crate::processors::utils::{report_file_error, restore_timestamp, save_original_mtime};
+use crate::processors::utils::{report_file_error, tag_write_options};
 use crate::util::{get_filename, get_path};
 
 /// What to say when a file carries no gain tags at all, for `source`'s
@@ -152,7 +152,7 @@ fn process_delete_tags(file: &Path, opts: &Options) -> Result<(JsonFileResult, S
         ));
     }
 
-    let original_mtime = save_original_mtime(file, opts);
+    let write_opts = tag_write_options(opts);
 
     // -u -s d (issue #305): undo the frame-level gain before the tags,
     // including MP3GAIN_UNDO, are destroyed. A file with nothing to undo
@@ -161,7 +161,7 @@ fn process_delete_tags(file: &Path, opts: &Options) -> Result<(JsonFileResult, S
     let mut undone_frames: Option<usize> = None;
     if opts.undo {
         use mp3rgain::Error as GainError;
-        match mp3rgain::undo_gain_auto(file, opts.tag_layout) {
+        match mp3rgain::undo_gain_auto_with_options(file, &write_opts) {
             Ok(frames) => undone_frames = Some(frames),
             Err(GainError::NoApeTag | GainError::NoUndoTag | GainError::NoId3v2UndoTag) => {
                 undone_frames = Some(0);
@@ -170,14 +170,10 @@ fn process_delete_tags(file: &Path, opts: &Options) -> Result<(JsonFileResult, S
         }
     }
 
-    let delete_result = mp3rgain::delete_gain_tags_auto(file, opts.tag_layout);
+    let delete_result = mp3rgain::delete_gain_tags_auto_with_options(file, &write_opts);
 
     match delete_result {
         Ok(()) => {
-            if let Some(mtime) = original_mtime {
-                restore_timestamp(file, mtime);
-            }
-
             if opts.text_output() {
                 let note = match undone_frames {
                     Some(frames) if frames > 0 => {

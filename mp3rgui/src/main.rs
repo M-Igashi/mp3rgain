@@ -13,6 +13,9 @@ mod worker;
 
 use app::Mp3rgainApp;
 
+/// eframe's app id: it names the settings directory, which `panic.log` shares.
+const APP_NAME: &str = "mp3rgain";
+
 fn main() {
     panic_hook::install();
 
@@ -26,7 +29,7 @@ fn main() {
     };
 
     if let Err(e) = eframe::run_native(
-        "mp3rgain",
+        APP_NAME,
         options,
         Box::new(|cc| Ok(Box::new(Mp3rgainApp::new(cc)))),
     ) {

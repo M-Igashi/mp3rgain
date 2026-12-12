@@ -9,13 +9,13 @@
 //! `ctx.request_repaint()` so egui actually redraws.
 
 use mp3rgain::apply::{
-    apply_with_options, predict_apply, read_mtime_if, restore_timestamp,
-    write_album_minmax_with_options, AlbumMinmaxOptions, ApplyOptions,
+    apply_with_options, predict_apply, write_album_minmax_with_options, AlbumMinmaxOptions,
+    ApplyOptions,
 };
 use mp3rgain::replaygain::{self, AnalysisMode, ReplayGainResult};
 use mp3rgain::{
     read_bitrate, read_gain_tags_auto, AacAlbumInfo, Bitrate, Channel, GainTagSource,
-    StoredGainTags, TagLayout,
+    StoredGainTags, TagLayout, TagWriteOptions,
 };
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -180,6 +180,7 @@ impl WorkerHandle {
 }
 
 /// A single apply job. Built by the UI side, consumed by the worker.
+#[derive(Default)]
 pub struct ApplyJob {
     pub idx: usize,
     pub path: PathBuf,
@@ -634,6 +635,7 @@ pub fn spawn_undo(
     jobs: Vec<(usize, PathBuf)>,
     ui_opts: ApplyOptionsUi,
 ) -> WorkerHandle {
+    let write_opts = tag_write_options(ui_opts.tag_layout, ui_opts.preserve_timestamp);
     let (tx, rx) = mpsc::channel();
     let cancel = Arc::new(AtomicBool::new(false));
     let cancel_w = Arc::clone(&cancel);
@@ -650,8 +652,6 @@ pub fn spawn_undo(
             run_job_pool(jobs, &cancel_w, move |(idx, path)| {
                 send(&tx, &ctx, WorkerEvent::FileStart { idx });
 
-                let original_mtime = read_mtime_if(&path, ui_opts.preserve_timestamp);
-
                 // Peek at the undo tag before running undo, so we can tell the
                 // UI how many steps to reverse on the display. We can't read
                 // it after undo because undo_gain_auto deletes the tag (issue #171).
@@ -662,16 +662,13 @@ pub fn spawn_undo(
                         None => Some(0),
                     };
 
-                let result = mp3rgain::undo_gain_auto(&path, ui_opts.tag_layout);
+                let result = mp3rgain::undo_gain_auto_with_options(&path, &write_opts);
                 match result {
                     Ok(0) => {
                         skipped.fetch_add(1, Ordering::Relaxed);
                         send(&tx, &ctx, WorkerEvent::FileUndoSkipped { idx });
                     }
                     Ok(_) => {
-                        if let Some(mtime) = original_mtime {
-                            restore_timestamp(&path, mtime);
-                        }
                         undone.fetch_add(1, Ordering::Relaxed);
                         send(&tx, &ctx, WorkerEvent::FileUndone { idx, steps_undone });
                     }
@@ -729,6 +726,7 @@ pub fn spawn_delete_tags(
     layout: TagLayout,
     preserve_timestamp: bool,
 ) -> WorkerHandle {
+    let write_opts = tag_write_options(layout, preserve_timestamp);
     let (tx, rx) = mpsc::channel();
     let cancel = Arc::new(AtomicBool::new(false));
     let cancel_w = Arc::clone(&cancel);
@@ -744,15 +742,10 @@ pub fn spawn_delete_tags(
             run_job_pool(jobs, &cancel_w, move |(idx, path)| {
                 send(&tx, &ctx, WorkerEvent::FileStart { idx });
 
-                let original_mtime = read_mtime_if(&path, preserve_timestamp);
-
-                let result = mp3rgain::delete_gain_tags_auto(&path, layout);
+                let result = mp3rgain::delete_gain_tags_auto_with_options(&path, &write_opts);
 
                 match result {
                     Ok(()) => {
-                        if let Some(m) = original_mtime {
-                            restore_timestamp(&path, m);
-                        }
                         deleted.fetch_add(1, Ordering::Relaxed);
                         send(&tx, &ctx, WorkerEvent::TagsDeleted { idx });
                     }
@@ -962,6 +955,13 @@ fn build_apply_options(
     opts.wrap = ui_opts.wrap;
     opts.preserve_timestamp = ui_opts.preserve_timestamp;
     opts.tag_layout = ui_opts.tag_layout;
+    opts
+}
+
+fn tag_write_options(tag_layout: TagLayout, preserve_timestamp: bool) -> TagWriteOptions {
+    let mut opts = TagWriteOptions::default();
+    opts.tag_layout = tag_layout;
+    opts.preserve_timestamp = preserve_timestamp;
     opts
 }
 

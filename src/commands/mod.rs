@@ -58,6 +58,9 @@ pub fn run(mut opts: Options) -> Result<()> {
     // Default is std::thread::available_parallelism(); -j 1 forces serial.
     let threads = threading::effective_threads(&opts);
     threading::install_global_pool(threads);
+    // Resolved once, so later effective_threads calls do not re-read the
+    // environment.
+    opts.threads = Some(threads);
     // Dividing a track across workers only pays when the pool would otherwise
     // sit idle, which is decided by the whole run rather than by any one
     // album or file (issue #337).

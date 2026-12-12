@@ -1,5 +1,5 @@
 use super::theme;
-use super::widgets::badge;
+use super::widgets::{badge, caption};
 use crate::app::{ClickMode, FileStatus, Mp3rgainApp, SortColumn};
 use crate::worker::StoredTagsView;
 
@@ -96,11 +96,6 @@ fn sort_header(
     if resp.clicked() {
         app.toggle_sort(column);
     }
-}
-
-fn header_label(ui: &mut egui::Ui, label: String) -> egui::Response {
-    let p = theme::palette(ui);
-    ui.label(egui::RichText::new(label).color(p.muted))
 }
 
 /// Header cell: a rule under the header row, then the contents, right
@@ -311,7 +306,7 @@ pub fn render(app: &mut Mp3rgainApp, ui: &mut egui::Ui) {
                 });
                 header.col(|ui| {
                     header_cell(ui, false, |ui| {
-                        header_label(ui, tr!("Clip"));
+                        caption(ui, tr!("Clip"));
                     });
                 });
                 header.col(|ui| {
@@ -321,7 +316,7 @@ pub fn render(app: &mut Mp3rgainApp, ui: &mut egui::Ui) {
                 });
                 header.col(|ui| {
                     header_cell(ui, false, |ui| {
-                        header_label(ui, tr!("Clip(T)"));
+                        caption(ui, tr!("Clip(T)"));
                     });
                 });
                 header.col(|ui| {
@@ -336,12 +331,12 @@ pub fn render(app: &mut Mp3rgainApp, ui: &mut egui::Ui) {
                 });
                 header.col(|ui| {
                     header_cell(ui, false, |ui| {
-                        header_label(ui, tr!("Clip(A)"));
+                        caption(ui, tr!("Clip(A)"));
                     });
                 });
                 header.col(|ui| {
                     header_cell(ui, false, |ui| {
-                        header_label(ui, tr!("Stored RG")).on_hover_text(tr!(
+                        caption(ui, tr!("Stored RG")).on_hover_text(tr!(
                             "Existing ReplayGain/undo tags read from the file. \
                              Run Analysis > Check Stored Tags to populate. \
                              Hover a cell for full tag details."

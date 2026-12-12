@@ -433,24 +433,16 @@ pub fn parse_args(args: &[String]) -> Result<Options> {
         if !(opts.track_gain || opts.album_gain || opts.skip_album) {
             anyhow::bail!("--tags-only requires -r, -a or -e (there is no analysis to write)");
         }
-        let conflict = if opts.gain_steps.is_some() {
-            Some("-g")
-        } else if opts.channel_gain.is_some() {
-            Some("-l")
-        } else if opts.undo {
-            Some("-u")
-        } else if opts.wrap_gain {
-            Some("-w")
-        } else if opts.max_amplitude_only {
-            Some("-x")
-        } else {
-            match opts.stored_tag_mode {
-                StoredTagMode::Check => Some("-s c"),
-                StoredTagMode::Delete => Some("-s d"),
-                StoredTagMode::Skip => Some("-s s"),
-                StoredTagMode::None => None,
-            }
-        };
+        let conflict = [
+            (opts.gain_steps.is_some(), "-g"),
+            (opts.channel_gain.is_some(), "-l"),
+            (opts.undo, "-u"),
+            (opts.wrap_gain, "-w"),
+            (opts.max_amplitude_only, "-x"),
+        ]
+        .into_iter()
+        .find_map(|(set, flag)| set.then_some(flag))
+        .or(opts.stored_tag_mode.flag());
         if let Some(flag) = conflict {
             anyhow::bail!("--tags-only cannot be combined with {}", flag);
         }
@@ -459,12 +451,7 @@ pub fn parse_args(args: &[String]) -> Result<Options> {
     // --audio-hash only reads, and hashes the first audio track. Paired with
     // an action, one of the two would be silently dropped.
     if opts.audio_hash.is_some() {
-        let stored_tag_flag = match opts.stored_tag_mode {
-            StoredTagMode::Check => "-s c",
-            StoredTagMode::Delete => "-s d",
-            StoredTagMode::Skip => "-s s",
-            StoredTagMode::None => "-s R",
-        };
+        let stored_tag_flag = opts.stored_tag_mode.flag().unwrap_or("-s R");
         let conflicts = [
             (opts.gain_steps.is_some(), "-g"),
             (opts.channel_gain.is_some(), "-l"),
