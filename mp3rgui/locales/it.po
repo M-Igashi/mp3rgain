@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: mp3rgui\n"
 "Report-Msgid-Bugs-To: https://github.com/M-Igashi/mp3rgain/issues\n"
 "POT-Creation-Date: 2026-11-03 08:45+0000\n"
-"PO-Revision-Date: 2026-10-27 13:00+0100\n"
+"PO-Revision-Date: 2026-12-12 23:10+0100\n"
 "Last-Translator: Privato72\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
@@ -40,7 +40,7 @@ msgstr "Completato (dai tag)"
 
 #: src/app.rs:52
 msgid "Done ({n} frames unparsed)"
-msgstr "Completato ({n} frame non interpretati)"
+msgstr "Completato ({n} frame non analizzati)"
 
 #: src/app.rs:53
 msgid "Nothing to undo"
@@ -108,39 +108,39 @@ msgstr "Analisi dell'album..."
 
 #: src/app.rs:1607
 msgid "Applying track gain..."
-msgstr "Applicazione guadagno traccia..."
+msgstr "Applicazione del guadagno traccia..."
 
 #: src/app.rs:1608
 msgid "Applying album gain..."
-msgstr "Applicazione guadagno album..."
+msgstr "Applicazione del guadagno album..."
 
 #: src/app.rs:1609
 msgid "Applying manual gain..."
-msgstr "Applicazione guadagno manuale..."
+msgstr "Applicazione del guadagno manuale..."
 
 #: src/app.rs:1610
 msgid "Applying channel gain..."
-msgstr "Applicazione guadagno canale..."
+msgstr "Applicazione del guadagno canale..."
 
 #: src/app.rs:1611
 msgid "Undoing gain changes..."
-msgstr "Annullamento modifiche al guadagno..."
+msgstr "Annullamento delle modifiche al guadagno..."
 
 #: src/app.rs:1612
 msgid "Checking stored tags..."
-msgstr "Controllo tag salvati..."
+msgstr "Controllo dei tag salvati..."
 
 #: src/app.rs:1613
 msgid "Finding max amplitude..."
-msgstr "Ricerca ampiezza massima..."
+msgstr "Ricerca dell'ampiezza massima..."
 
 #: src/app.rs:1614
 msgid "Deleting stored tags..."
-msgstr "Eliminazione tag salvati..."
+msgstr "Eliminazione dei tag salvati..."
 
 #: src/app.rs:1615
 msgid "Reading existing ReplayGain values..."
-msgstr "Lettura valori ReplayGain esistenti..."
+msgstr "Lettura dei valori ReplayGain esistenti..."
 
 #: src/app.rs:1721
 msgid "Album analysis failed: {}"
@@ -486,7 +486,7 @@ msgstr "RG salvato"
 
 #: src/ui/table.rs:165
 msgid "Existing ReplayGain/undo tags read from the file. Run Analysis > Check Stored Tags to populate. Hover a cell for full tag details."
-msgstr "Tag di ripristino/ReplayGain esistenti letti dal file. Esegui Analisi > Controlla tag salvati per inserirli. Passa il mouse su una cella per i dettagli completi dei tag."
+msgstr "Tag di annullamento/ReplayGain esistenti letti dal file. Esegui Analisi > Controlla tag salvati per inserirli. Passa il mouse su una cella per i dettagli completi dei tag."
 
 #: src/ui/table.rs:174
 msgid "Bitrate"
@@ -538,7 +538,7 @@ msgstr "VBR"
 
 #: src/ui/table.rs:323
 msgid "These AAC frames could not be parsed and kept their original gain, which can be heard as clicks. Undo restores the file. Please report it at https://github.com/M-Igashi/mp3rgain/issues"
-msgstr "Questi frame AAC non hanno potuto essere analizzati e hanno mantenuto il loro guadagno originale, il che potrebbe causare dei clic audio. L'operazione di 'Annulla' ripristina il file originario. Si prega di segnalare il problema su https://github.com/M-Igashi/mp3rgain/issues"
+msgstr "Questi frame AAC non sono stati analizzati e hanno mantenuto il loro guadagno originale, il che potrebbe causare dei clic audio. L'operazione di 'Annulla' ripristina il file originario. Si prega di segnalare il problema su https://github.com/M-Igashi/mp3rgain/issues"
 
 #: src/ui/toolbar.rs:11
 msgid "Add Files"
@@ -617,7 +617,7 @@ msgstr "= {} dB"
 
 #: src/ui/mod.rs:132
 msgid "Stereo / Dual Channel MP3s only. Mono and joint stereo files are refused."
-msgstr "Solo MP3 stereo / dual channel. I file mono e joint stereo vengono rifiutati."
+msgstr "Solo MP3 stereo / dual channel. I file mono e joint stereo non sono supportati."
 
 #: src/ui/mod.rs:153
 msgid "Apply manual gain"
