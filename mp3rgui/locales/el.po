@@ -1,0 +1,808 @@
+# Translators:
+# ParisGiagtzis (https://github.com/ParisGiagtzis)
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: mp3rgui\n"
+"Report-Msgid-Bugs-To: https://github.com/M-Igashi/mp3rgain/issues\n"
+"POT-Creation-Date: 2026-11-03 08:45+0000\n"
+"PO-Revision-Date: 2026-12-13 16:10+0200\n"
+"Last-Translator: ParisGiagtzis\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/app.rs:46
+msgid "Analyzing..."
+msgstr "Ανάλυση..."
+
+#: src/app.rs:47
+msgid "OK"
+msgstr "OK"
+
+#: src/app.rs:48
+msgid "Applying..."
+msgstr "Εφαρμογή..."
+
+#: src/app.rs:49
+msgid "Undoing..."
+msgstr "Αναίρεση..."
+
+#: src/app.rs:50
+msgid "Done"
+msgstr "Ολοκληρώθηκε"
+
+#: src/app.rs:51
+msgid "Done (from tags)"
+msgstr "Ολοκληρώθηκε (από ετικέτες)"
+
+#: src/app.rs:52
+msgid "Done ({n} frames unparsed)"
+msgstr "Ολοκληρώθηκε ({n} πλαίσια δεν αναλύθηκαν)"
+
+#: src/app.rs:53
+msgid "Nothing to undo"
+msgstr "Τίποτα για αναίρεση"
+
+#: src/app.rs:61
+msgid "Dry run: {} steps (capped)"
+msgstr "Δοκιμή: {} βήματα (με όριο)"
+
+#: src/app.rs:63
+msgid "Dry run: {} steps"
+msgstr "Δοκιμή: {} βήματα"
+
+#: src/app.rs:66
+msgid "Error"
+msgstr "Σφάλμα"
+
+#: src/app.rs:870
+msgid "{} file(s) queued, will be added when processing finishes"
+msgstr "{} αρχείο(α) στην ουρά, θα προστεθούν όταν ολοκληρωθεί η επεξεργασία"
+
+#: src/app.rs:913
+msgid "Added {} file(s), {} duplicate(s) skipped"
+msgstr "Προστέθηκαν {} αρχείο(α), {} διπλότυπο(α) παραλείφθηκαν"
+
+#: src/app.rs:915
+msgid "Added {} file(s)"
+msgstr "Προστέθηκαν {} αρχείο(α)"
+
+#: src/app.rs:1039
+msgid "Cancelling..."
+msgstr "Ακύρωση..."
+
+#: src/app.rs:1049
+msgid "Could not open file location: {}"
+msgstr "Δεν ήταν δυνατό το άνοιγμα της τοποθεσίας αρχείου: {}"
+
+#: src/app.rs:1135
+msgid "Analyzing {} file(s) without stored tags..."
+msgstr "Ανάλυση {} αρχείου(ων) χωρίς αποθηκευμένες ετικέτες..."
+
+#: src/app.rs:1190
+msgid "No track gain values — run Track Analysis first"
+msgstr "Δεν υπάρχουν τιμές ενίσχυσης κομματιού — εκτελέστε πρώτα Ανάλυση Κομματιού"
+
+#: src/app.rs:1420
+msgid "Channel gain only applies to MP3 — selection had no eligible files"
+msgstr "Η ενίσχυση καναλιού ισχύει μόνο για MP3 — η επιλογή δεν είχε κατάλληλα αρχεία"
+
+#: src/app.rs:1489
+msgid "Analyzing {} file(s) without consistent stored album tags..."
+msgstr "Ανάλυση {} αρχείου(ων) χωρίς συνεπείς αποθηκευμένες ετικέτες άλμπουμ..."
+
+#: src/app.rs:1576
+msgid "No album gain values — run Album Analysis first"
+msgstr "Δεν υπάρχουν τιμές ενίσχυσης άλμπουμ — εκτελέστε πρώτα την Ανάλυση του Άλμπουμ"
+
+#: src/app.rs:1605
+msgid "Analyzing tracks..."
+msgstr "Ανάλυση κομματιών..."
+
+#: src/app.rs:1606
+msgid "Analyzing album..."
+msgstr "Ανάλυση άλμπουμ..."
+
+#: src/app.rs:1607
+msgid "Applying track gain..."
+msgstr "Εφαρμογή ενίσχυσης κομματιού..."
+
+#: src/app.rs:1608
+msgid "Applying album gain..."
+msgstr "Εφαρμογή ενίσχυσης άλμπουμ..."
+
+#: src/app.rs:1609
+msgid "Applying manual gain..."
+msgstr "Εφαρμογή χειροκίνητης ενίσχυσης..."
+
+#: src/app.rs:1610
+msgid "Applying channel gain..."
+msgstr "Εφαρμογή κέρδους καναλιού..."
+
+#: src/app.rs:1611
+msgid "Undoing gain changes..."
+msgstr "Αναίρεση αλλαγών κέρδους..."
+
+#: src/app.rs:1612
+msgid "Checking stored tags..."
+msgstr "Έλεγχος αποθηκευμένων ετικετών..."
+
+#: src/app.rs:1613
+msgid "Finding max amplitude..."
+msgstr "Εύρεση μέγιστου πλάτους..."
+
+#: src/app.rs:1614
+msgid "Deleting stored tags..."
+msgstr "Διαγραφή αποθηκευμένων ετικετών..."
+
+#: src/app.rs:1615
+msgid "Reading existing ReplayGain values..."
+msgstr "Ανάγνωση υπαρχουσών τιμών ReplayGain..."
+
+#: src/app.rs:1721
+msgid "Album analysis failed: {}"
+msgstr "Η ανάλυση άλμπουμ απέτυχε: {}"
+
+#: src/app.rs:1811
+msgid "Cancelled"
+msgstr "Ακυρώθηκε"
+
+#: src/i18n.rs:60
+msgctxt "language name"
+msgid "English"
+msgstr "Ελληνικά"
+
+#: src/i18n.rs:105 src/ui/menu.rs:66
+msgid "Add Files..."
+msgstr "Προσθήκη Αρχείων..."
+
+#: src/i18n.rs:136 src/i18n.rs:140 src/ui/menu.rs:18
+msgid "System default"
+msgstr "Προεπιλογή συστήματος"
+
+#: src/ui/menu.rs:16
+msgid "Language"
+msgstr "Γλώσσα"
+
+#: src/ui/menu.rs:51
+msgid "Help"
+msgstr "Βοήθεια"
+
+#: src/ui/menu.rs:52 src/ui/mod.rs:26
+msgid "About mp3rgui"
+msgstr "Σχετικά με το mp3rgui"
+
+#: src/ui/menu.rs:57
+msgid "Bake'n Deck for DJs"
+msgstr "Bake'n Deck για DJs"
+
+#: src/ui/menu.rs:65
+msgid "File"
+msgstr "Αρχείο"
+
+#: src/ui/menu.rs:70
+msgid "Add Folder..."
+msgstr "Προσθήκη Φακέλου..."
+
+#: src/ui/menu.rs:74
+msgid "Add Folder (with subfolders)..."
+msgstr "Προσθήκη Φακέλου (με υποφακέλους)..."
+
+#: src/ui/menu.rs:79
+msgid "Clear File List"
+msgstr "Εκκαθάριση Λίστας Αρχείων"
+
+#: src/ui/menu.rs:84 src/ui/status.rs:14
+msgid "Exit"
+msgstr "Έξοδος"
+
+#: src/ui/menu.rs:91
+msgid "Analysis"
+msgstr "Ανάλυση"
+
+#: src/ui/menu.rs:93 src/ui/toolbar.rs:24
+msgid "Track Analysis"
+msgstr "Ανάλυση Κομματιού"
+
+#: src/ui/menu.rs:97 src/ui/toolbar.rs:27
+msgid "Album Analysis"
+msgstr "Ανάλυση Άλμπουμ"
+
+#: src/ui/menu.rs:101
+msgid "Find Max Amplitude"
+msgstr "Εύρεση Μέγιστου Πλάτους"
+
+#: src/ui/menu.rs:106
+msgid "Check Stored Tags"
+msgstr "Έλεγχος Αποθηκευμένων Ετικετών"
+
+#: src/ui/menu.rs:115
+msgid "Modify Gain"
+msgstr "Τροποποίηση Ενίσχυσης"
+
+#: src/ui/menu.rs:117
+msgid "Apply Track Gain"
+msgstr "Εφαρμογή Ενίσχυσης Κομματιού"
+
+#: src/ui/menu.rs:121
+msgid "Apply Album Gain"
+msgstr "Εφαρμογή Ενίσχυσης Άλμπουμ"
+
+#: src/ui/menu.rs:125
+msgid "Apply Manual Gain..."
+msgstr "Εφαρμογή Χειροκίνητης Ενίσχυσης..."
+
+#: src/ui/menu.rs:129
+msgid "Apply Channel Gain (MP3)..."
+msgstr "Εφαρμογή Ενίσχυσης Καναλιού (MP3)..."
+
+#: src/ui/menu.rs:135
+msgid "Undo All"
+msgstr "Αναίρεση Όλων"
+
+#: src/ui/menu.rs:137
+msgid "Undo Selected"
+msgstr "Αναίρεση Επιλεγμένων"
+
+#: src/ui/menu.rs:144
+msgid "Delete Stored Tags (All)..."
+msgstr "Διαγραφή Αποθηκευμένων Ετικετών (Όλες)..."
+
+#: src/ui/menu.rs:146
+msgid "Delete Stored Tags (Selected)..."
+msgstr "Διαγραφή Αποθηκευμένων Ετικετών (Επιλεγμένες)..."
+
+#: src/ui/options.rs:13
+msgid "Options:"
+msgstr "Επιλογές:"
+
+#: src/ui/options.rs:17
+msgid "Prevent clipping"
+msgstr "Αποτροπή ψαλιδίσματος"
+
+#: src/ui/options.rs:20
+msgid "Cap the applied gain at the available headroom so the output cannot clip. Equivalent to the CLI's -k flag."
+msgstr "Περιορισμός της εφαρμοζόμενης ενίσχυσης στο διαθέσιμο περιθώριο, ώστε η έξοδος να μην ψαλιδίζει. Αντιστοιχεί στη σημαία -k του CLI."
+
+#: src/ui/options.rs:26
+msgid "Preserve mtime"
+msgstr "Διατήρηση mtime"
+
+#: src/ui/options.rs:29
+msgid "Restore the file's last-modified timestamp after writing so it doesn't jump to the top of playlists sorted by date. CLI -p."
+msgstr "Επαναφορά της χρονικής σήμανσης τελευταίας τροποποίησης του αρχείου μετά την εγγραφή, ώστε να μην ανεβαίνει στην κορυφή λιστών ταξινομημένων κατά ημερομηνία. CLI -p."
+
+#: src/ui/options.rs:34
+msgid "Wrap mode"
+msgstr "Λειτουργία αναδίπλωσης"
+
+#: src/ui/options.rs:36
+msgid "Allow gain values to wrap around 0–255 instead of saturating. Disables the clipping check. CLI -w. Rarely useful — leave off."
+msgstr "Επιτρέπει στις τιμές ενίσχυσης να αναδιπλώνονται γύρω από το 0–255 αντί να κορεσθούν. Απενεργοποιεί τον έλεγχο ψαλιδίσματος. CLI -w. Σπάνια χρήσιμο — αφήστε το απενεργοποιημένο."
+
+#: src/ui/options.rs:41
+msgid "MP3 tags:"
+msgstr "Ετικέτες MP3:"
+
+#: src/ui/options.rs:45 src/ui/options.rs:53
+msgid "ReplayGain in ID3v2"
+msgstr "ReplayGain σε ID3v2"
+
+#: src/ui/options.rs:46 src/ui/options.rs:60
+msgid "All in APEv2"
+msgstr "Όλα σε APEv2"
+
+#: src/ui/options.rs:47 src/ui/options.rs:65
+msgid "All in ID3v2"
+msgstr "Όλα σε ID3v2"
+
+#: src/ui/options.rs:56
+msgid "Default. REPLAYGAIN_* in ID3v2 TXXX where players look, MP3GAIN_UNDO / MINMAX in APEv2 where mp3gain looks."
+msgstr "Προεπιλογή. REPLAYGAIN_* σε ID3v2 TXXX όπου κοιτάζουν οι αναπαραγωγείς, MP3GAIN_UNDO / MINMAX σε APEv2 όπου κοιτάζει το mp3gain."
+
+#: src/ui/options.rs:62
+msgid "Byte-for-byte mp3gain behaviour. ReplayGain-aware players will not find the values. CLI -s a."
+msgstr "Συμπεριφορά mp3gain byte προς byte. Οι αναπαραγωγείς με υποστήριξη ReplayGain δεν θα βρουν τις τιμές. CLI -s a."
+
+#: src/ui/options.rs:67
+msgid "Undo and ReplayGain both in ID3v2 TXXX frames. CLI -s i."
+msgstr "Αναίρεση και ReplayGain και τα δύο σε πλαίσια ID3v2 TXXX. CLI -s i."
+
+#: src/ui/options.rs:75
+msgid "Dry run"
+msgstr "Δοκιμαστική εκτέλεση"
+
+#: src/ui/options.rs:77
+msgid "Preview Apply Track / Album Gain without modifying any file. The Status column shows the steps that would be applied. CLI -n."
+msgstr "Προεπισκόπηση της Εφαρμογής Ενίσχυσης Κομματιού / Άλμπουμ χωρίς τροποποίηση αρχείων. Η στήλη Κατάσταση δείχνει τα βήματα που θα εφαρμόζονταν. CLI -n."
+
+#: src/ui/options.rs:88
+msgid "Use stored tags"
+msgstr "Χρήση αποθηκευμένων ετικετών"
+
+#: src/ui/options.rs:91
+msgid "Apply Track / Album Gain from stored REPLAYGAIN_* tags instead of re-analyzing; only files without usable tags are rescanned. Album Gain reuses tags only when every file in the album carries a consistent set; any gap rescans the whole album. CLI -s R. RG 1.0 mode only."
+msgstr "Εφαρμογή Ενίσχυσης Κομματιού / Άλμπουμ από αποθηκευμένες ετικέτες REPLAYGAIN_* αντί για νέα ανάλυση· μόνο αρχεία χωρίς χρήσιμες ετικέτες σαρώνονται ξανά. Η Ενίσχυση Άλμπουμ επαναχρησιμοποιεί ετικέτες μόνο όταν κάθε αρχείο του άλμπουμ έχει συνεπές σύνολο· οποιοδήποτε κενό σαρώνει ξανά ολόκληρο το άλμπουμ. CLI -s R. Μόνο λειτουργία RG 1.0."
+
+#. What one album is, for Album Analysis / Apply Album Gain.
+#. The CLI's --album-by, in the same three units (issue #338).
+#: src/ui/options.rs:102
+msgid "Album:"
+msgstr "Άλμπουμ:"
+
+#: src/ui/options.rs:106
+msgid "Per folder"
+msgstr "Ανά φάκελο"
+
+#: src/ui/options.rs:109
+msgid "Each folder is its own album. A release whose discs live in subfolders gets one album gain per disc, so use By tags for those. CLI --album-by=dir."
+msgstr "Κάθε φάκελος είναι το δικό του άλμπουμ. Μια κυκλοφορία της οποίας οι δίσκοι βρίσκονται σε υποφακέλους παίρνει μία ενίσχυση άλμπουμ ανά δίσκο, οπότε χρησιμοποιήστε το Με ετικέτες για αυτές. CLI --album-by=dir."
+
+#: src/ui/options.rs:113
+msgid "By tags"
+msgstr "Με ετικέτες"
+
+#: src/ui/options.rs:115
+msgid "One album per release, read from ALBUMARTIST / ALBUM (and MUSICBRAINZ_ALBUMID when present), so discs in subfolders share one album gain. Files with no ALBUM tag fall back to their own folder. CLI --album-by=tag."
+msgstr "Ένα άλμπουμ ανά κυκλοφορία, διαβάζεται από ALBUMARTIST / ALBUM (και MUSICBRAINZ_ALBUMID όταν υπάρχει), ώστε οι δίσκοι σε υποφακέλους να μοιράζονται μία ενίσχυση άλμπουμ. Αρχεία χωρίς ετικέτα ALBUM επιστρέφουν στον δικό τους φάκελο. CLI --album-by=tag."
+
+#: src/ui/options.rs:123
+msgid "Single album"
+msgstr "Ενιαίο άλμπουμ"
+
+#: src/ui/options.rs:126
+msgid "Treat every loaded file as one album, ignoring folders. Select rows first to group just those, which is how to handle a release that has no usable tags. CLI -a."
+msgstr "Αντιμετώπιση κάθε φορτωμένου αρχείου ως ενός άλμπουμ, αγνοώντας τους φακέλους. Επιλέξτε πρώτα γραμμές για να ομαδοποιήσετε μόνο αυτές, έτσι χειρίζεστε κυκλοφορία χωρίς χρήσιμες ετικέτες. CLI -a."
+
+#: src/ui/options.rs:131
+msgid "Filename only"
+msgstr "Μόνο όνομα αρχείου"
+
+#: src/ui/options.rs:133
+msgid "Show only the file name in the Path/File column instead of the full path. The full path is still shown on hover."
+msgstr "Εμφάνιση μόνο του ονόματος αρχείου στη στήλη Διαδρομή/Αρχείο αντί για την πλήρη διαδρομή. Η πλήρης διαδρομή εμφανίζεται ακόμα κατά την αιώρηση."
+
+#. Loudness measurement mode (issue #272). Switching modes
+#. invalidates cached analysis results — RG1 and BS.1770
+#. numbers live on different scales.
+#: src/ui/options.rs:142
+msgid "Analysis:"
+msgstr "Ανάλυση:"
+
+#: src/ui/options.rs:144
+msgid "RG 1.0"
+msgstr "RG 1.0"
+
+#: src/ui/options.rs:145
+msgid "ReplayGain 1.0 (default): mp3gain-compatible values, 89 dB reference. Keeps re-scans consistent with libraries normalized by mp3gain."
+msgstr "ReplayGain 1.0 (προεπιλογή): τιμές συμβατές με mp3gain, αναφορά 89 dB. Διατηρεί τις επανασαρώσεις συνεπείς με βιβλιοθήκες κανονικοποιημένες από το mp3gain."
+
+#: src/ui/options.rs:148
+msgid "RG 2.0"
+msgstr "RG 2.0"
+
+#: src/ui/options.rs:150
+msgid "ReplayGain 2.0: BS.1770 integrated loudness, -18 LUFS reference (same perceived level as 89 dB). CLI --rg2."
+msgstr "ReplayGain 2.0: ολοκληρωμένη ένταση BS.1770, αναφορά -18 LUFS (ίδιο αντιληπτό επίπεδο με 89 dB). CLI --rg2."
+
+#: src/ui/options.rs:154
+msgid "R128"
+msgstr "R128"
+
+#: src/ui/options.rs:155
+msgid "EBU R128: BS.1770 integrated loudness, -23 LUFS broadcast target. CLI --r128."
+msgstr "EBU R128: ολοκληρωμένη ένταση BS.1770, στόχος εκπομπής -23 LUFS. CLI --r128."
+
+#: src/ui/status.rs:6
+msgid "Progress:"
+msgstr "Πρόοδος:"
+
+#: src/ui/status.rs:26
+msgid "No files loaded"
+msgstr "Δεν φορτώθηκαν αρχεία"
+
+#: src/ui/status.rs:28
+msgid "1 file"
+msgstr "1 αρχείο"
+
+#: src/ui/status.rs:30
+msgid "{} files"
+msgstr "{} αρχεία"
+
+#: src/ui/table.rs:12
+msgid "none"
+msgstr "κανένα"
+
+#: src/ui/table.rs:13
+msgid "No stored tags found ({} container)"
+msgstr "Δεν βρέθηκαν αποθηκευμένες ετικέτες (δοχείο {})"
+
+#: src/ui/table.rs:20
+msgid "Container: {}"
+msgstr "Δοχείο: {}"
+
+#: src/ui/table.rs:51
+msgid "{name}: {value}"
+msgstr "{name}: {value}"
+
+#: src/ui/table.rs:81
+msgid "Click to sort"
+msgstr "Κλικ για ταξινόμηση"
+
+#: src/ui/table.rs:96
+msgid "Volume (LUFS)"
+msgstr "Ένταση (LUFS)"
+
+#: src/ui/table.rs:96
+msgid "Album (LUFS)"
+msgstr "Άλμπουμ (LUFS)"
+
+#: src/ui/table.rs:98
+msgid "Volume"
+msgstr "Ένταση"
+
+#: src/ui/table.rs:98
+msgid "Album Vol"
+msgstr "Ένταση Άλμπουμ"
+
+#: src/ui/table.rs:101
+msgid "Track Analysis: BS.1770 integrated loudness in LUFS. Find Max Amplitude: available headroom in dB before clipping. Click to sort."
+msgstr "Ανάλυση Κομματιού: ολοκληρωμένη ένταση BS.1770 σε LUFS. Εύρεση Μέγιστου Πλάτους: διαθέσιμο περιθώριο σε dB πριν το ψαλίδισμα. Κλικ για ταξινόμηση."
+
+#: src/ui/table.rs:106
+msgid "Track Analysis: current loudness relative to ReplayGain reference (89 dB). Find Max Amplitude: available headroom in dB before clipping. Click to sort."
+msgstr "Ανάλυση Κομματιού: τρέχουσα ένταση σε σχέση με την αναφορά ReplayGain (89 dB). Εύρεση Μέγιστου Πλάτους: διαθέσιμο περιθώριο σε dB πριν το ψαλίδισμα. Κλικ για ταξινόμηση."
+
+#: src/ui/table.rs:140
+msgid "Path/File"
+msgstr "Διαδρομή/Αρχείο"
+
+#: src/ui/table.rs:146
+msgid "Clip"
+msgstr "Ψαλίδισμα"
+
+#: src/ui/table.rs:149 src/ui/toolbar.rs:36
+msgid "Track Gain"
+msgstr "Ενίσχυση Κομματιού"
+
+#: src/ui/table.rs:152
+msgid "Clip(T)"
+msgstr "Ψαλίδισμα(Κ)"
+
+#: src/ui/table.rs:158 src/ui/toolbar.rs:39
+msgid "Album Gain"
+msgstr "Ενίσχυση Άλμπουμ"
+
+#: src/ui/table.rs:161
+msgid "Clip(A)"
+msgstr "Ψαλίδισμα(Α)"
+
+#: src/ui/table.rs:164
+msgid "Stored RG"
+msgstr "Αποθηκευμένο RG"
+
+#: src/ui/table.rs:165
+msgid "Existing ReplayGain/undo tags read from the file. Run Analysis > Check Stored Tags to populate. Hover a cell for full tag details."
+msgstr "Υπάρχουσες ετικέτες ReplayGain/αναίρεσης που διαβάστηκαν από το αρχείο. Εκτελέστε Ανάλυση > Έλεγχος Αποθηκευμένων Ετικετών για συμπλήρωση. Αιωρηθείτε πάνω σε κελί για πλήρεις λεπτομέρειες ετικετών."
+
+#: src/ui/table.rs:174
+msgid "Bitrate"
+msgstr "Ρυθμός bit"
+
+#: src/ui/table.rs:176
+msgid "Average bitrate, read when files are added. Click to sort."
+msgstr "Μέσος ρυθμός bit, διαβάζεται όταν προστίθενται αρχεία. Κλικ για ταξινόμηση."
+
+#: src/ui/table.rs:183
+msgid "CBR/VBR"
+msgstr "CBR/VBR"
+
+#: src/ui/table.rs:186
+msgid "MP3 only: CBR when every frame has the same bitrate, VBR otherwise. AAC frames vary in size whatever the encoder setting, so M4A rows stay empty. Click to sort."
+msgstr "Μόνο MP3: CBR όταν κάθε πλαίσιο έχει τον ίδιο ρυθμό bit, αλλιώς VBR. Τα πλαίσια AAC ποικίλλουν σε μέγεθος όποια κι αν είναι η ρύθμιση κωδικοποιητή, οπότε οι γραμμές M4A μένουν κενές. Κλικ για ταξινόμηση."
+
+#: src/ui/table.rs:193
+msgid "Status"
+msgstr "Κατάσταση"
+
+#: src/ui/table.rs:244
+msgid "Open file location"
+msgstr "Άνοιγμα τοποθεσίας αρχείου"
+
+#: src/ui/table.rs:258 src/ui/table.rs:273 src/ui/table.rs:300
+msgid "Y"
+msgstr "Ν"
+
+#: src/ui/table.rs:268 src/ui/table.rs:288
+msgid "{} dB"
+msgstr "{} dB"
+
+#: src/ui/table.rs:294
+msgid "Album: {}"
+msgstr "Άλμπουμ: {}"
+
+#: src/ui/table.rs:308
+msgid "{} kbps"
+msgstr "{} kbps"
+
+#: src/ui/table.rs:313
+msgid "CBR"
+msgstr "CBR"
+
+#: src/ui/table.rs:314
+msgid "VBR"
+msgstr "VBR"
+
+#: src/ui/table.rs:323
+msgid "These AAC frames could not be parsed and kept their original gain, which can be heard as clicks. Undo restores the file. Please report it at https://github.com/M-Igashi/mp3rgain/issues"
+msgstr "Αυτά τα πλαίσια AAC δεν ήταν δυνατό να αναλυθούν και κράτησαν την αρχική τους ενίσχυση, που μπορεί να ακουστεί ως κλικ. Η αναίρεση επαναφέρει το αρχείο. Αναφέρετέ το στο https://github.com/M-Igashi/mp3rgain/issues"
+
+#: src/ui/toolbar.rs:11
+msgid "Add Files"
+msgstr "Προσθήκη Αρχείων"
+
+#: src/ui/toolbar.rs:15
+msgid "Add Folder"
+msgstr "Προσθήκη Φακέλου"
+
+#: src/ui/toolbar.rs:50
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+#: src/ui/toolbar.rs:57
+msgid "Clear All"
+msgstr "Εκκαθάριση Όλων"
+
+#: src/ui/toolbar.rs:66 src/ui/mod.rs:71
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#. Target volume. Stored on the 89 dB scale and shown on the
+#. selected mode's scale, so one offset carries across modes:
+#. 95 dB in RG 1.0 is -12 LUFS in RG 2.0 (issues #272, #364).
+#: src/ui/toolbar.rs:76
+msgid "Target:"
+msgstr "Στόχος:"
+
+#: src/ui/toolbar.rs:88
+msgid "Level to normalize to. One setting shared by all analysis modes as an offset from the reference: 95 dB in RG 1.0 is -12 LUFS in RG 2.0 and -17 LUFS in R128. Equivalent to the CLI's -d."
+msgstr "Επίπεδο κανονικοποίησης. Μία ρύθμιση κοινή για όλες τις λειτουργίες ανάλυσης ως μετατόπιση από την αναφορά: 95 dB σε RG 1.0 είναι -12 LUFS σε RG 2.0 και -17 LUFS σε R128. Αντιστοιχεί στο -d του CLI."
+
+#: src/ui/mod.rs:32
+msgid "mp3rgui {}"
+msgstr "mp3rgui {}"
+
+#: src/ui/mod.rs:34
+msgid "Lossless MP3 and AAC volume normalizer using ReplayGain"
+msgstr "Κανονικοποιητής έντασης MP3 και AAC χωρίς απώλειες με χρήση ReplayGain"
+
+#: src/ui/mod.rs:38
+msgid "{} License"
+msgstr "Άδεια {}"
+
+#: src/ui/mod.rs:101
+msgid "Apply channel gain"
+msgstr "Εφαρμογή ενίσχυσης καναλιού"
+
+#: src/ui/mod.rs:103 src/ui/mod.rs:155
+msgid "Apply"
+msgstr "Εφαρμογή"
+
+#: src/ui/mod.rs:106
+msgid "Target: {} file(s) (MP3 only)"
+msgstr "Στόχος: {} αρχείο(α) (μόνο MP3)"
+
+#: src/ui/mod.rs:109
+msgid "Channel:"
+msgstr "Κανάλι:"
+
+#: src/ui/mod.rs:113
+msgid "Left"
+msgstr "Αριστερό"
+
+#: src/ui/mod.rs:118
+msgid "Right"
+msgstr "Δεξί"
+
+#: src/ui/mod.rs:122 src/ui/mod.rs:161
+msgid "Steps:"
+msgstr "Βήματα:"
+
+#: src/ui/mod.rs:129 src/ui/mod.rs:168
+msgid "= {} dB"
+msgstr "= {} dB"
+
+#: src/ui/mod.rs:132
+msgid "Stereo / Dual Channel MP3s only. Mono and joint stereo files are refused."
+msgstr "Μόνο MP3 Stereo / Dual Channel. Τα αρχεία mono και joint stereo απορρίπτονται."
+
+#: src/ui/mod.rs:153
+msgid "Apply manual gain"
+msgstr "Εφαρμογή χειροκίνητης ενίσχυσης"
+
+#: src/ui/mod.rs:158
+msgid "Target: {} file(s)"
+msgstr "Στόχος: {} αρχείο(α)"
+
+#: src/ui/mod.rs:170
+msgid "1 step ≈ 1.5 dB. Negative values lower the volume."
+msgstr "1 βήμα ≈ 1,5 dB. Οι αρνητικές τιμές χαμηλώνουν την ένταση."
+
+#: src/ui/mod.rs:188
+msgid "Delete stored tags"
+msgstr "Διαγραφή αποθηκευμένων ετικετών"
+
+#: src/ui/mod.rs:190
+msgid "Delete"
+msgstr "Διαγραφή"
+
+#: src/ui/mod.rs:194
+msgid "Delete stored ReplayGain / undo tags from {} file(s)?"
+msgstr "Διαγραφή αποθηκευμένων ετικετών ReplayGain / αναίρεσης από {} αρχείο(α);"
+
+#: src/ui/mod.rs:197
+msgid "This cannot be undone."
+msgstr "Αυτό δεν μπορεί να αναιρεθεί."
+
+#: src/ui/mod.rs:234
+msgid "Audio files"
+msgstr "Αρχεία ήχου"
+
+#: src/ui/mod.rs:273
+msgid "Drag and drop MP3 files here, or use the toolbar buttons to add files"
+msgstr "Σύρετε και αποθέστε αρχεία MP3 εδώ ή χρησιμοποιήστε τα κουμπιά της γραμμής εργαλείων για προσθήκη αρχείων"
+
+#: src/worker.rs:288
+msgid "Analyzed {} file(s), {} error(s)"
+msgstr "Αναλύθηκαν {} αρχείο(α), {} σφάλμα(τα)"
+
+#: src/worker.rs:290
+msgid "Analyzed {} file(s)"
+msgstr "Αναλύθηκαν {} αρχείο(α)"
+
+#: src/worker.rs:577
+msgid "Gain applied, but MP3GAIN_ALBUM_MINMAX was not written: {e}"
+msgstr "Η ενίσχυση εφαρμόστηκε, αλλά το MP3GAIN_ALBUM_MINMAX δεν γράφτηκε: {e}"
+
+#: src/worker.rs:677
+msgid "Undone {} file(s)"
+msgstr "Αναιρέθηκαν {} αρχείο(α)"
+
+#: src/worker.rs:679
+msgid "Undone {} file(s), {} had no changes to undo"
+msgstr "Αναιρέθηκαν {} αρχείο(α), {} δεν είχαν αλλαγές για αναίρεση"
+
+#: src/worker.rs:683
+msgid "Undone {} file(s), {} error(s)"
+msgstr "Αναιρέθηκαν {} αρχείο(α), {} σφάλμα(τα)"
+
+#: src/worker.rs:685
+msgid "Undone {} file(s), {} had no changes to undo, {} error(s)"
+msgstr "Αναιρέθηκαν {} αρχείο(α), {} δεν είχαν αλλαγές για αναίρεση, {} σφάλμα(τα)"
+
+#: src/worker.rs:763
+msgid "Deleted stored tags from {} file(s), {} error(s)"
+msgstr "Διαγράφηκαν αποθηκευμένες ετικέτες από {} αρχείο(α), {} σφάλμα(τα)"
+
+#: src/worker.rs:768
+msgid "Deleted stored tags from {} file(s)"
+msgstr "Διαγράφηκαν αποθηκευμένες ετικέτες από {} αρχείο(α)"
+
+#: src/worker.rs:834
+msgid "Max amplitude scanned on {} file(s), {} error(s)"
+msgstr "Σαρώθηκε μέγιστο πλάτος σε {} αρχείο(α), {} σφάλμα(τα)"
+
+#: src/worker.rs:839
+msgid "Max amplitude scanned on {} file(s)"
+msgstr "Σαρώθηκε μέγιστο πλάτος σε {} αρχείο(α)"
+
+#: src/worker.rs:893
+msgid "Checked stored tags for {} file(s)"
+msgstr "Ελέγχθηκαν αποθηκευμένες ετικέτες για {} αρχείο(α)"
+
+#: src/worker.rs:1005
+msgid "Applied track gain on {} file(s)"
+msgstr "Εφαρμόστηκε ενίσχυση κομματιού σε {} αρχείο(α)"
+
+#: src/worker.rs:1008
+msgid "Applied track gain on {} file(s), {} error(s)"
+msgstr "Εφαρμόστηκε ενίσχυση κομματιού σε {} αρχείο(α), {} σφάλμα(τα)"
+
+#: src/worker.rs:1013
+msgid "Dry-ran track gain on {} file(s)"
+msgstr "Δοκιμάστηκε ενίσχυση κομματιού σε {} αρχείο(α)"
+
+#: src/worker.rs:1016
+msgid "Dry-ran track gain on {} file(s), {} error(s)"
+msgstr "Δοκιμάστηκε ενίσχυση κομματιού σε {} αρχείο(α), {} σφάλμα(τα)"
+
+#: src/worker.rs:1021
+msgid "Applied manual gain on {} file(s)"
+msgstr "Εφαρμόστηκε χειροκίνητη ενίσχυση σε {} αρχείο(α)"
+
+#: src/worker.rs:1024
+msgid "Applied manual gain on {} file(s), {} error(s)"
+msgstr "Εφαρμόστηκε χειροκίνητη ενίσχυση σε {} αρχείο(α), {} σφάλμα(τα)"
+
+#: src/worker.rs:1029
+msgid "Dry-ran manual gain on {} file(s)"
+msgstr "Δοκιμάστηκε χειροκίνητη ενίσχυση σε {} αρχείο(α)"
+
+#: src/worker.rs:1032
+msgid "Dry-ran manual gain on {} file(s), {} error(s)"
+msgstr "Δοκιμάστηκε χειροκίνητη ενίσχυση σε {} αρχείο(α), {} σφάλμα(τα)"
+
+#: src/worker.rs:1037
+msgid "Applied channel gain on {} file(s)"
+msgstr "Εφαρμόστηκε ενίσχυση καναλιού σε {} αρχείο(α)"
+
+#: src/worker.rs:1040
+msgid "Applied channel gain on {} file(s), {} error(s)"
+msgstr "Εφαρμόστηκε ενίσχυση καναλιού σε {} αρχείο(α), {} σφάλμα(τα)"
+
+#: src/worker.rs:1045
+msgid "Dry-ran channel gain on {} file(s)"
+msgstr "Δοκιμάστηκε ενίσχυση καναλιού σε {} αρχείο(α)"
+
+#: src/worker.rs:1048
+msgid "Dry-ran channel gain on {} file(s), {} error(s)"
+msgstr "Δοκιμάστηκε ενίσχυση καναλιού σε {} αρχείο(α), {} σφάλμα(τα)"
+
+#: src/worker.rs:1053
+msgid "Applied album gain on {} file(s)"
+msgstr "Εφαρμόστηκε ενίσχυση άλμπουμ σε {} αρχείο(α)"
+
+#: src/worker.rs:1056
+msgid "Applied album gain on {} file(s), {} error(s)"
+msgstr "Εφαρμόστηκε ενίσχυση άλμπουμ σε {} αρχείο(α), {} σφάλμα(τα)"
+
+#: src/worker.rs:1061
+msgid "Dry-ran album gain on {} file(s)"
+msgstr "Δοκιμάστηκε ενίσχυση άλμπουμ σε {} αρχείο(α)"
+
+#: src/worker.rs:1064
+msgid "Dry-ran album gain on {} file(s), {} error(s)"
+msgstr "Δοκιμάστηκε ενίσχυση άλμπουμ σε {} αρχείο(α), {} σφάλμα(τα)"
+
+#: src/worker.rs:1084
+msgid "Album analysis complete ({} tracks)"
+msgstr "Η ανάλυση άλμπουμ ολοκληρώθηκε ({} κομμάτια)"
+
+#: src/worker.rs:1086
+msgid "Album analysis complete ({} tracks); {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "Η ανάλυση άλμπουμ ολοκληρώθηκε ({} κομμάτια)· {} άλμπουμ περιέχουν περισσότερες από μία κυκλοφορίες (ίδια ετικέτα καλλιτέχνη και άλμπουμ). Αιωρηθείτε πάνω στην Ενίσχυση Άλμπουμ για να δείτε την ομαδοποίηση."
+
+#: src/worker.rs:1092
+msgid "Album analysis complete ({} tracks, {} skipped)"
+msgstr "Η ανάλυση άλμπουμ ολοκληρώθηκε ({} κομμάτια, {} παραλείφθηκαν)"
+
+#: src/worker.rs:1097
+msgid "Album analysis complete ({} tracks, {} skipped); {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "Η ανάλυση άλμπουμ ολοκληρώθηκε ({} κομμάτια, {} παραλείφθηκαν)· {} άλμπουμ περιέχουν περισσότερες από μία κυκλοφορίες (ίδια ετικέτα καλλιτέχνη και άλμπουμ). Αιωρηθείτε πάνω στην Ενίσχυση Άλμπουμ για να δείτε την ομαδοποίηση."
+
+#: src/worker.rs:1104
+msgid "Album analysis complete ({} albums, {} tracks)"
+msgstr "Η ανάλυση άλμπουμ ολοκληρώθηκε ({} άλμπουμ, {} κομμάτια)"
+
+#: src/worker.rs:1109
+msgid "Album analysis complete ({} albums, {} tracks); {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "Η ανάλυση άλμπουμ ολοκληρώθηκε ({} άλμπουμ, {} κομμάτια)· {} άλμπουμ περιέχουν περισσότερες από μία κυκλοφορίες (ίδια ετικέτα καλλιτέχνη και άλμπουμ). Αιωρηθείτε πάνω στην Ενίσχυση Άλμπουμ για να δείτε την ομαδοποίηση."
+
+#: src/worker.rs:1116
+msgid "Album analysis complete ({} albums, {} tracks, {} skipped)"
+msgstr "Η ανάλυση άλμπουμ ολοκληρώθηκε ({} άλμπουμ, {} κομμάτια, {} παραλείφθηκαν)"
+
+#: src/worker.rs:1122
+msgid "Album analysis complete ({} albums, {} tracks, {} skipped); {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "Η ανάλυση άλμπουμ ολοκληρώθηκε ({} άλμπουμ, {} κομμάτια, {} παραλείφθηκαν)· {} άλμπουμ περιέχουν περισσότερες από μία κυκλοφορίες (ίδια ετικέτα καλλιτέχνη και άλμπουμ). Αιωρηθείτε πάνω στην Ενίσχυση Άλμπουμ για να δείτε την ομαδοποίηση."
+
+#: src/worker.rs:1131
+msgid "Album analysis: {} tracks analyzed, {} skipped, {} album(s) failed"
+msgstr "Ανάλυση άλμπουμ: {} κομμάτια αναλύθηκαν, {} παραλείφθηκαν, {} άλμπουμ απέτυχαν"
+
+#: src/worker.rs:1137
+msgid "Album analysis: {} tracks analyzed, {} skipped, {} album(s) failed; {} album(s) hold more than one release (same artist and album tag). Hover Album Gain to see the grouping."
+msgstr "Ανάλυση άλμπουμ: {} κομμάτια αναλύθηκαν, {} παραλείφθηκαν, {} άλμπουμ απέτυχαν· {} άλμπουμ περιέχουν περισσότερες από μία κυκλοφορίες (ίδια ετικέτα καλλιτέχνη και άλμπουμ). Αιωρηθείτε πάνω στην Ενίσχυση Άλμπουμ για να δείτε την ομαδοποίηση."
