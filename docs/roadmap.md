@@ -41,6 +41,7 @@ What ships today:
 
 - mp3rgui translation: Greek (@ParisGiagtzis) (#440, #521)
 - mp3rgui translation: Italian wording refined (@Privato72) (#520)
+- An agent skill, `skills/mp3rgain/SKILL.md`, that tells AI agents how to preview, apply, and undo
 
 ## Release history
 
