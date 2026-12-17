@@ -183,6 +183,25 @@ find "$MUSIC_DIR" -name "*.mp3" -mtime -1 -print0 | \
     xargs -0 mp3rgain -r -o json >> "$LOG_FILE"
 ```
 
+### AI agents
+
+Coding agents such as Claude Code, Codex, and Cursor can run mp3rgain from a request like "make the songs in this folder equally loud". The [agent skill](../skills/mp3rgain/SKILL.md) in this repository tells them how: preview as JSON, show the result, apply, and undo if asked. It is plain Markdown in the open [Agent Skills](https://agentskills.io/) format, so it is not tied to one product.
+
+```bash
+npx skills add M-Igashi/mp3rgain        # in the current project
+npx skills add M-Igashi/mp3rgain -g     # for all your projects
+```
+
+`skills` is a third-party tool that needs Node.js and sends anonymous usage data unless `DISABLE_TELEMETRY=1` is set. Copying the `skills/mp3rgain` folder into the agent's skills directory (`~/.claude/skills/` for Claude Code) does the same.
+
+The skill runs these commands, which work just as well in a script:
+
+```bash
+mp3rgain -n -r -o json -R ./music    # preview, writes nothing
+mp3rgain -r -o json -R ./music       # apply
+mp3rgain -u -o json -R ./music       # undo
+```
+
 ### CI/CD pipelines
 
 ```yaml

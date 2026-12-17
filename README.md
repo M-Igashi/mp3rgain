@@ -156,6 +156,14 @@ Multi-arch images (`linux/amd64`, `linux/arm64`) are published to GHCR as `ghcr.
 docker run --rm --user "$(id -u):$(id -g)" -v /path/to/music:/music ghcr.io/m-igashi/mp3rgain:latest -r -R /music
 ```
 
+## AI Agents
+
+An agent that can run shell commands, such as Claude Code, Codex, or Cursor, can use mp3rgain directly; no MCP server is needed. [skills/mp3rgain/SKILL.md](skills/mp3rgain/SKILL.md) teaches it to preview, apply, and undo safely, in the open [Agent Skills](https://agentskills.io/) format. Install it with the third-party `skills` CLI (needs Node.js), or copy the `skills/mp3rgain` folder into your agent's skills directory:
+
+```bash
+npx skills add M-Igashi/mp3rgain
+```
+
 ## Library Usage
 
 ```rust
@@ -191,7 +199,8 @@ The **[tool comparison](https://mp3rgain.tyna.ninja/vs-mp3gain)** and [docs/COMP
 - [Technical Comparison](docs/COMPARISON.md): mp3gain, aacgain, and other ReplayGain tools
 - [Compatibility Report](docs/compatibility-report.md): bit-level verification against the original mp3gain
 - [Parallel Performance](docs/perf-parallel.md): `-j` / `--threads` design and benchmarks
-- [Use Cases](docs/use-cases.md): integration examples (beets, Bake'n Deck, etc.)
+- [Use Cases](docs/use-cases.md): integration examples (beets, Bake'n Deck, AI agents, etc.)
+- [Agent Skill](skills/mp3rgain/SKILL.md): instructions for AI agents that run mp3rgain
 - [Audio Hash](docs/audio-hash.md): what `--audio-hash` matches, and its full definition
 - [Design Decisions](docs/design-decisions.md): things that look like defects but are deliberate, and where each was decided
 - [Security](docs/security.md): memory safety and CVE analysis ([summary on the website](https://mp3rgain.tyna.ninja/security))
