@@ -1,6 +1,6 @@
 # mp3rgain Roadmap
 
-## Current status: v3.20.0 (2026-12-12)
+## Current status: v3.20.1 (2026-12-19)
 
 mp3rgain is a ReplayGain tool in the mp3gain lineage. It analyses loudness, writes standard `REPLAYGAIN_*` tags, and can bake the correction into the bitstream losslessly. For MP3 it is a modern drop-in replacement for mp3gain. For AAC it is the only actively maintained command-line tool that does this: aacgain's last release was 2.0.0 in 2019 and its last commit was in 2022, and foobar2000, the reference-grade ReplayGain suite, offers a comparable scalefactor-based AAC rewrite ("Apply ReplayGain to file content") but only as a Windows GUI with no undo.
 
@@ -39,13 +39,20 @@ What ships today:
 
 ## Unreleased
 
-- mp3rgui translation: Greek (@ParisGiagtzis) (#440, #521)
-- mp3rgui translation: Italian wording refined (@Privato72) (#520)
-- An agent skill, `skills/mp3rgain/SKILL.md`, that tells AI agents how to preview, apply, and undo
+Nothing yet.
 
 ## Release history
 
 One line per change. The [release notes](https://github.com/M-Igashi/mp3rgain/releases) and the linked issues have the details.
+
+### v3.20.1 - mp3rgui in Greek & an agent skill
+
+One more GUI language and an agent skill; the analysis, the applied gains, and the written tags are unchanged.
+
+- mp3rgui translation: Greek (@ParisGiagtzis) (#440, #521)
+- mp3rgui translation: Italian wording refined (@Privato72) (#520)
+- An agent skill, `skills/mp3rgain/SKILL.md`, that tells AI agents how to preview, apply, and undo gains with mp3rgain (#522)
+- serde 1.0.230 (#524)
 
 ### v3.20.0 - mp3rgui in French & Basque
 
