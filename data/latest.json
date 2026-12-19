@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "github_releases": [
     {
       "assets": [
         {
-          "download_count": 2309,
+          "download_count": 2664,
           "name": "InRelease"
         },
         {
-          "download_count": 40,
+          "download_count": 50,
           "name": "mp3rgain-archive-keyring.gpg"
         },
         {
@@ -28,7 +28,7 @@
           "name": "mp3rgain-linux-armv7.tar.gz.sha256"
         },
         {
-          "download_count": 23,
+          "download_count": 25,
           "name": "mp3rgain-linux-x86_64.tar.gz"
         },
         {
@@ -40,7 +40,7 @@
           "name": "mp3rgain-v3.20.0-linux-arm64.tar.gz"
         },
         {
-          "download_count": 1,
+          "download_count": 3,
           "name": "mp3rgain-v3.20.0-linux-arm64.tar.gz.sha256"
         },
         {
@@ -52,43 +52,43 @@
           "name": "mp3rgain-v3.20.0-linux-armv7.tar.gz.sha256"
         },
         {
-          "download_count": 150,
+          "download_count": 160,
           "name": "mp3rgain-v3.20.0-linux-x86_64.tar.gz"
         },
         {
-          "download_count": 30,
+          "download_count": 33,
           "name": "mp3rgain-v3.20.0-linux-x86_64.tar.gz.sha256"
         },
         {
-          "download_count": 61,
+          "download_count": 64,
           "name": "mp3rgain-v3.20.0-macos-universal.tar.gz"
         },
         {
-          "download_count": 16,
+          "download_count": 17,
           "name": "mp3rgain-v3.20.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 39,
+          "download_count": 53,
           "name": "mp3rgain-v3.20.0-windows-arm64.zip"
         },
         {
-          "download_count": 3,
+          "download_count": 4,
           "name": "mp3rgain-v3.20.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 195,
+          "download_count": 231,
           "name": "mp3rgain-v3.20.0-windows-x86_64.zip"
         },
         {
-          "download_count": 21,
+          "download_count": 23,
           "name": "mp3rgain-v3.20.0-windows-x86_64.zip.sha256"
         },
         {
-          "download_count": 114,
+          "download_count": 122,
           "name": "mp3rgain_3.20.0-1_amd64.deb"
         },
         {
-          "download_count": 4,
+          "download_count": 5,
           "name": "mp3rgain_3.20.0-1_amd64.deb.sha256"
         },
         {
@@ -96,7 +96,7 @@
           "name": "mp3rgain_3.20.0-1_arm64.deb"
         },
         {
-          "download_count": 1,
+          "download_count": 2,
           "name": "mp3rgain_3.20.0-1_arm64.deb.sha256"
         },
         {
@@ -108,7 +108,7 @@
           "name": "mp3rgui-v3.20.0-linux-arm64.tar.gz.sha256"
         },
         {
-          "download_count": 120,
+          "download_count": 128,
           "name": "mp3rgui-v3.20.0-linux-x86_64.tar.gz"
         },
         {
@@ -116,7 +116,7 @@
           "name": "mp3rgui-v3.20.0-linux-x86_64.tar.gz.sha256"
         },
         {
-          "download_count": 56,
+          "download_count": 60,
           "name": "mp3rgui-v3.20.0-macos-universal.dmg"
         },
         {
@@ -124,7 +124,7 @@
           "name": "mp3rgui-v3.20.0-macos-universal.dmg.sha256"
         },
         {
-          "download_count": 1,
+          "download_count": 2,
           "name": "mp3rgui-v3.20.0-macos-universal.tar.gz"
         },
         {
@@ -132,7 +132,7 @@
           "name": "mp3rgui-v3.20.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 57,
+          "download_count": 69,
           "name": "mp3rgui-v3.20.0-windows-arm64.zip"
         },
         {
@@ -140,7 +140,7 @@
           "name": "mp3rgui-v3.20.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 30,
+          "download_count": 32,
           "name": "mp3rgui-v3.20.0-windows-setup.exe"
         },
         {
@@ -148,7 +148,7 @@
           "name": "mp3rgui-v3.20.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 291,
+          "download_count": 327,
           "name": "mp3rgui-v3.20.0-windows-x86_64.zip"
         },
         {
@@ -156,19 +156,19 @@
           "name": "mp3rgui-v3.20.0-windows-x86_64.zip.sha256"
         },
         {
-          "download_count": 371,
+          "download_count": 402,
           "name": "mp3rgui-windows-setup.exe"
         },
         {
-          "download_count": 3,
+          "download_count": 4,
           "name": "mp3rgui-windows-setup.exe.sha256"
         },
         {
-          "download_count": 85,
+          "download_count": 93,
           "name": "mp3rgui_3.20.0-1_amd64.deb"
         },
         {
-          "download_count": 2,
+          "download_count": 3,
           "name": "mp3rgui_3.20.0-1_amd64.deb.sha256"
         },
         {
@@ -180,11 +180,11 @@
           "name": "mp3rgui_3.20.0-1_arm64.deb.sha256"
         },
         {
-          "download_count": 8,
+          "download_count": 9,
           "name": "Packages"
         },
         {
-          "download_count": 148,
+          "download_count": 157,
           "name": "Packages.gz"
         },
         {
@@ -330,7 +330,7 @@
           "name": "mp3rgui-v3.19.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 40,
+          "download_count": 41,
           "name": "mp3rgui-v3.19.0-windows-arm64.zip"
         },
         {
@@ -346,7 +346,7 @@
           "name": "mp3rgui-v3.19.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 220,
+          "download_count": 221,
           "name": "mp3rgui-v3.19.0-windows-x86_64.zip"
         },
         {
@@ -448,7 +448,7 @@
           "name": "mp3rgain-v3.18.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 102,
+          "download_count": 103,
           "name": "mp3rgain-v3.18.0-windows-arm64.zip"
         },
         {
@@ -456,7 +456,7 @@
           "name": "mp3rgain-v3.18.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 481,
+          "download_count": 482,
           "name": "mp3rgain-v3.18.0-windows-x86_64.zip"
         },
         {
@@ -512,7 +512,7 @@
           "name": "mp3rgui-v3.18.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 83,
+          "download_count": 84,
           "name": "mp3rgui-v3.18.0-windows-arm64.zip"
         },
         {
@@ -528,7 +528,7 @@
           "name": "mp3rgui-v3.18.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 421,
+          "download_count": 422,
           "name": "mp3rgui-v3.18.0-windows-x86_64.zip"
         },
         {
@@ -630,7 +630,7 @@
           "name": "mp3rgain-v3.17.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 67,
+          "download_count": 68,
           "name": "mp3rgain-v3.17.2-windows-arm64.zip"
         },
         {
@@ -638,7 +638,7 @@
           "name": "mp3rgain-v3.17.2-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 191,
+          "download_count": 193,
           "name": "mp3rgain-v3.17.2-windows-x86_64.zip"
         },
         {
@@ -694,7 +694,7 @@
           "name": "mp3rgui-v3.17.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 64,
+          "download_count": 65,
           "name": "mp3rgui-v3.17.2-windows-arm64.zip"
         },
         {
@@ -710,7 +710,7 @@
           "name": "mp3rgui-v3.17.2-windows-setup.exe.sha256"
         },
         {
-          "download_count": 243,
+          "download_count": 244,
           "name": "mp3rgui-v3.17.2-windows-x86_64.zip"
         },
         {
@@ -812,7 +812,7 @@
           "name": "mp3rgain-v3.17.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 52,
+          "download_count": 53,
           "name": "mp3rgain-v3.17.1-windows-arm64.zip"
         },
         {
@@ -820,7 +820,7 @@
           "name": "mp3rgain-v3.17.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 100,
+          "download_count": 101,
           "name": "mp3rgain-v3.17.1-windows-x86_64.zip"
         },
         {
@@ -876,7 +876,7 @@
           "name": "mp3rgui-v3.17.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 57,
+          "download_count": 58,
           "name": "mp3rgui-v3.17.1-windows-arm64.zip"
         },
         {
@@ -892,7 +892,7 @@
           "name": "mp3rgui-v3.17.1-windows-setup.exe.sha256"
         },
         {
-          "download_count": 126,
+          "download_count": 127,
           "name": "mp3rgui-v3.17.1-windows-x86_64.zip"
         },
         {
@@ -994,7 +994,7 @@
           "name": "mp3rgain-v3.17.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 68,
+          "download_count": 69,
           "name": "mp3rgain-v3.17.0-windows-arm64.zip"
         },
         {
@@ -1002,7 +1002,7 @@
           "name": "mp3rgain-v3.17.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 121,
+          "download_count": 122,
           "name": "mp3rgain-v3.17.0-windows-x86_64.zip"
         },
         {
@@ -1058,7 +1058,7 @@
           "name": "mp3rgui-v3.17.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 62,
+          "download_count": 63,
           "name": "mp3rgui-v3.17.0-windows-arm64.zip"
         },
         {
@@ -1074,7 +1074,7 @@
           "name": "mp3rgui-v3.17.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 168,
+          "download_count": 169,
           "name": "mp3rgui-v3.17.0-windows-x86_64.zip"
         },
         {
@@ -1176,7 +1176,7 @@
           "name": "mp3rgain-v3.16.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 104,
+          "download_count": 105,
           "name": "mp3rgain-v3.16.2-windows-arm64.zip"
         },
         {
@@ -1184,7 +1184,7 @@
           "name": "mp3rgain-v3.16.2-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 433,
+          "download_count": 434,
           "name": "mp3rgain-v3.16.2-windows-x86_64.zip"
         },
         {
@@ -1240,7 +1240,7 @@
           "name": "mp3rgui-v3.16.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 97,
+          "download_count": 98,
           "name": "mp3rgui-v3.16.2-windows-arm64.zip"
         },
         {
@@ -1256,7 +1256,7 @@
           "name": "mp3rgui-v3.16.2-windows-setup.exe.sha256"
         },
         {
-          "download_count": 529,
+          "download_count": 530,
           "name": "mp3rgui-v3.16.2-windows-x86_64.zip"
         },
         {
@@ -1358,7 +1358,7 @@
           "name": "mp3rgain-v3.16.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 86,
+          "download_count": 87,
           "name": "mp3rgain-v3.16.1-windows-arm64.zip"
         },
         {
@@ -1366,7 +1366,7 @@
           "name": "mp3rgain-v3.16.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 204,
+          "download_count": 205,
           "name": "mp3rgain-v3.16.1-windows-x86_64.zip"
         },
         {
@@ -1422,7 +1422,7 @@
           "name": "mp3rgui-v3.16.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 91,
+          "download_count": 92,
           "name": "mp3rgui-v3.16.1-windows-arm64.zip"
         },
         {
@@ -1438,7 +1438,7 @@
           "name": "mp3rgui-v3.16.1-windows-setup.exe.sha256"
         },
         {
-          "download_count": 215,
+          "download_count": 216,
           "name": "mp3rgui-v3.16.1-windows-x86_64.zip"
         },
         {
@@ -1540,7 +1540,7 @@
           "name": "mp3rgain-v3.16.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 83,
+          "download_count": 84,
           "name": "mp3rgain-v3.16.0-windows-arm64.zip"
         },
         {
@@ -1548,7 +1548,7 @@
           "name": "mp3rgain-v3.16.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 79,
+          "download_count": 80,
           "name": "mp3rgain-v3.16.0-windows-x86_64.zip"
         },
         {
@@ -1604,7 +1604,7 @@
           "name": "mp3rgui-v3.16.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 76,
+          "download_count": 77,
           "name": "mp3rgui-v3.16.0-windows-arm64.zip"
         },
         {
@@ -1620,7 +1620,7 @@
           "name": "mp3rgui-v3.16.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 78,
+          "download_count": 79,
           "name": "mp3rgui-v3.16.0-windows-x86_64.zip"
         },
         {
@@ -1722,7 +1722,7 @@
           "name": "mp3rgain-v3.15.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 105,
+          "download_count": 106,
           "name": "mp3rgain-v3.15.0-windows-arm64.zip"
         },
         {
@@ -1730,7 +1730,7 @@
           "name": "mp3rgain-v3.15.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 322,
+          "download_count": 323,
           "name": "mp3rgain-v3.15.0-windows-x86_64.zip"
         },
         {
@@ -1786,7 +1786,7 @@
           "name": "mp3rgui-v3.15.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 108,
+          "download_count": 109,
           "name": "mp3rgui-v3.15.0-windows-arm64.zip"
         },
         {
@@ -1802,7 +1802,7 @@
           "name": "mp3rgui-v3.15.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 508,
+          "download_count": 510,
           "name": "mp3rgui-v3.15.0-windows-x86_64.zip"
         },
         {
@@ -1904,7 +1904,7 @@
           "name": "mp3rgain-v3.14.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 104,
+          "download_count": 105,
           "name": "mp3rgain-v3.14.0-windows-arm64.zip"
         },
         {
@@ -1912,7 +1912,7 @@
           "name": "mp3rgain-v3.14.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 304,
+          "download_count": 323,
           "name": "mp3rgain-v3.14.0-windows-x86_64.zip"
         },
         {
@@ -1968,7 +1968,7 @@
           "name": "mp3rgui-v3.14.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 91,
+          "download_count": 92,
           "name": "mp3rgui-v3.14.0-windows-arm64.zip"
         },
         {
@@ -1984,7 +1984,7 @@
           "name": "mp3rgui-v3.14.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 158,
+          "download_count": 159,
           "name": "mp3rgui-v3.14.0-windows-x86_64.zip"
         },
         {
@@ -2086,7 +2086,7 @@
           "name": "mp3rgain-v3.13.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 86,
+          "download_count": 87,
           "name": "mp3rgain-v3.13.0-windows-arm64.zip"
         },
         {
@@ -2094,7 +2094,7 @@
           "name": "mp3rgain-v3.13.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 152,
+          "download_count": 153,
           "name": "mp3rgain-v3.13.0-windows-x86_64.zip"
         },
         {
@@ -2150,7 +2150,7 @@
           "name": "mp3rgui-v3.13.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 86,
+          "download_count": 87,
           "name": "mp3rgui-v3.13.0-windows-arm64.zip"
         },
         {
@@ -2166,7 +2166,7 @@
           "name": "mp3rgui-v3.13.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 137,
+          "download_count": 138,
           "name": "mp3rgui-v3.13.0-windows-x86_64.zip"
         },
         {
@@ -2268,7 +2268,7 @@
           "name": "mp3rgain-v3.12.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 82,
+          "download_count": 83,
           "name": "mp3rgain-v3.12.1-windows-arm64.zip"
         },
         {
@@ -2276,7 +2276,7 @@
           "name": "mp3rgain-v3.12.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 190,
+          "download_count": 191,
           "name": "mp3rgain-v3.12.1-windows-x86_64.zip"
         },
         {
@@ -2332,7 +2332,7 @@
           "name": "mp3rgui-v3.12.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 85,
+          "download_count": 86,
           "name": "mp3rgui-v3.12.1-windows-arm64.zip"
         },
         {
@@ -2348,7 +2348,7 @@
           "name": "mp3rgui-v3.12.1-windows-setup.exe.sha256"
         },
         {
-          "download_count": 138,
+          "download_count": 139,
           "name": "mp3rgui-v3.12.1-windows-x86_64.zip"
         },
         {
@@ -2450,7 +2450,7 @@
           "name": "mp3rgain-v3.12.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 92,
+          "download_count": 93,
           "name": "mp3rgain-v3.12.0-windows-arm64.zip"
         },
         {
@@ -2458,7 +2458,7 @@
           "name": "mp3rgain-v3.12.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 163,
+          "download_count": 164,
           "name": "mp3rgain-v3.12.0-windows-x86_64.zip"
         },
         {
@@ -2514,7 +2514,7 @@
           "name": "mp3rgui-v3.12.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 97,
+          "download_count": 98,
           "name": "mp3rgui-v3.12.0-windows-arm64.zip"
         },
         {
@@ -2530,7 +2530,7 @@
           "name": "mp3rgui-v3.12.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 190,
+          "download_count": 192,
           "name": "mp3rgui-v3.12.0-windows-x86_64.zip"
         },
         {
@@ -2632,7 +2632,7 @@
           "name": "mp3rgain-v3.11.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 123,
+          "download_count": 124,
           "name": "mp3rgain-v3.11.1-windows-arm64.zip"
         },
         {
@@ -2640,7 +2640,7 @@
           "name": "mp3rgain-v3.11.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 356,
+          "download_count": 357,
           "name": "mp3rgain-v3.11.1-windows-x86_64.zip"
         },
         {
@@ -2696,7 +2696,7 @@
           "name": "mp3rgui-v3.11.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 118,
+          "download_count": 119,
           "name": "mp3rgui-v3.11.1-windows-arm64.zip"
         },
         {
@@ -2712,7 +2712,7 @@
           "name": "mp3rgui-v3.11.1-windows-setup.exe.sha256"
         },
         {
-          "download_count": 237,
+          "download_count": 238,
           "name": "mp3rgui-v3.11.1-windows-x86_64.zip"
         },
         {
@@ -2798,7 +2798,7 @@
           "name": "mp3rgain-v3.11.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 122,
+          "download_count": 123,
           "name": "mp3rgain-v3.11.0-windows-arm64.zip"
         },
         {
@@ -2806,7 +2806,7 @@
           "name": "mp3rgain-v3.11.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 211,
+          "download_count": 212,
           "name": "mp3rgain-v3.11.0-windows-x86_64.zip"
         },
         {
@@ -2862,7 +2862,7 @@
           "name": "mp3rgui-v3.11.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 111,
+          "download_count": 112,
           "name": "mp3rgui-v3.11.0-windows-arm64.zip"
         },
         {
@@ -2878,7 +2878,7 @@
           "name": "mp3rgui-v3.11.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 179,
+          "download_count": 180,
           "name": "mp3rgui-v3.11.0-windows-x86_64.zip"
         },
         {
@@ -2964,7 +2964,7 @@
           "name": "mp3rgain-v3.10.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 106,
+          "download_count": 107,
           "name": "mp3rgain-v3.10.0-windows-arm64.zip"
         },
         {
@@ -2972,7 +2972,7 @@
           "name": "mp3rgain-v3.10.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 123,
+          "download_count": 124,
           "name": "mp3rgain-v3.10.0-windows-x86_64.zip"
         },
         {
@@ -3028,7 +3028,7 @@
           "name": "mp3rgui-v3.10.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 105,
+          "download_count": 106,
           "name": "mp3rgui-v3.10.0-windows-arm64.zip"
         },
         {
@@ -3044,7 +3044,7 @@
           "name": "mp3rgui-v3.10.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 129,
+          "download_count": 130,
           "name": "mp3rgui-v3.10.0-windows-x86_64.zip"
         },
         {
@@ -3122,7 +3122,7 @@
           "name": "mp3rgain-v3.9.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 119,
+          "download_count": 120,
           "name": "mp3rgain-v3.9.2-windows-arm64.zip"
         },
         {
@@ -3130,7 +3130,7 @@
           "name": "mp3rgain-v3.9.2-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 210,
+          "download_count": 211,
           "name": "mp3rgain-v3.9.2-windows-x86_64.zip"
         },
         {
@@ -3178,7 +3178,7 @@
           "name": "mp3rgui-v3.9.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 111,
+          "download_count": 112,
           "name": "mp3rgui-v3.9.2-windows-arm64.zip"
         },
         {
@@ -3194,7 +3194,7 @@
           "name": "mp3rgui-v3.9.2-windows-setup.exe.sha256"
         },
         {
-          "download_count": 173,
+          "download_count": 174,
           "name": "mp3rgui-v3.9.2-windows-x86_64.zip"
         },
         {
@@ -3256,7 +3256,7 @@
           "name": "mp3rgain-v3.9.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 133,
+          "download_count": 134,
           "name": "mp3rgain-v3.9.1-windows-arm64.zip"
         },
         {
@@ -3264,7 +3264,7 @@
           "name": "mp3rgain-v3.9.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 261,
+          "download_count": 262,
           "name": "mp3rgain-v3.9.1-windows-x86_64.zip"
         },
         {
@@ -3312,7 +3312,7 @@
           "name": "mp3rgui-v3.9.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 111,
+          "download_count": 112,
           "name": "mp3rgui-v3.9.1-windows-arm64.zip"
         },
         {
@@ -3328,7 +3328,7 @@
           "name": "mp3rgui-v3.9.1-windows-setup.exe.sha256"
         },
         {
-          "download_count": 208,
+          "download_count": 209,
           "name": "mp3rgui-v3.9.1-windows-x86_64.zip"
         },
         {
@@ -3390,7 +3390,7 @@
           "name": "mp3rgain-v3.9.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 152,
+          "download_count": 153,
           "name": "mp3rgain-v3.9.0-windows-arm64.zip"
         },
         {
@@ -3398,7 +3398,7 @@
           "name": "mp3rgain-v3.9.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 269,
+          "download_count": 270,
           "name": "mp3rgain-v3.9.0-windows-x86_64.zip"
         },
         {
@@ -3446,7 +3446,7 @@
           "name": "mp3rgui-v3.9.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 127,
+          "download_count": 128,
           "name": "mp3rgui-v3.9.0-windows-arm64.zip"
         },
         {
@@ -3462,7 +3462,7 @@
           "name": "mp3rgui-v3.9.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 213,
+          "download_count": 214,
           "name": "mp3rgui-v3.9.0-windows-x86_64.zip"
         },
         {
@@ -3524,7 +3524,7 @@
           "name": "mp3rgain-v3.8.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 156,
+          "download_count": 157,
           "name": "mp3rgain-v3.8.1-windows-arm64.zip"
         },
         {
@@ -3532,7 +3532,7 @@
           "name": "mp3rgain-v3.8.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 262,
+          "download_count": 263,
           "name": "mp3rgain-v3.8.1-windows-x86_64.zip"
         },
         {
@@ -3580,7 +3580,7 @@
           "name": "mp3rgui-v3.8.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 142,
+          "download_count": 143,
           "name": "mp3rgui-v3.8.1-windows-arm64.zip"
         },
         {
@@ -3596,7 +3596,7 @@
           "name": "mp3rgui-v3.8.1-windows-setup.exe.sha256"
         },
         {
-          "download_count": 227,
+          "download_count": 228,
           "name": "mp3rgui-v3.8.1-windows-x86_64.zip"
         },
         {
@@ -3658,7 +3658,7 @@
           "name": "mp3rgain-v3.8.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 155,
+          "download_count": 156,
           "name": "mp3rgain-v3.8.0-windows-arm64.zip"
         },
         {
@@ -3666,7 +3666,7 @@
           "name": "mp3rgain-v3.8.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 225,
+          "download_count": 226,
           "name": "mp3rgain-v3.8.0-windows-x86_64.zip"
         },
         {
@@ -3714,7 +3714,7 @@
           "name": "mp3rgui-v3.8.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 143,
+          "download_count": 144,
           "name": "mp3rgui-v3.8.0-windows-arm64.zip"
         },
         {
@@ -3730,7 +3730,7 @@
           "name": "mp3rgui-v3.8.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 199,
+          "download_count": 200,
           "name": "mp3rgui-v3.8.0-windows-x86_64.zip"
         },
         {
@@ -3792,7 +3792,7 @@
           "name": "mp3rgain-v3.7.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 159,
+          "download_count": 160,
           "name": "mp3rgain-v3.7.0-windows-arm64.zip"
         },
         {
@@ -3800,7 +3800,7 @@
           "name": "mp3rgain-v3.7.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 210,
+          "download_count": 211,
           "name": "mp3rgain-v3.7.0-windows-x86_64.zip"
         },
         {
@@ -3848,7 +3848,7 @@
           "name": "mp3rgui-v3.7.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 154,
+          "download_count": 155,
           "name": "mp3rgui-v3.7.0-windows-arm64.zip"
         },
         {
@@ -3864,7 +3864,7 @@
           "name": "mp3rgui-v3.7.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 198,
+          "download_count": 199,
           "name": "mp3rgui-v3.7.0-windows-x86_64.zip"
         },
         {
@@ -3926,7 +3926,7 @@
           "name": "mp3rgain-v3.6.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 156,
+          "download_count": 157,
           "name": "mp3rgain-v3.6.1-windows-arm64.zip"
         },
         {
@@ -3934,7 +3934,7 @@
           "name": "mp3rgain-v3.6.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 192,
+          "download_count": 193,
           "name": "mp3rgain-v3.6.1-windows-x86_64.zip"
         },
         {
@@ -3982,7 +3982,7 @@
           "name": "mp3rgui-v3.6.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 148,
+          "download_count": 149,
           "name": "mp3rgui-v3.6.1-windows-arm64.zip"
         },
         {
@@ -3998,7 +3998,7 @@
           "name": "mp3rgui-v3.6.1-windows-setup.exe.sha256"
         },
         {
-          "download_count": 183,
+          "download_count": 184,
           "name": "mp3rgui-v3.6.1-windows-x86_64.zip"
         },
         {
@@ -4060,7 +4060,7 @@
           "name": "mp3rgain-v3.6.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 162,
+          "download_count": 163,
           "name": "mp3rgain-v3.6.0-windows-arm64.zip"
         },
         {
@@ -4068,7 +4068,7 @@
           "name": "mp3rgain-v3.6.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 238,
+          "download_count": 239,
           "name": "mp3rgain-v3.6.0-windows-x86_64.zip"
         },
         {
@@ -4116,7 +4116,7 @@
           "name": "mp3rgui-v3.6.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 158,
+          "download_count": 159,
           "name": "mp3rgui-v3.6.0-windows-arm64.zip"
         },
         {
@@ -4132,7 +4132,7 @@
           "name": "mp3rgui-v3.6.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 216,
+          "download_count": 217,
           "name": "mp3rgui-v3.6.0-windows-x86_64.zip"
         },
         {
@@ -4194,7 +4194,7 @@
           "name": "mp3rgain-v3.5.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 158,
+          "download_count": 159,
           "name": "mp3rgain-v3.5.1-windows-arm64.zip"
         },
         {
@@ -4202,7 +4202,7 @@
           "name": "mp3rgain-v3.5.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 215,
+          "download_count": 216,
           "name": "mp3rgain-v3.5.1-windows-x86_64.zip"
         },
         {
@@ -4250,7 +4250,7 @@
           "name": "mp3rgui-v3.5.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 160,
+          "download_count": 161,
           "name": "mp3rgui-v3.5.1-windows-arm64.zip"
         },
         {
@@ -4266,7 +4266,7 @@
           "name": "mp3rgui-v3.5.1-windows-setup.exe.sha256"
         },
         {
-          "download_count": 195,
+          "download_count": 196,
           "name": "mp3rgui-v3.5.1-windows-x86_64.zip"
         },
         {
@@ -4328,7 +4328,7 @@
           "name": "mp3rgain-v3.5.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 147,
+          "download_count": 148,
           "name": "mp3rgain-v3.5.0-windows-arm64.zip"
         },
         {
@@ -4336,7 +4336,7 @@
           "name": "mp3rgain-v3.5.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 157,
+          "download_count": 158,
           "name": "mp3rgain-v3.5.0-windows-x86_64.zip"
         },
         {
@@ -4384,7 +4384,7 @@
           "name": "mp3rgui-v3.5.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 151,
+          "download_count": 152,
           "name": "mp3rgui-v3.5.0-windows-arm64.zip"
         },
         {
@@ -4400,7 +4400,7 @@
           "name": "mp3rgui-v3.5.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 161,
+          "download_count": 162,
           "name": "mp3rgui-v3.5.0-windows-x86_64.zip"
         },
         {
@@ -4462,7 +4462,7 @@
           "name": "mp3rgain-v3.4.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 149,
+          "download_count": 150,
           "name": "mp3rgain-v3.4.0-windows-arm64.zip"
         },
         {
@@ -4470,7 +4470,7 @@
           "name": "mp3rgain-v3.4.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 279,
+          "download_count": 280,
           "name": "mp3rgain-v3.4.0-windows-x86_64.zip"
         },
         {
@@ -4518,7 +4518,7 @@
           "name": "mp3rgui-v3.4.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 144,
+          "download_count": 145,
           "name": "mp3rgui-v3.4.0-windows-arm64.zip"
         },
         {
@@ -4534,7 +4534,7 @@
           "name": "mp3rgui-v3.4.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 224,
+          "download_count": 225,
           "name": "mp3rgui-v3.4.0-windows-x86_64.zip"
         },
         {
@@ -4596,7 +4596,7 @@
           "name": "mp3rgain-v3.3.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 145,
+          "download_count": 146,
           "name": "mp3rgain-v3.3.0-windows-arm64.zip"
         },
         {
@@ -4604,7 +4604,7 @@
           "name": "mp3rgain-v3.3.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 241,
+          "download_count": 242,
           "name": "mp3rgain-v3.3.0-windows-x86_64.zip"
         },
         {
@@ -4652,7 +4652,7 @@
           "name": "mp3rgui-v3.3.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 142,
+          "download_count": 143,
           "name": "mp3rgui-v3.3.0-windows-arm64.zip"
         },
         {
@@ -4668,7 +4668,7 @@
           "name": "mp3rgui-v3.3.0-windows-setup.exe.sha256"
         },
         {
-          "download_count": 216,
+          "download_count": 217,
           "name": "mp3rgui-v3.3.0-windows-x86_64.zip"
         },
         {
@@ -4730,7 +4730,7 @@
           "name": "mp3rgain-v3.2.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 201,
+          "download_count": 202,
           "name": "mp3rgain-v3.2.0-windows-arm64.zip"
         },
         {
@@ -4738,7 +4738,7 @@
           "name": "mp3rgain-v3.2.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 342,
+          "download_count": 343,
           "name": "mp3rgain-v3.2.0-windows-x86_64.zip"
         },
         {
@@ -4786,7 +4786,7 @@
           "name": "mp3rgui-v3.2.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 171,
+          "download_count": 172,
           "name": "mp3rgui-v3.2.0-windows-arm64.zip"
         },
         {
@@ -4794,7 +4794,7 @@
           "name": "mp3rgui-v3.2.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 335,
+          "download_count": 336,
           "name": "mp3rgui-v3.2.0-windows-x86_64.zip"
         },
         {
@@ -4848,7 +4848,7 @@
           "name": "mp3rgain-v3.1.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 163,
+          "download_count": 164,
           "name": "mp3rgain-v3.1.1-windows-arm64.zip"
         },
         {
@@ -4856,7 +4856,7 @@
           "name": "mp3rgain-v3.1.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 226,
+          "download_count": 227,
           "name": "mp3rgain-v3.1.1-windows-x86_64.zip"
         },
         {
@@ -4904,7 +4904,7 @@
           "name": "mp3rgui-v3.1.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 161,
+          "download_count": 162,
           "name": "mp3rgui-v3.1.1-windows-arm64.zip"
         },
         {
@@ -4912,7 +4912,7 @@
           "name": "mp3rgui-v3.1.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 231,
+          "download_count": 232,
           "name": "mp3rgui-v3.1.1-windows-x86_64.zip"
         },
         {
@@ -5084,7 +5084,7 @@
           "name": "mp3rgain-v3.0.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 163,
+          "download_count": 164,
           "name": "mp3rgain-v3.0.0-windows-arm64.zip"
         },
         {
@@ -5092,7 +5092,7 @@
           "name": "mp3rgain-v3.0.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 228,
+          "download_count": 229,
           "name": "mp3rgain-v3.0.0-windows-x86_64.zip"
         },
         {
@@ -5140,7 +5140,7 @@
           "name": "mp3rgui-v3.0.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 173,
+          "download_count": 174,
           "name": "mp3rgui-v3.0.0-windows-arm64.zip"
         },
         {
@@ -5148,7 +5148,7 @@
           "name": "mp3rgui-v3.0.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 217,
+          "download_count": 218,
           "name": "mp3rgui-v3.0.0-windows-x86_64.zip"
         },
         {
@@ -5202,7 +5202,7 @@
           "name": "mp3rgain-v2.11.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 183,
+          "download_count": 184,
           "name": "mp3rgain-v2.11.0-windows-arm64.zip"
         },
         {
@@ -5210,7 +5210,7 @@
           "name": "mp3rgain-v2.11.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 278,
+          "download_count": 279,
           "name": "mp3rgain-v2.11.0-windows-x86_64.zip"
         },
         {
@@ -5320,7 +5320,7 @@
           "name": "mp3rgain-v2.10.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 212,
+          "download_count": 213,
           "name": "mp3rgain-v2.10.0-windows-arm64.zip"
         },
         {
@@ -5328,7 +5328,7 @@
           "name": "mp3rgain-v2.10.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 347,
+          "download_count": 348,
           "name": "mp3rgain-v2.10.0-windows-x86_64.zip"
         },
         {
@@ -5376,7 +5376,7 @@
           "name": "mp3rgui-v2.10.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 196,
+          "download_count": 197,
           "name": "mp3rgui-v2.10.0-windows-arm64.zip"
         },
         {
@@ -5384,7 +5384,7 @@
           "name": "mp3rgui-v2.10.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 386,
+          "download_count": 387,
           "name": "mp3rgui-v2.10.0-windows-x86_64.zip"
         },
         {
@@ -5438,7 +5438,7 @@
           "name": "mp3rgain-v2.9.6-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 204,
+          "download_count": 205,
           "name": "mp3rgain-v2.9.6-windows-arm64.zip"
         },
         {
@@ -5446,7 +5446,7 @@
           "name": "mp3rgain-v2.9.6-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 279,
+          "download_count": 280,
           "name": "mp3rgain-v2.9.6-windows-x86_64.zip"
         },
         {
@@ -5494,7 +5494,7 @@
           "name": "mp3rgui-v2.9.6-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 193,
+          "download_count": 194,
           "name": "mp3rgui-v2.9.6-windows-arm64.zip"
         },
         {
@@ -5502,7 +5502,7 @@
           "name": "mp3rgui-v2.9.6-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 273,
+          "download_count": 274,
           "name": "mp3rgui-v2.9.6-windows-x86_64.zip"
         },
         {
@@ -5556,7 +5556,7 @@
           "name": "mp3rgain-v2.9.5-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 204,
+          "download_count": 205,
           "name": "mp3rgain-v2.9.5-windows-arm64.zip"
         },
         {
@@ -5564,7 +5564,7 @@
           "name": "mp3rgain-v2.9.5-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 248,
+          "download_count": 249,
           "name": "mp3rgain-v2.9.5-windows-x86_64.zip"
         },
         {
@@ -5612,7 +5612,7 @@
           "name": "mp3rgui-v2.9.5-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 196,
+          "download_count": 197,
           "name": "mp3rgui-v2.9.5-windows-arm64.zip"
         },
         {
@@ -5620,7 +5620,7 @@
           "name": "mp3rgui-v2.9.5-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 252,
+          "download_count": 253,
           "name": "mp3rgui-v2.9.5-windows-x86_64.zip"
         },
         {
@@ -5674,7 +5674,7 @@
           "name": "mp3rgain-v2.9.4-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 201,
+          "download_count": 202,
           "name": "mp3rgain-v2.9.4-windows-arm64.zip"
         },
         {
@@ -5682,7 +5682,7 @@
           "name": "mp3rgain-v2.9.4-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 253,
+          "download_count": 254,
           "name": "mp3rgain-v2.9.4-windows-x86_64.zip"
         },
         {
@@ -5730,7 +5730,7 @@
           "name": "mp3rgui-v2.9.4-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 199,
+          "download_count": 200,
           "name": "mp3rgui-v2.9.4-windows-arm64.zip"
         },
         {
@@ -5738,7 +5738,7 @@
           "name": "mp3rgui-v2.9.4-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 249,
+          "download_count": 250,
           "name": "mp3rgui-v2.9.4-windows-x86_64.zip"
         },
         {
@@ -5848,7 +5848,7 @@
           "name": "mp3rgui-v2.9.3-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 200,
+          "download_count": 201,
           "name": "mp3rgui-v2.9.3-windows-arm64.zip"
         },
         {
@@ -5856,7 +5856,7 @@
           "name": "mp3rgui-v2.9.3-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 220,
+          "download_count": 221,
           "name": "mp3rgui-v2.9.3-windows-x86_64.zip"
         },
         {
@@ -5910,7 +5910,7 @@
           "name": "mp3rgain-v2.9.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 203,
+          "download_count": 204,
           "name": "mp3rgain-v2.9.2-windows-arm64.zip"
         },
         {
@@ -5918,7 +5918,7 @@
           "name": "mp3rgain-v2.9.2-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 241,
+          "download_count": 242,
           "name": "mp3rgain-v2.9.2-windows-x86_64.zip"
         },
         {
@@ -5966,7 +5966,7 @@
           "name": "mp3rgui-v2.9.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 202,
+          "download_count": 203,
           "name": "mp3rgui-v2.9.2-windows-arm64.zip"
         },
         {
@@ -5974,7 +5974,7 @@
           "name": "mp3rgui-v2.9.2-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 247,
+          "download_count": 248,
           "name": "mp3rgui-v2.9.2-windows-x86_64.zip"
         },
         {
@@ -6084,7 +6084,7 @@
           "name": "mp3rgui-v2.9.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 205,
+          "download_count": 206,
           "name": "mp3rgui-v2.9.1-windows-arm64.zip"
         },
         {
@@ -6092,7 +6092,7 @@
           "name": "mp3rgui-v2.9.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 260,
+          "download_count": 261,
           "name": "mp3rgui-v2.9.1-windows-x86_64.zip"
         },
         {
@@ -6202,7 +6202,7 @@
           "name": "mp3rgui-v2.9.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 203,
+          "download_count": 204,
           "name": "mp3rgui-v2.9.0-windows-arm64.zip"
         },
         {
@@ -6210,7 +6210,7 @@
           "name": "mp3rgui-v2.9.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 243,
+          "download_count": 244,
           "name": "mp3rgui-v2.9.0-windows-x86_64.zip"
         },
         {
@@ -6264,7 +6264,7 @@
           "name": "mp3rgain-v2.8.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 223,
+          "download_count": 224,
           "name": "mp3rgain-v2.8.1-windows-arm64.zip"
         },
         {
@@ -6272,7 +6272,7 @@
           "name": "mp3rgain-v2.8.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 312,
+          "download_count": 313,
           "name": "mp3rgain-v2.8.1-windows-x86_64.zip"
         },
         {
@@ -6320,7 +6320,7 @@
           "name": "mp3rgui-v2.8.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 210,
+          "download_count": 211,
           "name": "mp3rgui-v2.8.1-windows-arm64.zip"
         },
         {
@@ -6328,7 +6328,7 @@
           "name": "mp3rgui-v2.8.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 275,
+          "download_count": 276,
           "name": "mp3rgui-v2.8.1-windows-x86_64.zip"
         },
         {
@@ -6438,7 +6438,7 @@
           "name": "mp3rgui-v2.8.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 227,
+          "download_count": 228,
           "name": "mp3rgui-v2.8.0-windows-arm64.zip"
         },
         {
@@ -6446,7 +6446,7 @@
           "name": "mp3rgui-v2.8.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 309,
+          "download_count": 310,
           "name": "mp3rgui-v2.8.0-windows-x86_64.zip"
         },
         {
@@ -6500,7 +6500,7 @@
           "name": "mp3rgain-v2.7.3-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 282,
+          "download_count": 283,
           "name": "mp3rgain-v2.7.3-windows-arm64.zip"
         },
         {
@@ -6508,7 +6508,7 @@
           "name": "mp3rgain-v2.7.3-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 407,
+          "download_count": 408,
           "name": "mp3rgain-v2.7.3-windows-x86_64.zip"
         },
         {
@@ -6556,7 +6556,7 @@
           "name": "mp3rgui-v2.7.3-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 256,
+          "download_count": 257,
           "name": "mp3rgui-v2.7.3-windows-arm64.zip"
         },
         {
@@ -6564,7 +6564,7 @@
           "name": "mp3rgui-v2.7.3-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 359,
+          "download_count": 360,
           "name": "mp3rgui-v2.7.3-windows-x86_64.zip"
         },
         {
@@ -6618,7 +6618,7 @@
           "name": "mp3rgain-v2.7.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 264,
+          "download_count": 265,
           "name": "mp3rgain-v2.7.2-windows-arm64.zip"
         },
         {
@@ -6626,7 +6626,7 @@
           "name": "mp3rgain-v2.7.2-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 323,
+          "download_count": 324,
           "name": "mp3rgain-v2.7.2-windows-x86_64.zip"
         },
         {
@@ -6674,7 +6674,7 @@
           "name": "mp3rgui-v2.7.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 249,
+          "download_count": 250,
           "name": "mp3rgui-v2.7.2-windows-arm64.zip"
         },
         {
@@ -6682,7 +6682,7 @@
           "name": "mp3rgui-v2.7.2-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 309,
+          "download_count": 310,
           "name": "mp3rgui-v2.7.2-windows-x86_64.zip"
         },
         {
@@ -6736,7 +6736,7 @@
           "name": "mp3rgain-v2.7.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 247,
+          "download_count": 248,
           "name": "mp3rgain-v2.7.1-windows-arm64.zip"
         },
         {
@@ -6744,7 +6744,7 @@
           "name": "mp3rgain-v2.7.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 264,
+          "download_count": 265,
           "name": "mp3rgain-v2.7.1-windows-x86_64.zip"
         },
         {
@@ -6854,7 +6854,7 @@
           "name": "mp3rgain-v2.7.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 245,
+          "download_count": 246,
           "name": "mp3rgain-v2.7.0-windows-arm64.zip"
         },
         {
@@ -6862,7 +6862,7 @@
           "name": "mp3rgain-v2.7.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 284,
+          "download_count": 285,
           "name": "mp3rgain-v2.7.0-windows-x86_64.zip"
         },
         {
@@ -6910,7 +6910,7 @@
           "name": "mp3rgui-v2.7.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 250,
+          "download_count": 251,
           "name": "mp3rgui-v2.7.0-windows-arm64.zip"
         },
         {
@@ -6918,7 +6918,7 @@
           "name": "mp3rgui-v2.7.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 283,
+          "download_count": 284,
           "name": "mp3rgui-v2.7.0-windows-x86_64.zip"
         },
         {
@@ -7090,7 +7090,7 @@
           "name": "mp3rgain-v2.6.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 254,
+          "download_count": 255,
           "name": "mp3rgain-v2.6.2-windows-arm64.zip"
         },
         {
@@ -7098,7 +7098,7 @@
           "name": "mp3rgain-v2.6.2-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 275,
+          "download_count": 276,
           "name": "mp3rgain-v2.6.2-windows-x86_64.zip"
         },
         {
@@ -7146,7 +7146,7 @@
           "name": "mp3rgui-v2.6.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 251,
+          "download_count": 252,
           "name": "mp3rgui-v2.6.2-windows-arm64.zip"
         },
         {
@@ -7154,7 +7154,7 @@
           "name": "mp3rgui-v2.6.2-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 268,
+          "download_count": 269,
           "name": "mp3rgui-v2.6.2-windows-x86_64.zip"
         },
         {
@@ -7208,7 +7208,7 @@
           "name": "mp3rgain-v2.6.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 264,
+          "download_count": 265,
           "name": "mp3rgain-v2.6.1-windows-arm64.zip"
         },
         {
@@ -7216,7 +7216,7 @@
           "name": "mp3rgain-v2.6.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 331,
+          "download_count": 332,
           "name": "mp3rgain-v2.6.1-windows-x86_64.zip"
         },
         {
@@ -7264,7 +7264,7 @@
           "name": "mp3rgui-v2.6.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 263,
+          "download_count": 264,
           "name": "mp3rgui-v2.6.1-windows-arm64.zip"
         },
         {
@@ -7272,7 +7272,7 @@
           "name": "mp3rgui-v2.6.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 318,
+          "download_count": 319,
           "name": "mp3rgui-v2.6.1-windows-x86_64.zip"
         },
         {
@@ -7326,7 +7326,7 @@
           "name": "mp3rgain-v2.6.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 275,
+          "download_count": 276,
           "name": "mp3rgain-v2.6.0-windows-arm64.zip"
         },
         {
@@ -7334,7 +7334,7 @@
           "name": "mp3rgain-v2.6.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 319,
+          "download_count": 320,
           "name": "mp3rgain-v2.6.0-windows-x86_64.zip"
         },
         {
@@ -7382,7 +7382,7 @@
           "name": "mp3rgui-v2.6.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 259,
+          "download_count": 260,
           "name": "mp3rgui-v2.6.0-windows-arm64.zip"
         },
         {
@@ -7390,7 +7390,7 @@
           "name": "mp3rgui-v2.6.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 321,
+          "download_count": 322,
           "name": "mp3rgui-v2.6.0-windows-x86_64.zip"
         },
         {
@@ -7444,7 +7444,7 @@
           "name": "mp3rgain-v2.5.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 280,
+          "download_count": 281,
           "name": "mp3rgain-v2.5.0-windows-arm64.zip"
         },
         {
@@ -7452,7 +7452,7 @@
           "name": "mp3rgain-v2.5.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 320,
+          "download_count": 321,
           "name": "mp3rgain-v2.5.0-windows-x86_64.zip"
         },
         {
@@ -7562,7 +7562,7 @@
           "name": "mp3rgain-v2.4.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 281,
+          "download_count": 282,
           "name": "mp3rgain-v2.4.0-windows-arm64.zip"
         },
         {
@@ -7570,7 +7570,7 @@
           "name": "mp3rgain-v2.4.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 340,
+          "download_count": 341,
           "name": "mp3rgain-v2.4.0-windows-x86_64.zip"
         },
         {
@@ -7618,7 +7618,7 @@
           "name": "mp3rgui-v2.4.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 274,
+          "download_count": 275,
           "name": "mp3rgui-v2.4.0-windows-arm64.zip"
         },
         {
@@ -7626,7 +7626,7 @@
           "name": "mp3rgui-v2.4.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 351,
+          "download_count": 352,
           "name": "mp3rgui-v2.4.0-windows-x86_64.zip"
         },
         {
@@ -7680,7 +7680,7 @@
           "name": "mp3rgain-v2.3.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 264,
+          "download_count": 265,
           "name": "mp3rgain-v2.3.1-windows-arm64.zip"
         },
         {
@@ -7688,7 +7688,7 @@
           "name": "mp3rgain-v2.3.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 290,
+          "download_count": 291,
           "name": "mp3rgain-v2.3.1-windows-x86_64.zip"
         },
         {
@@ -7798,7 +7798,7 @@
           "name": "mp3rgain-v2.3.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 290,
+          "download_count": 291,
           "name": "mp3rgain-v2.3.0-windows-arm64.zip"
         },
         {
@@ -7806,7 +7806,7 @@
           "name": "mp3rgain-v2.3.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 343,
+          "download_count": 344,
           "name": "mp3rgain-v2.3.0-windows-x86_64.zip"
         },
         {
@@ -7854,7 +7854,7 @@
           "name": "mp3rgui-v2.3.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 278,
+          "download_count": 279,
           "name": "mp3rgui-v2.3.0-windows-arm64.zip"
         },
         {
@@ -7862,7 +7862,7 @@
           "name": "mp3rgui-v2.3.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 329,
+          "download_count": 330,
           "name": "mp3rgui-v2.3.0-windows-x86_64.zip"
         },
         {
@@ -7916,7 +7916,7 @@
           "name": "mp3rgain-v2.2.3-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 304,
+          "download_count": 305,
           "name": "mp3rgain-v2.2.3-windows-arm64.zip"
         },
         {
@@ -7924,7 +7924,7 @@
           "name": "mp3rgain-v2.2.3-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 356,
+          "download_count": 357,
           "name": "mp3rgain-v2.2.3-windows-x86_64.zip"
         },
         {
@@ -7972,7 +7972,7 @@
           "name": "mp3rgui-v2.2.3-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 280,
+          "download_count": 281,
           "name": "mp3rgui-v2.2.3-windows-arm64.zip"
         },
         {
@@ -7980,7 +7980,7 @@
           "name": "mp3rgui-v2.2.3-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 336,
+          "download_count": 337,
           "name": "mp3rgui-v2.2.3-windows-x86_64.zip"
         },
         {
@@ -8034,7 +8034,7 @@
           "name": "mp3rgain-v2.2.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 281,
+          "download_count": 282,
           "name": "mp3rgain-v2.2.2-windows-arm64.zip"
         },
         {
@@ -8042,7 +8042,7 @@
           "name": "mp3rgain-v2.2.2-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 307,
+          "download_count": 308,
           "name": "mp3rgain-v2.2.2-windows-x86_64.zip"
         },
         {
@@ -8090,7 +8090,7 @@
           "name": "mp3rgui-v2.2.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 284,
+          "download_count": 285,
           "name": "mp3rgui-v2.2.2-windows-arm64.zip"
         },
         {
@@ -8098,7 +8098,7 @@
           "name": "mp3rgui-v2.2.2-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 300,
+          "download_count": 301,
           "name": "mp3rgui-v2.2.2-windows-x86_64.zip"
         },
         {
@@ -8152,7 +8152,7 @@
           "name": "mp3rgain-v2.2.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 279,
+          "download_count": 280,
           "name": "mp3rgain-v2.2.1-windows-arm64.zip"
         },
         {
@@ -8160,7 +8160,7 @@
           "name": "mp3rgain-v2.2.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 297,
+          "download_count": 298,
           "name": "mp3rgain-v2.2.1-windows-x86_64.zip"
         },
         {
@@ -8208,7 +8208,7 @@
           "name": "mp3rgui-v2.2.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 285,
+          "download_count": 286,
           "name": "mp3rgui-v2.2.1-windows-arm64.zip"
         },
         {
@@ -8216,7 +8216,7 @@
           "name": "mp3rgui-v2.2.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 295,
+          "download_count": 296,
           "name": "mp3rgui-v2.2.1-windows-x86_64.zip"
         },
         {
@@ -8388,7 +8388,7 @@
           "name": "mp3rgain-v2.1.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 318,
+          "download_count": 319,
           "name": "mp3rgain-v2.1.0-windows-arm64.zip"
         },
         {
@@ -8396,7 +8396,7 @@
           "name": "mp3rgain-v2.1.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 433,
+          "download_count": 435,
           "name": "mp3rgain-v2.1.0-windows-x86_64.zip"
         },
         {
@@ -8444,7 +8444,7 @@
           "name": "mp3rgui-v2.1.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 294,
+          "download_count": 295,
           "name": "mp3rgui-v2.1.0-windows-arm64.zip"
         },
         {
@@ -8452,7 +8452,7 @@
           "name": "mp3rgui-v2.1.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 761,
+          "download_count": 764,
           "name": "mp3rgui-v2.1.0-windows-x86_64.zip"
         },
         {
@@ -8542,7 +8542,7 @@
           "name": "mp3rgui-v2.0.4-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 296,
+          "download_count": 297,
           "name": "mp3rgui-v2.0.4-windows-arm64.zip"
         },
         {
@@ -8550,7 +8550,7 @@
           "name": "mp3rgui-v2.0.4-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 320,
+          "download_count": 322,
           "name": "mp3rgui-v2.0.4-windows-x86_64.zip"
         },
         {
@@ -8580,7 +8580,7 @@
           "name": "mp3rgain-v2.0.3-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 352,
+          "download_count": 353,
           "name": "mp3rgain-v2.0.3-windows-arm64.zip"
         },
         {
@@ -8588,7 +8588,7 @@
           "name": "mp3rgain-v2.0.3-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 463,
+          "download_count": 464,
           "name": "mp3rgain-v2.0.3-windows-x86_64.zip"
         },
         {
@@ -8624,7 +8624,7 @@
           "name": "mp3rgui-v2.0.3-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 297,
+          "download_count": 298,
           "name": "mp3rgui-v2.0.3-windows-arm64.zip"
         },
         {
@@ -8632,7 +8632,7 @@
           "name": "mp3rgui-v2.0.3-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 388,
+          "download_count": 389,
           "name": "mp3rgui-v2.0.3-windows-x86_64.zip"
         },
         {
@@ -8662,7 +8662,7 @@
           "name": "mp3rgain-v2.0.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 300,
+          "download_count": 301,
           "name": "mp3rgain-v2.0.2-windows-arm64.zip"
         },
         {
@@ -8670,7 +8670,7 @@
           "name": "mp3rgain-v2.0.2-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 317,
+          "download_count": 318,
           "name": "mp3rgain-v2.0.2-windows-x86_64.zip"
         },
         {
@@ -8706,7 +8706,7 @@
           "name": "mp3rgui-v2.0.2-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 293,
+          "download_count": 294,
           "name": "mp3rgui-v2.0.2-windows-arm64.zip"
         },
         {
@@ -8714,7 +8714,7 @@
           "name": "mp3rgui-v2.0.2-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 319,
+          "download_count": 320,
           "name": "mp3rgui-v2.0.2-windows-x86_64.zip"
         },
         {
@@ -8744,7 +8744,7 @@
           "name": "mp3rgain-v2.0.1-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 291,
+          "download_count": 292,
           "name": "mp3rgain-v2.0.1-windows-arm64.zip"
         },
         {
@@ -8752,7 +8752,7 @@
           "name": "mp3rgain-v2.0.1-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 304,
+          "download_count": 305,
           "name": "mp3rgain-v2.0.1-windows-x86_64.zip"
         },
         {
@@ -8826,7 +8826,7 @@
           "name": "mp3rgain-v2.0.0-macos-universal.tar.gz.sha256"
         },
         {
-          "download_count": 330,
+          "download_count": 331,
           "name": "mp3rgain-v2.0.0-windows-arm64.zip"
         },
         {
@@ -8834,7 +8834,7 @@
           "name": "mp3rgain-v2.0.0-windows-arm64.zip.sha256"
         },
         {
-          "download_count": 387,
+          "download_count": 388,
           "name": "mp3rgain-v2.0.0-windows-x86_64.zip"
         },
         {
@@ -8982,12 +8982,12 @@
     }
   ],
   "crates_io": {
-    "total_downloads": 7054,
-    "recent_downloads": 4292,
+    "total_downloads": 7071,
+    "recent_downloads": 4290,
     "versions": [
       {
         "num": "3.20.0",
-        "downloads": 121,
+        "downloads": 128,
         "created_at": "2026-12-12T16:10:05.863195Z"
       },
       {
@@ -8997,7 +8997,7 @@
       },
       {
         "num": "3.18.0",
-        "downloads": 296,
+        "downloads": 299,
         "created_at": "2026-11-30T10:06:57.277753Z"
       },
       {
@@ -9017,7 +9017,7 @@
       },
       {
         "num": "3.16.2",
-        "downloads": 375,
+        "downloads": 376,
         "created_at": "2026-11-11T19:16:09.567697Z"
       },
       {
@@ -9057,7 +9057,7 @@
       },
       {
         "num": "3.11.1",
-        "downloads": 232,
+        "downloads": 233,
         "created_at": "2026-10-12T20:41:03.510558Z"
       },
       {
@@ -9087,12 +9087,12 @@
       },
       {
         "num": "3.8.1",
-        "downloads": 271,
+        "downloads": 272,
         "created_at": "2026-09-18T10:27:13.345355Z"
       },
       {
         "num": "3.8.0",
-        "downloads": 122,
+        "downloads": 125,
         "created_at": "2026-09-13T22:55:58.411214Z"
       },
       {
@@ -9172,7 +9172,7 @@
       },
       {
         "num": "2.9.4",
-        "downloads": 146,
+        "downloads": 147,
         "created_at": "2026-07-03T07:59:23.838192Z"
       },
       {
@@ -9612,7 +9612,7 @@
       {
         "name": "mp3rgain-bin",
         "votes": 3,
-        "popularity": 0.011875,
+        "popularity": 0.010301,
         "maintainer": "Dominiquini",
         "last_modified": 1797092088
       },
@@ -10245,7 +10245,7 @@
   },
   "ppa_gui": {
     "ppa": "mp3rgui",
-    "total_downloads": 98,
+    "total_downloads": 99,
     "items": [
       {
         "version": "2.2.1-0ppa1~questing1",
@@ -10851,7 +10851,7 @@
         "version": "3.20.0-0ppa1~resolute1",
         "series": "resolute",
         "arch": "amd64",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "version": "3.20.0-0ppa1~resolute1",
