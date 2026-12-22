@@ -200,6 +200,7 @@ To pin a release instead, use `releases/download/vX.Y.Z/mp3rgain-vX.Y.Z-linux-x8
 | Platform | Before | After |
 |----------|--------|-------|
 | Debian 12+ / Ubuntu 22.04+ (26.04 included) | `apt install mp3gain` | `sudo apt install mp3rgain` after adding the [apt repository](../README.md#debian-and-ubuntu-apt-repository) (amd64 and arm64) |
+| Ubuntu 27.04+, Debian testing and unstable | `apt install mp3gain` | `sudo apt install mp3rgain` |
 | Arch Linux | `yay -S mp3gain` (AUR) | `yay -S mp3rgain-bin` (community-maintained AUR package) |
 | macOS | `brew install mp3gain` | `brew install M-Igashi/tap/mp3rgain` or `sudo port install mp3rgain` |
 | Windows | SourceForge download | `winget install M-Igashi.mp3rgain` |

@@ -44,7 +44,7 @@ mp3rgain makes MP3 and AAC files play at the same loudness without re-encoding t
 | macOS (MacPorts) | `sudo port install mp3rgain` |
 | Windows (winget) | `winget install M-Igashi.mp3rgain` |
 | Debian 12+ / Ubuntu 22.04+ (apt, 26.04 included) | Add the [apt repository](#debian-and-ubuntu-apt-repository), then `sudo apt install mp3rgain` |
-| Debian testing (forky) and unstable (sid), from the Debian archive | `sudo apt install mp3rgain` |
+| Ubuntu 27.04+, Debian testing (forky) and unstable (sid), from the distribution's own archive | `sudo apt install mp3rgain` |
 | Arch Linux (AUR, third-party) | `yay -S mp3rgain-bin` |
 | Nix | `nix profile install github:M-Igashi/mp3rgain` |
 | pkgx (macOS / Linux) | `pkgx mp3rgain` |
@@ -63,7 +63,7 @@ mp3rgain makes MP3 and AAC files play at the same loudness without re-encoding t
 
 ### Debian and Ubuntu apt repository
 
-Every release is also published as a signed apt repository for amd64 and arm64, so both packages update with `apt upgrade`:
+Every release is also published as a signed apt repository for amd64 and arm64, so both packages update with `apt upgrade`. Ubuntu 27.04+ and Debian testing carry the command line tool themselves, but not `mp3rgui`, and a released distribution stays on the version it shipped with:
 
 ```sh
 sudo install -d -m 0755 /etc/apt/keyrings
@@ -74,7 +74,7 @@ sudo apt update && sudo apt install mp3rgain
 
 The signing key's fingerprint is `54E7 BDDA 7581 ED3A 9689 0E9D 1697 D52D 7E5A 289D`. The repository lives in the assets of the latest release, so for a few minutes after a new release is published `apt update` may report that it has no Release file; the next update succeeds. The `.deb` files can also be installed one at a time from [GitHub Releases](https://github.com/M-Igashi/mp3rgain/releases) with `sudo apt install ./mp3rgain_*_amd64.deb`, without updates.
 
-**The Ubuntu PPA is deprecated.** `ppa:m-igashi/mp3rgain` and `ppa:m-igashi/mp3rgui` keep receiving updates until 2026-12-31 and stop after that. The apt repository covers Ubuntu 26.04 too, and for the same version its packages take precedence over the PPA's, so adding it is all it takes to move over. Then remove the PPA with `sudo add-apt-repository --remove ppa:m-igashi/mp3rgain` (and `ppa:m-igashi/mp3rgui` for the GUI).
+**The Ubuntu PPA is deprecated.** `ppa:m-igashi/mp3rgain` and `ppa:m-igashi/mp3rgui` get no updates after 2026-12-31. The apt repository covers Ubuntu 26.04 too, and for the same version its packages take precedence over the PPA's, so adding it is all it takes to move over. Then remove the PPA with `sudo add-apt-repository --remove ppa:m-igashi/mp3rgain` (and `ppa:m-igashi/mp3rgui` for the GUI).
 
 Notes:
 
@@ -146,7 +146,7 @@ Where it differs from the CLI:
 
 Languages: mp3rgui follows the system language and has a Language menu. It ships in English, Basque, Brazilian Portuguese, European Portuguese, French, German, Greek, Indonesian, Italian, Japanese, Simplified Chinese, Spanish, and Turkish; the command line stays English. Each language is one gettext `.po` file compiled into the app, and adding yours needs no programming: see [#440](https://github.com/M-Igashi/mp3rgain/issues/440).
 
-Platform notes: the macOS app needs macOS 11 or later. macOS and Linux draw with OpenGL 2.0+; Windows uses Direct3D 12 or Vulkan with a software fallback, and `MP3RGUI_RENDERER=glow` switches it to OpenGL. If the window cannot open, mp3rgui shows a dialog explaining why and pointing to the CLI. File names in Japanese, Chinese, or Korean are rendered with a CJK font already installed on your system; set `MP3RGUI_FONT` to a font file path to pick a different one.
+Platform notes: the macOS app needs macOS 11 or later. macOS and Linux draw with OpenGL 2.0+; Windows uses Direct3D 12 or Vulkan with a software fallback, and `MP3RGUI_RENDERER=glow` switches it to OpenGL. On Linux under Wayland, files dropped from the file manager do not reach the window yet: use the Add buttons, or start it with `env -u WAYLAND_DISPLAY mp3rgui` (XWayland). If the window cannot open, mp3rgui shows a dialog explaining why and pointing to the CLI. File names in Japanese, Chinese, or Korean are rendered with a CJK font already installed on your system; set `MP3RGUI_FONT` to a font file path to pick a different one.
 
 ## Docker / CI
 
