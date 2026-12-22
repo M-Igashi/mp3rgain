@@ -10,6 +10,7 @@ pkgbase = mp3rgui
 	makedepends = cargo
 	depends = gcc-libs
 	depends = gtk3
+	depends = libxkbcommon-x11
 	optdepends = mp3rgain: CLI tool for batch processing
 	optdepends = noto-fonts-cjk: display CJK characters in file names
 	source = https://github.com/M-Igashi/mp3rgain/archive/v3.20.1.tar.gz

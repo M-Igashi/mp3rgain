@@ -66,6 +66,8 @@ Do not propose a change to these paths on the grounds that it is equivalent. If 
 
 ## Product decisions that keep being re-proposed
 
+**mp3rgui asks for X11 on a Wayland desktop.** winit 0.30, which eframe builds on, has no file drop on Wayland, so files dragged onto the window were ignored there without a word. Through XWayland they arrive. The cost is that text can look soft with fractional scaling, and `env -u DISPLAY mp3rgui` keeps native Wayland. X11 is asked for only when both `WAYLAND_DISPLAY` and `DISPLAY` are set, and a start that fails on X11 (no libxkbcommon-x11, a dead XWayland) starts the program over on Wayland (`startup.rs::x11`). Drop this once winit delivers file drops on Wayland.
+
 **winget ships the portable zip, not the Inno installer**, even though the release carries both. `InstallerType: zip` + `NestedInstallerType: portable` is what existing users installed through, winget tracks portable installs in its own link directory, and the transition was never tested on a real machine. Switching the GUI to the Inno installer would not be a clean upgrade for those existing portable installs, so the installer stays a direct-download release asset only. Continuity beats the Start Menu entry.
 
 **`-a -e` applies track gain**, although mp3gain 1.6.2 applies nothing in that combination: it prints the file names and leaves the files byte-identical. That reads as a mp3gain quirk rather than something a script relies on, and "album gain, skip the album" can only sensibly mean track gain, which is what `-a -e` has done since `-e` arrived in v0.8.0. `-e` on its own does follow mp3gain and only analyzes. Issue #378.

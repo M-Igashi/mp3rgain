@@ -30,12 +30,15 @@ fn language_menu(app: &mut Mp3rgainApp, ui: &mut egui::Ui, ctx: &egui::Context) 
             app.set_ui_language(Some("en".to_string()), ctx);
             ui.close_menu();
         }
+        let font = egui::TextStyle::Button.resolve(ui.style());
         for code in crate::i18n::CATALOGUES {
+            // One CJK face is loaded, and a Japanese one has no 简.
+            let mut name = crate::i18n::native_name(code);
+            if !ui.fonts(|f| f.has_glyphs(&font, &name)) {
+                name = crate::i18n::latin_name(code);
+            }
             if ui
-                .selectable_label(
-                    app.ui_language.as_deref() == Some(*code),
-                    crate::i18n::native_name(code),
-                )
+                .selectable_label(app.ui_language.as_deref() == Some(*code), name)
                 .clicked()
             {
                 app.set_ui_language(Some((*code).to_string()), ctx);

@@ -25,14 +25,22 @@ fn main() {
             .with_min_inner_size([700.0, 500.0])
             .with_drag_and_drop(true),
         renderer: startup::renderer(),
+        #[cfg(target_os = "linux")]
+        event_loop_builder: startup::x11::event_loop_hook(),
         ..Default::default()
     };
 
     if let Err(e) = eframe::run_native(
         APP_NAME,
         options,
-        Box::new(|cc| Ok(Box::new(Mp3rgainApp::new(cc)))),
+        Box::new(|cc| {
+            #[cfg(target_os = "linux")]
+            startup::x11::started();
+            Ok(Box::new(Mp3rgainApp::new(cc)))
+        }),
     ) {
+        #[cfg(target_os = "linux")]
+        startup::x11::retry_on_wayland();
         let msg = startup::startup_error_message(startup::classify(&e), &e.to_string());
         eprintln!("{msg}");
         rfd::MessageDialog::new()

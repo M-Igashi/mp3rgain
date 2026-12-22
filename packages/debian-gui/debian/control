@@ -11,7 +11,7 @@ Rules-Requires-Root: no
 
 Package: mp3rgui
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}
+Depends: ${shlibs:Depends}, ${misc:Depends}, libxkbcommon-x11-0
 Recommends: mp3rgain, fonts-noto-cjk
 Description: GUI for mp3rgain - lossless MP3 and AAC volume adjustment
  mp3rgui is a graphical interface for mp3rgain, a modern mp3gain and
