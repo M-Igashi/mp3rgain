@@ -10,11 +10,11 @@ The canonical Portfile for the `mp3rgain` port in [macports/macports-ports](http
 
 ```sh
 # Copy into a local clone of macports-ports and lint
-git clone --depth 1 https://github.com/macports/macports-ports.git /tmp/macports-ports
-mkdir -p /tmp/macports-ports/audio/mp3rgain
-cp packages/macports/audio/mp3rgain/Portfile /tmp/macports-ports/audio/mp3rgain/
+git clone --depth 1 https://github.com/macports/macports-ports.git /tmp/macports-ports-test
+mkdir -p /tmp/macports-ports-test/audio/mp3rgain
+cp packages/macports/audio/mp3rgain/Portfile /tmp/macports-ports-test/audio/mp3rgain/
 
-cd /tmp/macports-ports/audio/mp3rgain
+cd /tmp/macports-ports-test/audio/mp3rgain
 port lint --nitpick
 
 # Build / install / uninstall test
@@ -51,7 +51,7 @@ gh pr create --repo macports/macports-ports --base master \
   --body "Update audio/mp3rgain to <version>. Upstream release: https://github.com/M-Igashi/mp3rgain/releases/tag/v<version>"
 
 # Clean up temp clone after PR is opened/updated
-cd ~ && rm -rf /tmp/macports-ports /tmp/macports-ports-test /tmp/mp3rgain-*.tar.gz
+cd ~ && rm -rf /tmp/macports-ports /tmp/macports-ports-test /tmp/mp3rgain.tgz
 ```
 
 ## Updating the Portfile for a New Release
