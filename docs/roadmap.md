@@ -1,6 +1,6 @@
 # mp3rgain Roadmap
 
-## Current status: v3.20.1 (2026-12-19)
+## Current status: v3.20.2 (2026-12-22)
 
 mp3rgain is a ReplayGain tool in the mp3gain lineage. It analyses loudness, writes standard `REPLAYGAIN_*` tags, and can bake the correction into the bitstream losslessly. For MP3 it is a modern drop-in replacement for mp3gain. For AAC it is the only actively maintained command-line tool that does this: aacgain's last release was 2.0.0 in 2019 and its last commit was in 2022, and foobar2000, the reference-grade ReplayGain suite, offers a comparable scalefactor-based AAC rewrite ("Apply ReplayGain to file content") but only as a Windows GUI with no undo.
 
@@ -39,12 +39,18 @@ What ships today:
 
 ## Unreleased
 
-- mp3rgui on Linux runs through XWayland on a Wayland desktop, so files dropped on the window are added; winit 0.30 ignores them on native Wayland. It falls back to native Wayland if X11 does not start
-- mp3rgui: the Language menu shows a language's English name when the loaded font cannot draw its own (简体中文 beside a Japanese font)
+Nothing yet.
 
 ## Release history
 
 One line per change. The [release notes](https://github.com/M-Igashi/mp3rgain/releases) and the linked issues have the details.
+
+### v3.20.2 - mp3rgui accepts dropped files on Wayland desktops
+
+A fix for mp3rgui on Linux; the CLI, the library, the analysis, and the applied gains are unchanged.
+
+- mp3rgui on Linux runs through XWayland on a Wayland desktop, so files dropped on the window are added; winit 0.30 ignores them on native Wayland. It falls back to native Wayland if X11 does not start (#525)
+- mp3rgui: the Language menu shows a language's English name when the loaded font cannot draw its own (简体中文 beside a Japanese font) (#525)
 
 ### v3.20.1 - mp3rgui in Greek & an agent skill
 
