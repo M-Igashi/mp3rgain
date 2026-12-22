@@ -64,6 +64,17 @@ fn language_name_msgid() -> String {
     tr!("language name" => "English")
 }
 
+/// What the Language menu shows when the loaded fonts cannot draw a
+/// language's own name.
+pub fn latin_name(code: &str) -> String {
+    match code {
+        "ja" => "Japanese",
+        "zh_CN" => "Chinese (Simplified)",
+        _ => code,
+    }
+    .to_string()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

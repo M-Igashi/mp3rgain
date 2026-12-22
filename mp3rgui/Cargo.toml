@@ -20,6 +20,8 @@ tr = { version = "0.1.11", default-features = false }
 # Linux: use GTK3 backend to avoid ashpd/xdg-portal compilation issues
 [target.'cfg(target_os = "linux")'.dependencies]
 rfd = { version = "0.15", default-features = false, features = ["gtk3"] }
+# The winit eframe already builds, named here for its X11 switch (startup.rs)
+winit = { version = "0.30", default-features = false, features = ["x11"] }
 
 # macOS/Windows: use native file dialogs
 [target.'cfg(not(target_os = "linux"))'.dependencies]

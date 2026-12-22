@@ -25,8 +25,7 @@ What ships today:
 - [ ] Homebrew core formula (#8); today it is in the `M-Igashi/tap` tap
 - [ ] Official Debian archive package (#394, ITP [#1126519](https://bugs.debian.org/1126519)): `rust-mp3rgain` 3.20.0-1 and its dependency `rust-id3` 1.17.6-1 are in testing and unstable, so `sudo apt install mp3rgain` works on both. Ubuntu synced it into 27.04 universe on 2026-12-18 (Debian import freeze 2027-02-25, release 2027-04-22). It reaches a stable release with Debian 14 (forky), whose soft freeze is planned for 2027-04-15; `indicatif` 0.18 is only in experimental, so the package builds against 0.17 for now
 - [ ] Fedora/RPM package
-- [ ] Flatpak package: mp3rgui on Flathub, the next Linux channel. Needs an AppStream metainfo file and working drag and drop on Wayland first
-- [ ] mp3rgui: files dropped on the window are ignored on a native Wayland session (winit 0.30 has no Wayland file drop); they work through XWayland
+- [ ] Flatpak package: mp3rgui on Flathub, the next Linux channel. Needs an AppStream metainfo file first
 - [ ] FLAC support
 - [ ] Ogg Vorbis support
 - [ ] Integration with music players and taggers
@@ -40,7 +39,8 @@ What ships today:
 
 ## Unreleased
 
-Nothing yet.
+- mp3rgui on Linux runs through XWayland on a Wayland desktop, so files dropped on the window are added; winit 0.30 ignores them on native Wayland. It falls back to native Wayland if X11 does not start
+- mp3rgui: the Language menu shows a language's English name when the loaded font cannot draw its own (简体中文 beside a Japanese font)
 
 ## Release history
 

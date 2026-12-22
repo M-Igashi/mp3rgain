@@ -2186,6 +2186,7 @@ dependencies = [
  "serde",
  "sys-locale",
  "tr",
+ "winit",
  "winresource",
 ]
 

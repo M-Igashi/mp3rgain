@@ -32,6 +32,9 @@ pub fn install() {
         // RUST_BACKTRACE) to stderr, for anyone running from a terminal.
         default_hook(info);
 
+        #[cfg(target_os = "linux")]
+        crate::startup::x11::retry_on_wayland();
+
         // A panic inside this hook must not recurse into it.
         static IN_HOOK: AtomicBool = AtomicBool::new(false);
         if IN_HOOK.swap(true, Ordering::SeqCst) {

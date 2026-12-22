@@ -47,6 +47,73 @@ pub fn renderer() -> eframe::Renderer {
     }
 }
 
+/// On Linux, run on X11 (XWayland) when the desktop offers both it and
+/// Wayland: winit 0.30 has no file drop on Wayland, so files dragged onto the
+/// window were ignored there. `env -u DISPLAY mp3rgui` keeps native Wayland.
+#[cfg(target_os = "linux")]
+pub mod x11 {
+    use std::ffi::OsStr;
+    use std::os::unix::process::CommandExt as _;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use winit::platform::x11::EventLoopBuilderExtX11 as _;
+
+    /// Set while an X11 start that Wayland could replace is under way.
+    static TRYING: AtomicBool = AtomicBool::new(false);
+
+    pub fn event_loop_hook() -> Option<eframe::EventLoopBuilderHook> {
+        let var = |name| std::env::var_os(name);
+        if !both_offered(var("WAYLAND_DISPLAY").as_deref(), var("DISPLAY").as_deref()) {
+            return None;
+        }
+        TRYING.store(true, Ordering::SeqCst);
+        Some(Box::new(|builder| {
+            builder.with_x11();
+        }))
+    }
+
+    fn both_offered(wayland: Option<&OsStr>, x11: Option<&OsStr>) -> bool {
+        let set = |v: Option<&OsStr>| v.is_some_and(|v| !v.is_empty());
+        set(wayland) && set(x11)
+    }
+
+    /// The window is up, so a later failure has nothing to do with X11.
+    pub fn started() {
+        TRYING.store(false, Ordering::SeqCst);
+    }
+
+    /// Start over on native Wayland if the X11 start failed, as it does
+    /// without libxkbcommon-x11 (a panic in winit) or with a dead XWayland.
+    /// A new process, because winit allows one event loop per process. Returns
+    /// only when there is nothing to retry.
+    pub fn retry_on_wayland() {
+        if !TRYING.swap(false, Ordering::SeqCst) {
+            return;
+        }
+        eprintln!("mp3rgui: could not start on X11, trying Wayland");
+        if let Ok(exe) = std::env::current_exe() {
+            let error = std::process::Command::new(exe)
+                .args(std::env::args_os().skip(1))
+                .env_remove("DISPLAY")
+                .exec();
+            eprintln!("mp3rgui: {error}");
+        }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        #[test]
+        fn x11_is_chosen_only_when_both_are_offered() {
+            let (w, x) = (Some(OsStr::new("wayland-0")), Some(OsStr::new(":0")));
+            assert!(both_offered(w, x));
+            assert!(!both_offered(w, None));
+            assert!(!both_offered(None, x));
+            assert!(!both_offered(w, Some(OsStr::new(""))));
+        }
+    }
+}
+
 const CLI_HINT: &str =
     "  - Use the mp3rgain command-line tool instead. It does everything the GUI\n\
      \x20   does and needs no graphics driver:\n\
