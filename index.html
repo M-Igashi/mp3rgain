@@ -7,609 +7,406 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <style>
   :root {
-    --bg: #0d1117; --surface: #161b22; --border: #30363d;
-    --text: #e6edf3; --muted: #8b949e;
-    --blue: #58a6ff; --green: #3fb950; --orange: #d29922; --purple: #bc8cff;
+    color-scheme: light dark;
+    --page: #f9f9f9; --surface: #ffffff; --border: rgba(11,11,11,0.10);
+    --text: #191919; --muted: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+    --cli: #257de0; --gui: #f47230; --all: #00b894; --link: #1b64be; --up: #006c10;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-  .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; }
-  h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
-  .subtitle { color: var(--muted); margin-bottom: 2rem; font-size: 0.875rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
-  .card-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  .card-value { font-size: 1.75rem; font-weight: 600; }
-  .section { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
-  .section h2 { font-size: 1rem; margin-bottom: 1rem; }
-  canvas { max-height: 350px; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0b0b0b; --surface: #191919; --border: rgba(255,255,255,0.10);
+      --text: #efefef; --muted: #9c9c9c; --grid: #303030; --axis: #474747;
+      --cli: #338ced; --gui: #e76624; --all: #00a888; --link: #6aabf1; --up: #53c556;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--page); color: var(--text); line-height: 1.5; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 2rem 1rem; }
+  a { color: var(--link); }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.125rem; margin-bottom: 0.25rem; }
+  h3 { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .note { color: var(--muted); font-size: 0.875rem; max-width: 46rem; }
+  section { margin-top: 2.5rem; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .columns > * { min-width: 0; }
+  .summary { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 2.5rem; margin-top: 1.5rem; }
+  .label { font-size: 0.875rem; color: var(--muted); }
+  .value { font-size: 1.5rem; font-weight: 600; line-height: 1.25; }
+  .hero .value { font-size: 3.25rem; line-height: 1.1; }
+  .hint { font-size: 0.8125rem; color: var(--muted); }
+  .up { color: var(--up); }
+  .chart { position: relative; height: 260px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .filters button { font: inherit; font-size: 0.875rem; color: var(--text); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 0.25rem 0.75rem; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--text); color: var(--page); border-color: var(--text); }
+  details { margin-top: 0.75rem; font-size: 0.875rem; }
+  summary { cursor: pointer; color: var(--muted); }
+  .scroll { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-  th, td { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
-  th { color: var(--muted); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; }
-  td.num { text-align: right; font-variant-numeric: tabular-nums; }
-  .loading { text-align: center; padding: 4rem; color: var(--muted); }
-  .badge { display: inline-block; padding: 0.125rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 500; }
-  .badge-cli { background: #1f3a5f; color: var(--blue); }
-  .badge-gui { background: #2a1f3f; color: var(--purple); }
-  footer { text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
-  footer a { color: var(--blue); text-decoration: none; }
+  th, td { text-align: left; padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .group th { color: var(--text); font-weight: 600; padding-top: 1.25rem; white-space: normal; }
+  .group span { display: block; color: var(--muted); font-weight: 400; }
+  #error { margin-top: 1.5rem; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--grid); color: var(--muted); font-size: 0.8125rem; }
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>mp3rgain Download Stats</h1>
-  <p class="subtitle">Updated daily &mdash; <span id="last-updated">loading...</span></p>
+  <h1>mp3rgain download stats</h1>
+  <p class="note" id="updated">Loading...</p>
+  <p class="panel" id="error" role="alert" hidden></p>
 
-  <div class="grid" id="summary-cards">
-    <div class="card">
-      <div class="card-label" title="Includes downloads from Homebrew, Winget and apt installs, which fetch assets from GitHub Releases. Excludes .sha256 files and the apt repository's index files.">GitHub Releases <span style="color:var(--muted)">&#9432;</span></div>
-      <div class="card-value" id="gh-total">-</div>
-      <div style="font-size:0.7rem;color:var(--muted);margin-top:0.25rem">incl. Homebrew / Winget / apt</div>
-    </div>
-    <div class="card"><div class="card-label">crates.io Total</div><div class="card-value" id="crates-total">-</div></div>
-    <div class="card"><div class="card-label">PPA Downloads</div><div class="card-value" id="ppa-total">-</div></div>
-    <div class="card">
-      <div class="card-label" title="Sum of opt-in pkgstats reports for the current month. Resets monthly.">Arch pkgstats <span style="color:var(--muted)">&#9432;</span></div>
-      <div class="card-value" id="pkgstats-total">-</div>
-      <div style="font-size:0.7rem;color:var(--muted);margin-top:0.25rem" id="pkgstats-month">current month</div>
-    </div>
-    <div class="card">
-      <div class="card-label" title="The apt repository (v3.11.0+) lives in the assets of the latest release. Each setup downloads the signing key once, so key downloads approximate repository setups; every apt update fetches InRelease. The .deb files apt installs are counted under GitHub Releases.">apt Repository <span style="color:var(--muted)">&#9432;</span></div>
-      <div class="card-value" id="apt-setups">-</div>
-      <div style="font-size:0.7rem;color:var(--muted);margin-top:0.25rem" id="apt-refreshes">key downloads</div>
-    </div>
-    <div class="card"><div class="card-label">AUR Votes</div><div class="card-value" id="aur-votes-total">-</div></div>
-    <div class="card">
-      <div class="card-label" title="GHCR does not expose pull counts publicly. Shown: supported architectures + image size.">Docker (GHCR) <span style="color:var(--muted)">&#9432;</span></div>
-      <div class="card-value" id="ghcr-arches" style="font-size:1.25rem">-</div>
-      <div style="font-size:0.7rem;color:var(--muted);margin-top:0.25rem" id="ghcr-size">-</div>
-    </div>
-    <div class="card"><div class="card-label">Latest Version</div><div class="card-value" id="latest-version">-</div></div>
-  </div>
+  <main id="main" hidden>
+    <div class="summary" id="summary"></div>
 
-  <div class="section">
-    <h2>Downloads by Version (GitHub Releases, incl. Homebrew / Winget / apt)</h2>
-    <canvas id="chart-versions"></canvas>
-  </div>
-
-  <div class="section">
-    <h2>Downloads by Platform (Latest Release)</h2>
-    <canvas id="chart-platform"></canvas>
-  </div>
-
-  <div class="section">
-    <h2>Platform Share (All-Time, GitHub Releases)</h2>
-    <p style="color:var(--muted);font-size:0.875rem;margin-bottom:1rem">
-      Share of downloads by platform summed across every release. Excludes <code>.sha256</code> checksum fetches and the apt repository's index files.
-      <br><strong>Windows (installer)</strong> is the GUI setup executable introduced in 3.3.0. It bundles both
-      architectures, so it cannot be split into x64 and ARM64 like the portable zips; it also counts the
-      version-free copy that backs the permanent download link.
-    </p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem">
-      <div>
-        <h3 style="font-size:0.875rem;color:var(--muted);text-align:center;margin-bottom:0.5rem">CLI (mp3rgain)</h3>
-        <canvas id="chart-platform-share-cli"></canvas>
+    <section>
+      <h2>Downloads per week</h2>
+      <p class="note">Seven-day totals up to the latest snapshot. Scripts, mirrors, and package checks are included, so these are downloads and not users.</p>
+      <div class="columns">
+        <div class="panel"><h3>GitHub Releases</h3><div class="chart"><canvas id="weekly-github"></canvas></div><div id="weekly-github-table"></div></div>
+        <div class="panel"><h3>crates.io</h3><div class="chart"><canvas id="weekly-crates"></canvas></div><div id="weekly-crates-table"></div></div>
       </div>
-      <div>
-        <h3 style="font-size:0.875rem;color:var(--muted);text-align:center;margin-bottom:0.5rem">GUI (mp3rgui)</h3>
-        <canvas id="chart-platform-share-gui"></canvas>
+    </section>
+
+    <section>
+      <h2>Where mp3rgain is available</h2>
+      <p class="note">Most channels either fetch the files on GitHub Releases or build from source on their own servers, so only two places count downloads. Versions in third-party repositories come from <a href="https://repology.org/project/mp3rgain/versions">Repology</a>.</p>
+      <div class="panel scroll"><table id="channels"></table></div>
+      <p class="note" style="margin-top:0.75rem">The deprecated Ubuntu PPA is no longer tracked. It had served 199 downloads by 2026-12-21, which no total on this page includes.</p>
+    </section>
+
+    <section>
+      <h2>What gets downloaded from GitHub Releases</h2>
+      <p class="note">Checksums and the index files of the apt repository are left out. The Windows installer carries both x64 and ARM64.</p>
+      <div class="filters" id="range" role="group" aria-label="Releases to include"></div>
+      <div class="panel"><h3>Downloads by file type</h3><div class="chart" style="height:320px"><canvas id="files"></canvas></div><div id="files-table"></div></div>
+      <div class="panel">
+        <h3>How automated the Linux command line downloads look</h3>
+        <div class="summary" id="automation" style="margin-top:0"></div>
+        <p class="note" style="margin-top:0.75rem">People rarely fetch checksums, and desktop Linux is mostly x64, so a checksum ratio above 20% or an ARM share above 30% suggests CI jobs and scripts. The <code>.deb</code> files of releases with an apt repository are left out, because apt fetches them without checksums.</p>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <div class="section">
-    <h2>crates.io Downloads Over Versions</h2>
-    <canvas id="chart-crates"></canvas>
-  </div>
+    <section>
+      <h2>Downloads by release</h2>
+      <p class="note">The 15 latest releases. A release collects most of its downloads while it is the latest one, so short-lived releases stay low. The files of releases before v2.0.0 were deleted on 2026-08-07: their 2,848 downloads are in the totals at the top, but not in the breakdowns.</p>
+      <div class="panel"><div class="chart"><canvas id="releases"></canvas></div><div id="releases-table"></div></div>
+    </section>
 
-  <div class="section">
-    <h2>Download Trend</h2>
-    <canvas id="chart-trend"></canvas>
-  </div>
-
-  <div class="section">
-    <h2>Linux Direct-Download Profile (CLI, GitHub Releases)</h2>
-    <p style="color:var(--muted);font-size:0.875rem;margin-bottom:1rem">
-      Estimates how much of the Linux GitHub-Releases traffic is automated (CI, Docker, scripts) vs. human end users.
-      Computed across CLI Linux assets (<code>linux-*.tar.gz</code> + <code>*_amd64/arm64.deb</code>) over all releases.
-      A release that carries the apt repository counts its tarballs only: apt fetches the <code>.deb</code> files without checksums, which would read as human traffic.
-    </p>
-    <div class="grid" style="margin-bottom:0">
-      <div class="card">
-        <div class="card-label" title="Sum of *.sha256 fetches divided by sum of binary fetches. Humans rarely fetch checksums; automation usually does.">SHA256 Fetch Ratio <span style="color:var(--muted)">&#9432;</span></div>
-        <div class="card-value" id="auto-sha256">-</div>
-        <div style="font-size:0.7rem;color:var(--muted);margin-top:0.25rem" id="auto-sha256-hint">-</div>
-      </div>
-      <div class="card">
-        <div class="card-label" title="Linux ARM64 downloads divided by Linux total. Desktop Linux skews x86_64; high ARM64 share suggests CI matrix or container builds.">Linux ARM64 Share <span style="color:var(--muted)">&#9432;</span></div>
-        <div class="card-value" id="auto-arm">-</div>
-        <div style="font-size:0.7rem;color:var(--muted);margin-top:0.25rem" id="auto-arm-hint">-</div>
-      </div>
-    </div>
-    <p style="color:var(--muted);font-size:0.75rem;margin-top:0.75rem">
-      Rule of thumb &mdash; SHA256 ratio &ge; 20% or ARM64 share &ge; 30% are strong automation signals.
-      Windows / macOS are excluded because their checksums are pulled by Winget / Homebrew validators and would skew the ratio.
-      Since v2.3.1 a multi-arch <a href="#" onclick="document.getElementById('table-ghcr').scrollIntoView({behavior:'smooth'});return false" style="color:var(--blue)">GHCR image</a> is also available; CI / container automation that previously fetched <code>linux-*.tar.gz</code> here may shift to <code>docker pull</code> over time, gradually lowering the signals shown above.
-    </p>
-  </div>
-
-  <div class="section">
-    <h2>PPA Downloads (Launchpad)</h2>
-    <div style="overflow-x:auto">
-      <table id="table-ppa">
-        <thead><tr><th>PPA</th><th>Version</th><th>Series</th><th>Arch</th><th class="num">Downloads</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p style="color:var(--muted);font-size:0.75rem;margin-top:0.75rem">Counts come from Launchpad and may lag actual downloads by ~24h.</p>
-  </div>
-
-  <div class="section">
-    <h2>Docker / GHCR</h2>
-    <p style="color:var(--muted);font-size:0.875rem;margin-bottom:1rem">
-      Multi-arch image at <code id="ghcr-image">ghcr.io/m-igashi/mp3rgain</code>, available since v2.3.1.
-      Designed as a drop-in for the classic <code>mp3gain</code> Docker workflows used by Plex / Jellyfin / cron-driven media servers.
-    </p>
-    <pre style="background:#0d1117;border:1px solid var(--border);border-radius:6px;padding:0.75rem;font-size:0.8rem;overflow-x:auto;margin-bottom:1rem"><code id="ghcr-pull-cmd">docker pull ghcr.io/m-igashi/mp3rgain:v2</code></pre>
-    <div style="overflow-x:auto">
-      <table id="table-ghcr">
-        <thead><tr><th>Architecture</th><th class="num">Image Size</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p style="color:var(--muted);font-size:0.75rem;margin-top:0.75rem">
-      Tags: <span id="ghcr-tags">-</span> &middot; latest pushed <span id="ghcr-pushed">-</span>.
-      GHCR does not expose pull counts publicly &mdash; this section reports availability and size only.
-      Some Linux automation traffic that previously fetched <code>linux-*.tar.gz</code> from GitHub Releases
-      is expected to migrate here over time.
-    </p>
-  </div>
-
-  <div class="section">
-    <h2>Arch Linux pkgstats (opt-in install counts)</h2>
-    <div style="overflow-x:auto">
-      <table id="table-pkgstats">
-        <thead><tr><th>Package</th><th>Months</th><th class="num">Total Installs</th><th class="num">Total Samples</th><th class="num">Popularity</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p style="color:var(--muted);font-size:0.75rem;margin-top:0.75rem">Totals aggregate monthly <a href="https://pkgstats.archlinux.de/" style="color:var(--blue)">pkgstats</a> submissions across closed months only — the current in-progress month is excluded so per-package totals are comparable. Popularity is computed as total installs / total samples.</p>
-  </div>
-
-  <div class="section">
-    <h2>AUR (Arch User Repository)</h2>
-    <div style="overflow-x:auto">
-      <table id="table-aur">
-        <thead><tr><th>Package</th><th>Maintainer</th><th class="num">Votes</th><th class="num">Popularity</th><th>Last Modified</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p style="color:var(--muted);font-size:0.75rem;margin-top:0.75rem">Source: <a href="https://aur.archlinux.org/rpc/" style="color:var(--blue)">AUR RPC</a>. AUR does not expose install counts &mdash; popularity is a rolling activity score.</p>
-  </div>
-
-  <div class="section">
-    <h2>Per-Release Breakdown (GitHub Releases, incl. Homebrew / Winget)</h2>
-    <div style="overflow-x:auto">
-      <table id="table-releases">
-        <thead><tr><th>Version</th><th>CLI</th><th>GUI</th><th class="num">CLI Downloads</th><th class="num">GUI Downloads</th><th class="num">Total</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </div>
+    <section>
+      <h2>Installs reported by users</h2>
+      <p class="note">Debian and Arch Linux users can opt in to reporting their installed packages. Few do, so read these as a sample. Debian's figures cover its own archive, the apt repository, and <code>.deb</code> files installed by hand.</p>
+      <div class="panel"><div class="scroll"><table id="installs"></table></div><div id="installs-table"></div></div>
+    </section>
+  </main>
 
   <footer>
-    <a href="https://mp3rgain.tyna.ninja/">mp3rgain</a> &mdash; Lossless MP3 volume adjustment &middot; <a href="https://github.com/M-Igashi/mp3rgain">Source</a>
+    <a href="https://mp3rgain.tyna.ninja/">mp3rgain</a>: lossless MP3 volume adjustment &middot; <a href="https://github.com/M-Igashi/mp3rgain">Source</a> &middot; <a href="https://github.com/M-Igashi/mp3rgain/tree/gh-pages/data">Raw data</a>
   </footer>
 </div>
 
 <script>
-const COLORS = { blue: '#58a6ff', green: '#3fb950', orange: '#d29922', purple: '#bc8cff', red: '#f85149', gray: '#8b949e' };
-const CHART_DEFAULTS = {
-  responsive: true,
-  maintainAspectRatio: true,
-  plugins: { legend: { labels: { color: '#8b949e' } } },
-  scales: {
-    x: { ticks: { color: '#8b949e' }, grid: { color: '#21262d' } },
-    y: { ticks: { color: '#8b949e' }, grid: { color: '#21262d' }, beginAtZero: true }
-  }
+// ---- Definitions: a change in how mp3rgain is distributed is an edit here ----
+
+// Release files by type; the first match wins. An unknown file lands in
+// "Other files", so a new format shows up before it gets a row of its own.
+const FILE_TYPES = [
+  ['Windows installer', /-windows-setup\.exe$/],
+  ['Windows zip', /windows.*\.zip$/],
+  ['macOS', /macos/],
+  ['Linux .deb', /\.deb$/],
+  ['Linux tarball', /linux.*\.tar\.gz$/],
+  ['Other files', /./],
+];
+const ARCHES = [['x64', /x86_64|amd64/], ['ARM64', /arm64/], ['ARMv7', /armv7/], ['Universal', /./]];
+
+const GROUPS = {
+  github: ['Counted in the GitHub Releases total', 'These fetch the release files, so their downloads cannot be told apart.'],
+  own: ['Counted separately', ''],
+  none: ['No download counts', 'These do not use the release files and publish no public count.'],
 };
 
-function num(n) { return n.toLocaleString(); }
+// `repology` is [repository, package] there and fills in the version;
+// `version` and `known` read the snapshot. Repology repositories that no entry
+// claims (Debian, Ubuntu, and their derivatives) get a row automatically.
+const CHANNELS = [
+  { group: 'github', name: 'Direct download', url: 'https://mp3rgain.tyna.ninja/install', packages: 'mp3rgain, mp3rgui', version: s => s.latestTag,
+    known: s => `${num(s.assets(/-windows-setup\.exe$/))} Windows installer downloads` },
+  { group: 'github', name: 'winget', url: 'https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/M-Igashi', packages: 'mp3rgain, mp3rgui', known: () => 'Fetches the Windows zips' },
+  { group: 'github', name: 'Homebrew tap', url: 'https://github.com/M-Igashi/homebrew-tap', packages: 'mp3rgain, mp3rgui', known: () => 'Fetches the macOS files' },
+  { group: 'github', name: 'apt repository', url: 'https://mp3rgain.tyna.ninja/install#apt', packages: 'mp3rgain, mp3rgui', version: s => s.latestTag,
+    known: s => `${num(s.assets(/-archive-keyring\.gpg$/))} signing key downloads, about one per setup` },
+  { group: 'github', name: 'AUR (prebuilt)', url: 'https://aur.archlinux.org/packages/mp3rgain-bin', packages: 'mp3rgain-bin, mp3rgui-bin', repology: ['aur', 'mp3rgain-bin'], known: s => s.votes('mp3rgain-bin') },
+  { group: 'own', name: 'crates.io', url: 'https://crates.io/crates/mp3rgain', packages: 'mp3rgain', repology: ['crates_io', 'mp3rgain'],
+    known: s => s.crates_io ? `${num(s.crates_io.total_downloads)} downloads` : '' },
+  { group: 'none', name: 'AUR (from source)', url: 'https://aur.archlinux.org/packages/mp3rgui', packages: 'mp3rgui', repology: ['aur', 'mp3rgui'], known: s => s.votes('mp3rgui') },
+  { group: 'none', name: 'MacPorts', url: 'https://ports.macports.org/port/mp3rgain/', packages: 'mp3rgain', repology: ['macports', 'mp3rgain'] },
+  { group: 'none', name: 'Termux User Repository', url: 'https://github.com/termux-user-repository/tur', packages: 'mp3rgain', repology: ['tur', 'mp3rgain'] },
+  { group: 'none', name: 'Docker (GHCR)', url: 'https://github.com/M-Igashi/mp3rgain/pkgs/container/mp3rgain', packages: 'mp3rgain',
+    version: s => s.github_releases.find(r => s.ghcr?.tags?.includes(r.tag))?.tag,
+    known: s => s.ghcr?.platforms?.map(p => `${p.arch} ${(p.size_bytes / 1e6).toFixed(1)} MB`).join(', ') },
+  { group: 'none', name: 'pkgx', url: 'https://github.com/pkgxdev/pantry/tree/main/projects/github.com/M-Igashi/mp3rgain', packages: 'mp3rgain' },
+  { group: 'none', name: 'Nix flake', url: 'https://github.com/M-Igashi/mp3rgain/blob/master/flake.nix', packages: 'mp3rgain' },
+];
 
-// The apt repository (v3.11.0+, also added to v3.10.0) is a set of index
-// files in each release's assets. apt fetches InRelease on every update and
-// the key once per setup, so they are not downloads of mp3rgain; stats.yml
-// applies the same filter to the trend.
-const APT_INDEX_FILES = new Set(['Packages', 'Packages.gz', 'Release', 'Release.gpg', 'InRelease']);
-function isAptIndex(name) {
-  return APT_INDEX_FILES.has(name) || name.endsWith('-archive-keyring.gpg');
+// ---- Data ----
+
+// The apt repository is a set of index files in each release's assets. apt
+// fetches them on every update, so they are not downloads of mp3rgain;
+// stats.yml applies the same filter to the trend.
+const APT_INDEX = /^(Packages|Packages\.gz|Release|Release\.gpg|InRelease)$|-archive-keyring\.gpg$/;
+const isReal = name => !name.endsWith('.sha256') && !APT_INDEX.test(name);
+const isGui = name => name.startsWith('mp3rgui');
+const firstMatch = (list, name) => list.find(([, re]) => re.test(name))[0];
+const sum = (list, f) => list.reduce((s, x) => s + f(x), 0);
+const count = (assets, test) => sum(assets.filter(a => test(a.name)), a => a.download_count);
+const num = n => n == null ? '-' : n.toLocaleString('en-US');
+const pct = (n, d) => d ? (n / d * 100).toFixed(1) + '%' : '-';
+
+// The assets of every tag before v2.0.0 were deleted from GitHub on
+// 2026-08-07, and their download counts went with them. This is the sum they
+// had reached in the last snapshot that contained them (2026-08-06, same
+// isReal filter), added back so that the total stays continuous.
+const ARCHIVED_DOWNLOADS = 2848;
+const ARCHIVED_FROM = '2026-08-07';
+const withArchived = (date, live) => date >= ARCHIVED_FROM ? live + ARCHIVED_DOWNLOADS : live;
+
+const daysBefore = (date, n) => new Date(Date.parse(date) - n * 864e5).toISOString().slice(0, 10);
+
+/** Cumulative value of `f` at `date`: the last row on or before it that has one (a fetch can fail). */
+function valueAt(trend, f, date) {
+  const row = trend.findLast(r => r.date <= date && f(r) != null);
+  return row ? f(row) : null;
 }
 
-function isReal(name) {
-  return !name.endsWith('.sha256') && !isAptIndex(name);
+function weekly(trend, f) {
+  const weeks = [];
+  for (let end = trend.at(-1).date; daysBefore(end, 7) >= trend[0].date; end = daysBefore(end, 7)) {
+    weeks.unshift([end, Math.max(0, valueAt(trend, f, end) - valueAt(trend, f, daysBefore(end, 7)))]);
+  }
+  return weeks;
 }
 
-// The release assets for every tag before v2.0.0 were deleted from GitHub on
-// 2026-08-07 to tidy up the releases page. GitHub tracks download_count per
-// asset and discards it with the asset, so from that snapshot onwards the API
-// under-reports the all-time total by a fixed amount. This is the sum those
-// assets had reached in the last snapshot that still contained them
-// (2026-08-06, same isReal filter), re-added so the trend stays continuous.
-const ARCHIVED_ASSET_DOWNLOADS = 2848;
-const ARCHIVED_FROM_DATE = '2026-08-07';
+// ---- Rendering ----
 
-function withArchived(date, live) {
-  return date >= ARCHIVED_FROM_DATE ? live + ARCHIVED_ASSET_DOWNLOADS : live;
+const $ = id => document.getElementById(id);
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+// Package data comes from other services, so it only ever becomes text.
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(c => c != null));
+  return node;
 }
 
-function ghTotalFor(snapshot) {
-  const live = snapshot.github_releases.reduce((sum, r) =>
-    sum + r.assets.filter(a => isReal(a.name)).reduce((s, a) => s + a.download_count, 0), 0);
-  return withArchived(snapshot.date, live);
+/** Fill `table`; columns from index `numFrom` on hold numbers. */
+function fillTable(table, head, rows, numFrom = 1) {
+  const cells = (tag, row) => row.map((c, i) =>
+    el(tag, { className: i >= numFrom ? 'num' : '' }, typeof c === 'number' ? num(c) : c ?? '-'));
+  table.replaceChildren(
+    el('thead', {}, el('tr', {}, ...cells('th', head))),
+    el('tbody', {}, ...rows.map(r => el('tr', {}, ...cells('td', r)))));
 }
 
-function classifyAsset(name) {
-  if (name.startsWith('mp3rgui')) return 'gui';
-  if (name.startsWith('mp3rgain')) return 'cli';
-  return null;
+function tableView(id, label, head, rows, numFrom) {
+  const table = el('table');
+  fillTable(table, head, rows, numFrom);
+  const open = $(id).querySelector('details')?.open ?? false;
+  $(id).replaceChildren(el('details', { open }, el('summary', {}, label), el('div', { className: 'scroll' }, table)));
 }
 
-// The Windows GUI installer (3.3.0+) carries both the x64 and arm64 binaries
-// and selects at install time, so it cannot be split by architecture the way
-// the portable zips can. Releases publish it twice -- once versioned, once
-// under a version-free name that backs the permanent
-// /releases/latest/download/ link -- and both names land on this one label so
-// the two counts add up instead of showing as separate platforms.
-function platformLabel(name) {
-  if (/-windows-setup\.exe$/.test(name)) return 'Windows (installer)';
-  if (name.includes('macos')) return 'macOS';
-  if (name.includes('windows-x86_64')) return 'Windows x64';
-  if (name.includes('windows-arm64')) return 'Windows ARM64';
-  if (name.includes('linux-x86_64') || name.includes('amd64')) return 'Linux x64';
-  if (name.includes('linux-arm64') || name.includes('arm64')) return 'Linux ARM64';
-  return name;
+const tile = (label, value, hint, className = '') => el('div', { className },
+  el('div', { className: 'label' }, label), el('div', { className: 'value' }, value), el('div', { className: 'hint' }, hint));
+
+// Writes each horizontal bar's total at its tip.
+const tipTotals = {
+  id: 'tipTotals',
+  afterDatasetsDraw(chart) {
+    const { ctx, data, scales: { x, y } } = chart;
+    ctx.save();
+    ctx.fillStyle = css('--text');
+    ctx.font = '12px system-ui, sans-serif';
+    ctx.textBaseline = 'middle';
+    data.labels.forEach((_, i) => {
+      const total = data.datasets.reduce((s, d, n) => chart.isDatasetVisible(n) ? s + d.data[i] : s, 0);
+      ctx.fillText(num(total), x.getPixelForValue(total) + 6, y.getPixelForValue(i));
+    });
+    ctx.restore();
+  },
+};
+
+const charts = {};
+function barChart(id, labels, series, { horizontal = false } = {}) {
+  const muted = css('--muted');
+  const value = {
+    stacked: true, beginAtZero: true, border: { display: false }, grid: { color: css('--grid') }, grace: horizontal ? '12%' : 0,
+    ticks: { color: muted, maxTicksLimit: 6, callback(v) { return this.max >= 1e4 && v ? v / 1e3 + 'K' : num(v); } },
+  };
+  const category = { stacked: true, border: { color: css('--axis') }, grid: { display: false }, ticks: { color: horizontal ? css('--text') : muted, maxRotation: 0, autoSkipPadding: 12 } };
+  charts[id]?.destroy();
+  charts[id] = new Chart($(id), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: series.map(([label, color, data]) => ({
+        label, data, backgroundColor: css(color), maxBarThickness: 24, borderRadius: 4,
+        borderColor: css('--surface'), borderWidth: series.length > 1 ? 1 : 0, borderSkipped: series.length > 1 ? false : 'start',
+      })),
+    },
+    options: {
+      indexAxis: horizontal ? 'y' : 'x', maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', axis: horizontal ? 'y' : 'x', intersect: false },
+      scales: horizontal ? { x: value, y: category } : { x: category, y: value },
+      plugins: {
+        legend: { display: series.length > 1, align: 'start', labels: { color: css('--text'), boxWidth: 12, boxHeight: 12, padding: 16 } },
+        tooltip: { callbacks: { label: c => ` ${num(c.raw)} ${c.dataset.label}` } },
+      },
+    },
+    plugins: horizontal ? [tipTotals] : [],
+  });
+  $(id).setAttribute('role', 'img');
+  $(id).setAttribute('aria-label', 'Bar chart. The table below it holds the same values.');
 }
 
-/** Sum download_count for every asset of `kind` carrying `label`. */
-function downloadsFor(assets, label) {
-  return assets.filter(a => platformLabel(a.name) === label)
-               .reduce((s, a) => s + a.download_count, 0);
+const RANGES = [['Latest release', 1], ['Last 10 releases', 10], ['All releases', Infinity]];
+let range = 10;
+
+function renderFiles(s) {
+  $('range').replaceChildren(...RANGES.map(([label, n]) => {
+    const button = el('button', { type: 'button', onclick: () => { range = n; renderFiles(s); $('range').children[RANGES.findIndex(r => r[1] === n)].focus(); } }, label);
+    button.setAttribute('aria-pressed', n === range);
+    return button;
+  }));
+  const releases = s.github_releases.slice(0, range);
+  const files = releases.flatMap(r => r.assets).filter(a => isReal(a.name))
+    .map(a => ({ type: firstMatch(FILE_TYPES, a.name), arch: firstMatch(ARCHES, a.name), gui: isGui(a.name), n: a.download_count }));
+  const total = (test) => sum(files.filter(test), f => f.n);
+  const types = FILE_TYPES.map(t => t[0]).filter(t => files.some(f => f.type === t));
+  barChart('files', types, [
+    ['Command line (mp3rgain)', '--cli', types.map(t => total(f => f.type === t && !f.gui))],
+    ['Desktop app (mp3rgui)', '--gui', types.map(t => total(f => f.type === t && f.gui))],
+  ], { horizontal: true });
+  tableView('files-table', 'Table with architectures', ['File type', 'Architecture', 'mp3rgain', 'mp3rgui'],
+    types.flatMap(t => ARCHES.map(([arch]) => [t, t === 'Windows installer' ? 'x64 and ARM64' : arch,
+      total(f => f.type === t && f.arch === arch && !f.gui), total(f => f.type === t && f.arch === arch && f.gui)]))
+      .filter(r => r[2] + r[3] > 0), 2);
+
+  // Windows and macOS are left out: winget and Homebrew check their checksums.
+  const linux = releases.flatMap(r => {
+    const viaApt = r.assets.some(a => a.name === 'InRelease');
+    return r.assets.filter(a => a.name.startsWith('mp3rgain') && (/linux/.test(a.name) || (!viaApt && /\.deb/.test(a.name))));
+  });
+  const checksums = count(linux, n => n.endsWith('.sha256'));
+  const binaries = count(linux, isReal);
+  const arm = count(linux, n => isReal(n) && /arm/.test(n));
+  $('automation').replaceChildren(
+    tile('Checksum fetches per download', pct(checksums, binaries), `${num(checksums)} checksums, ${num(binaries)} downloads`),
+    tile('ARM share', pct(arm, binaries), `${num(arm)} of ${num(binaries)} downloads`));
+}
+
+function renderChannels(s) {
+  const seen = s.repology || [];
+  const claimed = new Set(CHANNELS.map(c => c.repology?.[0]));
+  const archives = seen.filter(r => !claimed.has(r.repo)).map(r => ({
+    group: 'none', name: r.repo.replace('_', ' ').replaceAll('_', '.').replace(/^./, c => c.toUpperCase()), packages: 'mp3rgain', version: () => r.version,
+  }));
+  const all = [...archives.sort((a, b) => a.name.localeCompare(b.name)), ...CHANNELS];
+  const row = c => {
+    const version = c.version?.(s) ?? seen.find(r => r.repo === c.repology?.[0] && r.name === c.repology[1])?.version;
+    return el('tr', {}, el('td', {}, c.url ? el('a', { href: c.url }, c.name) : c.name), el('td', {}, c.packages),
+      el('td', {}, version?.replace(/^v/, '') ?? '-'), el('td', {}, c.known?.(s) || ''));
+  };
+  $('channels').replaceChildren(
+    el('thead', {}, el('tr', {}, ...['Channel', 'Packages', 'Version', 'What is known'].map(h => el('th', {}, h)))),
+    ...Object.entries(GROUPS).map(([key, [title, text]]) => el('tbody', {},
+      el('tr', { className: 'group' }, el('th', { colSpan: 4, scope: 'rowgroup' }, title, text ? el('span', {}, text) : null)),
+      ...all.filter(c => c.group === key).map(row))));
+}
+
+function renderInstalls(s) {
+  const month = m => new Date(Date.UTC(Math.floor(m / 100), m % 100 - 1)).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  // The open month is still filling up, so only closed months are shown.
+  const open = Number(s.date.slice(0, 7).replace('-', ''));
+  const arch = (s.pkgstats || []).map(p => ({ name: p.name, months: (p.series || []).filter(m => m.month < open) })).filter(p => p.months.length);
+  fillTable($('installs'), ['Source', 'Package', 'Period', 'Installs reported'], [
+    ...(s.popcon || []).map(p => ['Debian popcon', p.name, s.date, p.installs]),
+    ...arch.map(p => ['Arch Linux pkgstats', p.name, month(p.months.at(-1).month), p.months.at(-1).count]),
+  ], 3);
+  const months = [...new Set(arch.flatMap(p => p.months.map(m => m.month)))].sort().reverse();
+  tableView('installs-table', 'Arch Linux by month', ['Month', ...arch.map(p => p.name)],
+    months.map(m => [month(m), ...arch.map(p => p.months.find(x => x.month === m)?.count)]));
+}
+
+function render(s, trend) {
+  const github = r => withArchived(r.date, r.github_releases);
+  const crates = r => r.crates_io;
+  const between = (f, from, to) => valueAt(trend, f, to) - valueAt(trend, f, from);
+  const now = trend.at(-1).date;
+  const month = (from, to) => between(github, from, to) + between(crates, from, to);
+  const recent = month(daysBefore(now, 30), now);
+  const previous = month(daysBefore(now, 60), daysBefore(now, 30));
+  const change = (recent / previous - 1) * 100;
+  const latest = s.github_releases[0];
+  const githubTotal = valueAt(trend, github, now);
+  const cratesTotal = valueAt(trend, crates, now);
+  $('summary').replaceChildren(
+    tile('Downloads counted', num(githubTotal + cratesTotal), 'GitHub Releases and crates.io, all time', 'hero'),
+    tile('Last 30 days', num(recent), el('span', { className: change > 0 ? 'up' : '' }, `${change > 0 ? '+' : ''}${change.toFixed(0)}% on the 30 days before`)),
+    tile('GitHub Releases', num(githubTotal), 'files of every release'),
+    tile('crates.io', num(cratesTotal), 'all versions'),
+    tile('Latest release', latest.tag, `${latest.date.slice(0, 10)}, ${num(count(latest.assets, isReal))} downloads`));
+
+  for (const [id, f] of [['weekly-github', github], ['weekly-crates', crates]]) {
+    const weeks = weekly(trend, f);
+    barChart(id, weeks.map(w => w[0].slice(5)), [['downloads', '--all', weeks.map(w => w[1])]]);
+    tableView(id + '-table', 'Table', ['Week ending', 'Downloads'], weeks.toReversed());
+  }
+
+  renderChannels(s);
+  renderFiles(s);
+
+  const releases = s.github_releases.map(r => {
+    const cli = count(r.assets, n => isReal(n) && !isGui(n)), gui = count(r.assets, n => isReal(n) && isGui(n));
+    const files = r.assets.length ? [cli, gui, cli + gui] : [null, null, null];
+    return [r.tag, r.date.slice(0, 10), ...files, s.crates_io?.versions.find(v => 'v' + v.num === r.tag)?.downloads];
+  });
+  const shown = releases.slice(0, 15).reverse();
+  barChart('releases', shown.map(r => r[0]), [
+    ['Command line (mp3rgain)', '--cli', shown.map(r => r[2])],
+    ['Desktop app (mp3rgui)', '--gui', shown.map(r => r[3])],
+  ]);
+  tableView('releases-table', 'Table of all releases, with crates.io', ['Version', 'Released', 'mp3rgain', 'mp3rgui', 'GitHub total', 'crates.io'], releases, 2);
+
+  renderInstalls(s);
 }
 
 async function main() {
-  // Full snapshots are archived in data/archive/YYYY-MM.json; stats.yml writes these two alongside.
-  let latest, trend;
-  try {
-    [latest, trend] = await Promise.all(
-      ['data/latest.json', 'data/trend.json'].map(url => fetch(url).then(r => r.json())));
-  } catch {
-    document.querySelector('.loading')?.remove();
-    return;
-  }
-
-  document.getElementById('last-updated').textContent = latest.date;
-
-  // Summary cards
-  const ghReleases = latest.github_releases;
-  const ghTotal = ghTotalFor(latest);
-  document.getElementById('gh-total').textContent = num(ghTotal);
-  document.getElementById('crates-total').textContent = latest.crates_io ? num(latest.crates_io.total_downloads) : '-';
-  const ppaCliTotal = latest.ppa_cli?.total_downloads || 0;
-  const ppaGuiTotal = latest.ppa_gui?.total_downloads || 0;
-  document.getElementById('ppa-total').textContent = num(ppaCliTotal + ppaGuiTotal);
-  const pkgstatsTotal = (latest.pkgstats || []).reduce((s, p) => s + (p.count || 0), 0);
-  document.getElementById('pkgstats-total').textContent = num(pkgstatsTotal);
-  const pkgstatsMonth = (latest.pkgstats || []).map(p => p.startMonth).find(m => m);
-  if (pkgstatsMonth) {
-    document.getElementById('pkgstats-month').textContent =
-      String(pkgstatsMonth).replace(/^(\d{4})(\d{2})$/, '$1-$2') + ' (in progress)';
-  }
-  const aptAssetTotal = test => ghReleases.reduce((sum, r) =>
-    sum + r.assets.filter(a => test(a.name)).reduce((s, a) => s + a.download_count, 0), 0);
-  document.getElementById('apt-setups').textContent = num(aptAssetTotal(n => n.endsWith('-archive-keyring.gpg')));
-  document.getElementById('apt-refreshes').textContent =
-    `key downloads · ${num(aptAssetTotal(n => n === 'InRelease'))} index refreshes`;
-  const aurVotesTotal = (latest.aur?.packages || []).reduce((s, p) => s + (p.votes || 0), 0);
-  document.getElementById('aur-votes-total').textContent = num(aurVotesTotal);
-  document.getElementById('latest-version').textContent = ghReleases[0]?.tag || '-';
-
-  // Downloads by version (bar chart, top 15)
-  const versionData = ghReleases.slice(0, 15).reverse().map(r => ({
-    tag: r.tag,
-    cli: r.assets.filter(a => isReal(a.name) && classifyAsset(a.name) === 'cli').reduce((s, a) => s + a.download_count, 0),
-    gui: r.assets.filter(a => isReal(a.name) && classifyAsset(a.name) === 'gui').reduce((s, a) => s + a.download_count, 0),
+  // stats.yml writes both files daily and archives full snapshots in data/archive/YYYY-MM.json.
+  const [s, trend] = await Promise.all(['data/latest.json', 'data/trend.json'].map(async url => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+    return r.json();
   }));
-  new Chart(document.getElementById('chart-versions'), {
-    type: 'bar',
-    data: {
-      labels: versionData.map(v => v.tag),
-      datasets: [
-        { label: 'CLI', data: versionData.map(v => v.cli), backgroundColor: COLORS.blue },
-        { label: 'GUI', data: versionData.map(v => v.gui), backgroundColor: COLORS.purple },
-      ]
-    },
-    options: { ...CHART_DEFAULTS, plugins: { ...CHART_DEFAULTS.plugins, legend: { display: true, labels: { color: '#8b949e' } } }, scales: { ...CHART_DEFAULTS.scales, x: { ...CHART_DEFAULTS.scales.x, stacked: true }, y: { ...CHART_DEFAULTS.scales.y, stacked: true } } }
-  });
+  s.latestTag = s.github_releases[0].tag;
+  s.assets = re => sum(s.github_releases, r => count(r.assets, n => re.test(n)));
+  s.votes = name => { const p = s.aur?.packages.find(p => p.name === name); return p && `${p.votes} AUR votes`; };
 
-  // Platform breakdown for latest release
-  const latestRelease = ghReleases[0];
-  if (latestRelease) {
-    const cliAssets = latestRelease.assets.filter(a => isReal(a.name) && classifyAsset(a.name) === 'cli');
-    const guiAssets = latestRelease.assets.filter(a => isReal(a.name) && classifyAsset(a.name) === 'gui');
-    const platforms = [...new Set([...cliAssets, ...guiAssets].map(a => platformLabel(a.name)))];
-    const cliByPlatform = platforms.map(p => downloadsFor(cliAssets, p));
-    const guiByPlatform = platforms.map(p => downloadsFor(guiAssets, p));
-    new Chart(document.getElementById('chart-platform'), {
-      type: 'bar',
-      data: {
-        labels: platforms,
-        datasets: [
-          { label: 'CLI', data: cliByPlatform, backgroundColor: COLORS.blue },
-          { label: 'GUI', data: guiByPlatform, backgroundColor: COLORS.purple },
-        ]
-      },
-      options: CHART_DEFAULTS
-    });
-  }
-
-  // Platform share (all-time): sum download_count across ALL releases,
-  // split by CLI vs GUI, rendered as one pie per package.
-  const PLATFORM_ORDER = ['Linux x64', 'Linux ARM64', 'macOS', 'Windows x64', 'Windows ARM64', 'Windows (installer)'];
-  const PLATFORM_COLORS = {
-    'Linux x64': COLORS.blue,
-    'Linux ARM64': COLORS.green,
-    'macOS': COLORS.gray,
-    'Windows x64': COLORS.orange,
-    'Windows ARM64': COLORS.purple,
-    'Windows (installer)': COLORS.red,
-  };
-  const allTimeByPlatform = kind => {
-    const totals = {};
-    for (const r of ghReleases) {
-      for (const a of r.assets) {
-        if (!isReal(a.name) || classifyAsset(a.name) !== kind) continue;
-        const p = platformLabel(a.name);
-        totals[p] = (totals[p] || 0) + a.download_count;
-      }
-    }
-    return totals;
-  };
-  const renderPlatformPie = (canvasId, kind) => {
-    const totals = allTimeByPlatform(kind);
-    const labels = PLATFORM_ORDER.filter(p => totals[p] > 0);
-    const values = labels.map(p => totals[p]);
-    const total = values.reduce((s, v) => s + v, 0);
-    new Chart(document.getElementById(canvasId), {
-      type: 'pie',
-      data: {
-        labels,
-        datasets: [{
-          data: values,
-          backgroundColor: labels.map(p => PLATFORM_COLORS[p]),
-          borderColor: '#161b22',
-          borderWidth: 2,
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: true,
-        plugins: {
-          legend: { position: 'bottom', labels: { color: '#8b949e' } },
-          tooltip: { callbacks: { label: ctx => {
-            const pct = total > 0 ? (ctx.parsed / total * 100).toFixed(1) : '0';
-            return `${ctx.label}: ${num(ctx.parsed)} (${pct}%)`;
-          } } }
-        }
-      }
-    });
-  };
-  renderPlatformPie('chart-platform-share-cli', 'cli');
-  renderPlatformPie('chart-platform-share-gui', 'gui');
-
-  // crates.io versions chart
-  const cratesVersions = (latest.crates_io?.versions || []).slice(0, 15).reverse();
-  new Chart(document.getElementById('chart-crates'), {
-    type: 'bar',
-    data: {
-      labels: cratesVersions.map(v => v.num),
-      datasets: [{ label: 'Downloads', data: cratesVersions.map(v => v.downloads), backgroundColor: COLORS.orange }]
-    },
-    options: CHART_DEFAULTS
-  });
-
-  // Trend chart (only if we have history)
-  // crates_io is null on a day its fetch failed (2026-09-22); spanGaps
-  // bridges it instead of breaking the line.
-  if (trend.length > 1) {
-    new Chart(document.getElementById('chart-trend'), {
-      type: 'line',
-      data: {
-        labels: trend.map(d => d.date),
-        datasets: [
-          { label: 'GitHub Releases', data: trend.map(d => withArchived(d.date, d.github_releases)), borderColor: COLORS.blue, backgroundColor: 'transparent', tension: 0.3 },
-          { label: 'crates.io', data: trend.map(d => d.crates_io), borderColor: COLORS.orange, backgroundColor: 'transparent', tension: 0.3 },
-          { label: 'PPA', data: trend.map(d => d.ppa), borderColor: COLORS.green, backgroundColor: 'transparent', tension: 0.3 },
-          { label: 'pkgstats (current month)', data: trend.map(d => d.pkgstats), borderColor: COLORS.purple, backgroundColor: 'transparent', tension: 0.3 },
-        ]
-      },
-      options: { ...CHART_DEFAULTS, spanGaps: true }
-    });
-  } else {
-    document.getElementById('chart-trend').parentElement.innerHTML =
-      '<h2>Download Trend</h2><p style="color:var(--muted);text-align:center;padding:2rem">Trend data will appear after multiple daily snapshots.</p>';
-  }
-
-  // Linux direct-download profile (CLI only): SHA256 fetch ratio + ARM64 share.
-  // We restrict to CLI Linux assets (tarballs + .deb, both archs) so that
-  // Winget / Homebrew validator traffic on Windows / macOS doesn't pollute
-  // the ratios.
-  const isCliLinuxAsset = name => {
-    if (!name.startsWith('mp3rgain') || name.startsWith('mp3rgui')) return false;
-    return /linux-(x86_64|arm64)\.tar\.gz(\.sha256)?$/.test(name)
-        || /_(amd64|arm64)\.deb(\.sha256)?$/.test(name);
-  };
-  const isArmName = name => name.includes('linux-arm64') || /_arm64\.deb(\.sha256)?$/.test(name);
-  let shaDL = 0, binDL = 0, armDL = 0, x86DL = 0;
-  for (const r of ghReleases) {
-    const viaApt = r.assets.some(a => a.name === 'InRelease');
-    for (const a of r.assets) {
-      if (!isCliLinuxAsset(a.name)) continue;
-      if (viaApt && /\.deb(\.sha256)?$/.test(a.name)) continue;
-      if (a.name.endsWith('.sha256')) {
-        shaDL += a.download_count;
-      } else {
-        binDL += a.download_count;
-        if (isArmName(a.name)) armDL += a.download_count;
-        else x86DL += a.download_count;
-      }
-    }
-  }
-  const fmtPct = (n, d) => d > 0 ? (n / d * 100).toFixed(1) + '%' : '-';
-  document.getElementById('auto-sha256').textContent = fmtPct(shaDL, binDL);
-  document.getElementById('auto-sha256-hint').textContent = `${num(shaDL)} sha256 / ${num(binDL)} binary fetches`;
-  document.getElementById('auto-arm').textContent = fmtPct(armDL, armDL + x86DL);
-  document.getElementById('auto-arm-hint').textContent = `${num(armDL)} arm64 / ${num(x86DL)} x86_64`;
-
-  // PPA table: show only the latest version per (series, arch), but sum
-  // downloads across every published version so historical installs don't
-  // disappear from the running total when we cut a new PPA release.
-  const compareUpstream = (a, b) => {
-    const parts = v => (v.split('-')[0] || '').split('.').map(n => parseInt(n, 10) || 0);
-    const pa = parts(a), pb = parts(b);
-    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-      const d = (pa[i] || 0) - (pb[i] || 0);
-      if (d !== 0) return d;
-    }
-    return 0;
-  };
-  const aggregatePpa = items => {
-    const groups = new Map();
-    for (const it of items || []) {
-      const key = `${it.series}|${it.arch}`;
-      const g = groups.get(key);
-      if (!g) {
-        groups.set(key, { ...it, downloads: it.downloads || 0 });
-      } else {
-        g.downloads += it.downloads || 0;
-        if (compareUpstream(it.version, g.version) > 0) g.version = it.version;
-      }
-    }
-    return [...groups.values()];
-  };
-  const ppaTbody = document.querySelector('#table-ppa tbody');
-  const ppaRows = [
-    ...aggregatePpa(latest.ppa_cli?.items).map(it => ({ ppa: 'mp3rgain (CLI)', ...it })),
-    ...aggregatePpa(latest.ppa_gui?.items).map(it => ({ ppa: 'mp3rgui (GUI)', ...it })),
-  ];
-  if (ppaRows.length === 0) {
-    ppaTbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:1.5rem">No published binaries yet.</td></tr>';
-  } else {
-    ppaRows.forEach(r => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${r.ppa}</td><td>${r.version}</td><td>${r.series}</td><td>${r.arch}</td><td class="num">${num(r.downloads)}</td>`;
-      ppaTbody.appendChild(tr);
-    });
-  }
-
-  // GHCR / Docker section: availability + per-arch image size + tags.
-  // GHCR does not expose public pull counts, so we report what we can read
-  // from the registry: supported architectures, layer-sum sizes, and tags.
-  const fmtBytes = b => {
-    if (!b || b <= 0) return '-';
-    if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
-    return (b / 1024 / 1024).toFixed(2) + ' MB';
-  };
-  const ghcr = latest.ghcr;
-  const ghcrTbody = document.querySelector('#table-ghcr tbody');
-  if (ghcr && Array.isArray(ghcr.platforms) && ghcr.platforms.length > 0) {
-    document.getElementById('ghcr-image').textContent = ghcr.image || 'ghcr.io/m-igashi/mp3rgain';
-    const archList = ghcr.platforms.map(p => p.arch).join(' + ');
-    document.getElementById('ghcr-arches').textContent = archList || '-';
-    const totalSize = ghcr.platforms.reduce((s, p) => s + (p.size_bytes || 0), 0) / ghcr.platforms.length;
-    document.getElementById('ghcr-size').textContent = `${fmtBytes(totalSize)} / arch`;
-    ghcr.platforms.forEach(p => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${p.arch}</td><td class="num">${fmtBytes(p.size_bytes)}</td>`;
-      ghcrTbody.appendChild(tr);
-    });
-    const tags = (ghcr.tags || []).slice().sort();
-    document.getElementById('ghcr-tags').innerHTML = tags.length > 0
-      ? tags.map(t => `<code>${t.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'})[c])}</code>`).join(' ')
-      : '-';
-    document.getElementById('ghcr-pushed').textContent = ghcr.latest_pushed
-      ? ghcr.latest_pushed.slice(0, 10)
-      : '-';
-  } else {
-    document.getElementById('ghcr-arches').textContent = '-';
-    document.getElementById('ghcr-size').textContent = 'metadata unavailable';
-    ghcrTbody.innerHTML = '<tr><td colspan="2" style="color:var(--muted);text-align:center;padding:1.5rem">GHCR metadata not yet collected. Refresh after the next stats run.</td></tr>';
-  }
-
-  // pkgstats table: one row per package, totalling installs/samples across
-  // closed months only. The in-progress current month is excluded so the
-  // per-package totals are comparable (otherwise a package whose API response
-  // happens to include the partial current month gets a distorted sample
-  // base). Falls back to single-row legacy schema for older snapshots that
-  // lack a `series` field.
-  const fmtMonth = m => m ? String(m).replace(/^(\d{4})(\d{2})$/, '$1-$2') : '-';
-  const now = new Date();
-  const currentMonth = now.getUTCFullYear() * 100 + (now.getUTCMonth() + 1);
-  const pkgTbody = document.querySelector('#table-pkgstats tbody');
-  const pkgPackages = (latest.pkgstats || []).filter(p => p.name);
-  const pkgRows = pkgPackages.map(p => {
-    const allMonths = Array.isArray(p.series) && p.series.length > 0
-      ? [...p.series].sort((a, b) => a.month - b.month)
-      : [{ month: p.startMonth, count: p.count, samples: p.samples, popularity: p.popularity }];
-    const months = allMonths.filter(m => Number(m.month) !== currentMonth);
-    const totalCount = months.reduce((s, m) => s + (m.count || 0), 0);
-    const totalSamples = months.reduce((s, m) => s + (m.samples || 0), 0);
-    const popularity = totalSamples > 0 ? (totalCount / totalSamples * 100) : 0;
-    const range = months.length > 1
-      ? `${fmtMonth(months[0].month)} – ${fmtMonth(months[months.length - 1].month)}`
-      : fmtMonth(months[0]?.month);
-    return { name: p.name, range, totalCount, totalSamples, popularity };
-  });
-  if (pkgRows.length === 0) {
-    pkgTbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:1.5rem">No data available.</td></tr>';
-  } else {
-    pkgRows.forEach(r => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${r.name}</td><td>${r.range}</td><td class="num">${num(r.totalCount)}</td><td class="num">${num(r.totalSamples)}</td><td class="num">${r.popularity.toFixed(3)}%</td>`;
-      pkgTbody.appendChild(tr);
-    });
-  }
-
-  // AUR table
-  const aurTbody = document.querySelector('#table-aur tbody');
-  const aurPackages = (latest.aur?.packages || []).filter(p => p.name);
-  if (aurPackages.length === 0) {
-    aurTbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:1.5rem">No data available.</td></tr>';
-  } else {
-    aurPackages.forEach(p => {
-      const tr = document.createElement('tr');
-      const lastMod = p.last_modified ? new Date(p.last_modified * 1000).toISOString().slice(0, 10) : '-';
-      tr.innerHTML = `<td>${p.name}</td><td>${p.maintainer || '-'}</td><td class="num">${num(p.votes || 0)}</td><td class="num">${(p.popularity ?? 0).toFixed(3)}</td><td>${lastMod}</td>`;
-      aurTbody.appendChild(tr);
-    });
-  }
-
-  // Release table
-  const tbody = document.querySelector('#table-releases tbody');
-  ghReleases.forEach(r => {
-    const cliDL = r.assets.filter(a => isReal(a.name) && classifyAsset(a.name) === 'cli').reduce((s, a) => s + a.download_count, 0);
-    const guiDL = r.assets.filter(a => isReal(a.name) && classifyAsset(a.name) === 'gui').reduce((s, a) => s + a.download_count, 0);
-    const platformList = kind => [...new Set(
-      r.assets.filter(a => isReal(a.name) && classifyAsset(a.name) === kind).map(a => platformLabel(a.name))
-    )].join(', ');
-    const cliPlatforms = platformList('cli');
-    const guiPlatforms = platformList('gui');
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${r.tag}</td><td>${cliPlatforms || '-'}</td><td>${guiPlatforms || '-'}</td><td class="num">${num(cliDL)}</td><td class="num">${num(guiDL)}</td><td class="num">${num(cliDL + guiDL)}</td>`;
-    tbody.appendChild(tr);
-  });
+  const age = Math.floor((Date.now() - Date.parse(s.date)) / 864e5);
+  $('updated').textContent = `Updated daily. Latest snapshot: ${s.date}` + (age > 2 ? `, ${age} days ago, so the daily update is failing.` : '.');
+  $('main').hidden = false;
+  render(s, trend);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render(s, trend));
 }
 
-main();
+main().catch(e => {
+  $('updated').textContent = '';
+  $('error').textContent = `The stats could not be loaded (${e.message}). Reload the page to try again.`;
+  $('error').hidden = false;
+});
 </script>
 </body>
 </html>
