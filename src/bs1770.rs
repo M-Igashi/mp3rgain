@@ -239,7 +239,7 @@ fn gated_mean(energies: &[f64], gate: f64) -> Option<f64> {
             count += 1;
         }
     }
-    (count > 0).then(|| sum / count as f64)
+    (count > 0).then_some(sum / count as f64)
 }
 
 /// BS.1770-4 Annex 2 true-peak meter (issue #292).
