@@ -1,6 +1,6 @@
 # mp3rgain Roadmap
 
-## Current status: v3.20.2 (2026-12-22)
+## Current status: v3.20.3 (2026-12-30)
 
 mp3rgain is a ReplayGain tool in the mp3gain lineage. It analyses loudness, writes standard `REPLAYGAIN_*` tags, and can bake the correction into the bitstream losslessly. For MP3 it is a modern drop-in replacement for mp3gain. For AAC it is the only actively maintained command-line tool that does this: aacgain's last release was 2.0.0 in 2019 and its last commit was in 2022, and foobar2000, the reference-grade ReplayGain suite, offers a comparable scalefactor-based AAC rewrite ("Apply ReplayGain to file content") but only as a Windows GUI with no undo.
 
@@ -43,6 +43,14 @@ Nothing yet.
 ## Release history
 
 One line per change. The [release notes](https://github.com/M-Igashi/mp3rgain/releases) and the linked issues have the details.
+
+### v3.20.3 - JSON info for raw AAC & a newer GUI toolkit
+
+A CLI fix and a security-driven toolkit upgrade in mp3rgui; the analysis, the applied gains, and the written tags are unchanged.
+
+- `-o json` info works on raw ADTS `.aac` files instead of failing with "No valid MP3 frames found" (@maximillions-dev) (#529, #530)
+- mp3rgui: egui and eframe 0.38, which removes the zbus 4, zvariant 4, and quick-xml versions with open advisories from the Linux build; building it needs Rust 1.95 (#532)
+- mp3rgui: zbus 5 updated in the lockfile (#531)
 
 ### v3.20.2 - mp3rgui accepts dropped files on Wayland desktops
 
