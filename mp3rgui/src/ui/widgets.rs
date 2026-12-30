@@ -5,7 +5,7 @@
 use super::theme;
 use egui::{
     pos2, vec2, Color32, Response, RichText, Sense, Stroke, StrokeKind, TextStyle, Ui, Widget,
-    WidgetInfo, WidgetText, WidgetType,
+    WidgetInfo, WidgetText,
 };
 
 /// A check box whose box is filled with the accent when checked.
@@ -43,7 +43,7 @@ impl Widget for Check<'_> {
         let checked = *self.value;
         response.widget_info(|| {
             WidgetInfo::selected(
-                WidgetType::Checkbox,
+                egui::Role::CheckBox,
                 ui.is_enabled(),
                 checked,
                 galley.text(),
@@ -172,7 +172,7 @@ pub fn badge(ui: &mut Ui, text: impl Into<String>, color: Color32) -> Response {
 /// with its control and a button's text is not wrapped letter by letter.
 /// The width comes from the previous frame.
 pub fn keep_together<R>(ui: &mut Ui, id_salt: &str, add_contents: impl FnOnce(&mut Ui) -> R) -> R {
-    let id = ui.id().with(id_salt);
+    let id = ui.scope_id().with(id_salt);
     let width: Option<f32> = ui.ctx().data(|d| d.get_temp(id));
     let at_row_start = ui.cursor().left() <= ui.max_rect().left() + 1.0;
     if !at_row_start && width.is_some_and(|w| w > ui.available_size_before_wrap().x) {

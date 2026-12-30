@@ -217,16 +217,8 @@ jobs:
       - name: Run cargo audit
         run: cargo audit
 
-      # RUSTSEC-2026-0194/0195 are DoS bugs in quick-xml 0.30, which only
-      # reaches the GUI through atspi-common's zbus-lockstep (eframe 0.31 ->
-      # accesskit). It parses the AT-SPI D-Bus interface XML bundled in that
-      # crate, never user input.
-      # RUSTSEC-2026-0724/0740/0741 are local D-Bus DoS bugs in zbus 4 and
-      # zvariant 4, which have no patched 4.x. The Linux GUI does build them,
-      # through the same accesskit chain, so this accepts the risk for now.
-      # Drop all the ignores with the egui upgrade.
       - name: Run cargo audit (GUI)
-        run: cargo audit --file mp3rgui/Cargo.lock --ignore RUSTSEC-2026-0194 --ignore RUSTSEC-2026-0195 --ignore RUSTSEC-2026-0724 --ignore RUSTSEC-2026-0740 --ignore RUSTSEC-2026-0741
+        run: cargo audit --file mp3rgui/Cargo.lock
 
   fmt:
     name: Format
