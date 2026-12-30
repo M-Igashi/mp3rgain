@@ -12,7 +12,7 @@ sudo apt-get update
 sudo apt-get install -y build-essential debhelper
 ```
 
-Rust 1.85 or later is also required. The `rustc` in Debian 12 and Ubuntu 24.04 is older, so install it with [rustup](https://rustup.rs) as the release workflow does. The `cargo` / `rustc` Build-Depends are then not Debian packages, which is why the build commands below pass `-d`.
+Rust 1.85 or later is also required (1.95 for mp3rgui). The `rustc` in Debian 12 and Ubuntu 24.04 is older, so install it with [rustup](https://rustup.rs) as the release workflow does. The `cargo` / `rustc` Build-Depends are then not Debian packages, which is why the build commands below pass `-d`.
 
 ### Build Steps
 

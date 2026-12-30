@@ -8,12 +8,12 @@ use mp3rgain::TagLayout;
 ///
 /// Everything is disabled while a worker is running so a half-applied batch
 /// can't see its settings change mid-flight.
-pub fn render(app: &mut Mp3rgainApp, ctx: &egui::Context) {
+pub fn render(app: &mut Mp3rgainApp, ui: &mut egui::Ui) {
     let frame =
-        egui::Frame::side_top_panel(&ctx.style()).inner_margin(egui::Margin::symmetric(12, 8));
-    egui::TopBottomPanel::top("options_panel")
+        egui::Frame::side_top_panel(ui.style()).inner_margin(egui::Margin::symmetric(12, 8));
+    egui::Panel::top("options_panel")
         .frame(frame)
-        .show(ctx, |ui| {
+        .show(ui, |ui| {
             ui.add_enabled_ui(!app.is_processing(), |ui| {
                 ui.horizontal_wrapped(|ui| {
                     analysis_and_target(app, ui);

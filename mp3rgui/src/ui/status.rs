@@ -4,13 +4,13 @@ use crate::app::Mp3rgainApp;
 
 /// Status line: the last message on the left; while a worker runs, its
 /// progress and the Cancel button on the right.
-pub fn render(app: &mut Mp3rgainApp, ctx: &egui::Context) {
+pub fn render(app: &mut Mp3rgainApp, ui: &mut egui::Ui) {
     let frame =
-        egui::Frame::side_top_panel(&ctx.style()).inner_margin(egui::Margin::symmetric(12, 6));
-    egui::TopBottomPanel::bottom("status_panel")
+        egui::Frame::side_top_panel(ui.style()).inner_margin(egui::Margin::symmetric(12, 6));
+    egui::Panel::bottom("status_panel")
         .frame(frame)
-        .exact_height(36.0)
-        .show(ctx, |ui| {
+        .exact_size(36.0)
+        .show(ui, |ui| {
             ui.horizontal_centered(|ui| {
                 if !app.status_message.is_empty() {
                     caption(ui, &app.status_message);

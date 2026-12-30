@@ -117,59 +117,13 @@ pub fn install(ctx: &egui::Context, locale: &str) {
     }
     if let Some((path, bytes)) = load_fallback(locale) {
         let name = path.display().to_string();
-        let mut data = egui::FontData::from_static(bytes);
-        if let Some(primary) = primary_face(&defs) {
-            data.tweak.y_offset_factor = baseline_shift(&primary, &data);
-        }
-        defs.font_data.insert(name.clone(), Arc::new(data));
+        defs.font_data
+            .insert(name.clone(), Arc::new(egui::FontData::from_static(bytes)));
         for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
             defs.families.entry(family).or_default().push(name.clone());
         }
     }
     ctx.set_fonts(defs);
-}
-
-fn primary_face(defs: &egui::FontDefinitions) -> Option<Arc<egui::FontData>> {
-    let name = defs
-        .families
-        .get(&egui::FontFamily::Proportional)?
-        .first()?;
-    defs.font_data.get(name).cloned()
-}
-
-/// How far down to move the fallback's glyphs, as a fraction of the font
-/// size, so that their baseline meets the primary face's. egui places a
-/// fallback glyph at its own ascent plus half the difference in line height,
-/// so a face with a large line gap, as CJK faces have, sat kana and kanji
-/// above the Latin text beside them, as in `01 夜明け.mp3`.
-fn baseline_shift(primary: &Arc<egui::FontData>, fallback: &egui::FontData) -> f32 {
-    const SIZE: f32 = 100.0;
-    let mut defs = egui::FontDefinitions::empty();
-    for (name, data) in [
-        ("primary", primary.clone()),
-        ("fallback", Arc::new(fallback.clone())),
-    ] {
-        defs.font_data.insert(name.into(), data);
-        defs.families
-            .insert(egui::FontFamily::Name(name.into()), vec![name.into()]);
-    }
-    let fonts = egui::epaint::text::Fonts::new(1.0, 1024, defs);
-    let metrics = |family: &str, samples: &str| {
-        let id = egui::FontId::new(SIZE, egui::FontFamily::Name(family.into()));
-        let sample = samples
-            .chars()
-            .map(String::from)
-            .find(|c| fonts.has_glyphs(&id, c))?;
-        let galley = fonts.layout_no_wrap(sample, id.clone(), egui::Color32::WHITE);
-        let ascent = galley.rows.first()?.glyphs.first()?.pos.y;
-        Some((ascent, fonts.row_height(&id)))
-    };
-    match (metrics("primary", "H"), metrics("fallback", "あ한中")) {
-        (Some((primary_ascent, primary_height)), Some((ascent, height))) => {
-            (primary_ascent - ascent - 0.5 * (primary_height - height)) / SIZE
-        }
-        _ => 0.0,
-    }
 }
 
 /// Font files read so far. Each is read once and never freed, so a language
@@ -320,7 +274,8 @@ mod tests {
             .entry(egui::FontFamily::Proportional)
             .or_default()
             .push(name);
-        let fonts = egui::epaint::text::Fonts::new(1.0, 2048, defs);
+        let mut fonts = egui::epaint::text::Fonts::new(Default::default(), defs);
+        let mut fonts = fonts.with_pixels_per_point(1.0);
         let id = egui::FontId::proportional(14.0);
         assert!(
             fonts.has_glyphs(&id, "01-日本語の曲.mp3"),

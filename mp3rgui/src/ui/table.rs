@@ -98,16 +98,8 @@ fn sort_header(
     }
 }
 
-/// Header cell: a rule under the header row, then the contents, right
-/// aligned for the numeric columns.
+/// Header cell, right aligned for the numeric columns.
 fn header_cell(ui: &mut egui::Ui, numeric: bool, add_contents: impl FnOnce(&mut egui::Ui)) {
-    let p = theme::palette(ui);
-    let rect = ui.max_rect().expand2(ui.spacing().item_spacing * 0.5);
-    ui.painter().hline(
-        rect.x_range(),
-        rect.bottom() - 0.5,
-        egui::Stroke::new(1.0_f32, p.line_strong),
-    );
     if numeric {
         numeric_cell(ui, add_contents);
     } else {
@@ -196,7 +188,7 @@ fn row_context_menu(
     let mut item = |ui: &mut egui::Ui, enabled: bool, label: String, then: RowAction| {
         if ui.add_enabled(enabled, egui::Button::new(label)).clicked() {
             *action = Some(then);
-            ui.close_menu();
+            ui.close();
         }
     };
     item(ui, !busy, tr!("Track Analysis"), RowAction::TrackAnalysis);
@@ -278,6 +270,7 @@ pub fn render(app: &mut Mp3rgainApp, ui: &mut egui::Ui) {
         let table = egui_extras::TableBuilder::new(ui)
             .striped(true)
             .resizable(true)
+            .edge_margin(false)
             .sense(egui::Sense::click())
             .cell_layout(egui::Layout::left_to_right(egui::Align::Center))
             .column(egui_extras::Column::auto().at_least(220.0)) // Path/File
@@ -537,7 +530,9 @@ mod tests {
     /// No system font involved: the arrows must resolve in egui's own fonts.
     #[test]
     fn sort_arrows_exist_in_bundled_fonts() {
-        let fonts = egui::epaint::text::Fonts::new(1.0, 2048, egui::FontDefinitions::default());
+        let mut fonts =
+            egui::epaint::text::Fonts::new(Default::default(), egui::FontDefinitions::default());
+        let mut fonts = fonts.with_pixels_per_point(1.0);
         let id = egui::FontId::proportional(14.0);
         for arrow in [SORT_ASCENDING, SORT_DESCENDING] {
             assert!(fonts.has_glyphs(&id, arrow.trim()), "{arrow:?}");

@@ -8,9 +8,10 @@ license = "MIT"
 repository = "https://github.com/M-Igashi/mp3rgain"
 
 [dependencies]
-eframe = { version = "0.31", features = ["persistence"] }
-egui = "0.31"
-egui_extras = "0.31"
+# glow instead of the default wgpu, and no system_fonts: fonts.rs picks them.
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "links", "persistence", "wayland", "x11"] }
+egui = { version = "0.38", features = ["monochrome_emoji_fonts"] }
+egui_extras = "0.38"
 image = { version = "0.25", default-features = false, features = ["png"] }
 mp3rgain = { path = "..", features = ["serde"] }
 serde = { version = "1", features = ["derive"] }
@@ -21,7 +22,7 @@ tr = { version = "0.1.11", default-features = false }
 [target.'cfg(target_os = "linux")'.dependencies]
 rfd = { version = "0.15", default-features = false, features = ["gtk3"] }
 # The winit eframe already builds, named here for its X11 switch (startup.rs)
-winit = { version = "0.30", default-features = false, features = ["x11"] }
+winit = "0.30"
 
 # macOS/Windows: use native file dialogs
 [target.'cfg(not(target_os = "linux"))'.dependencies]
@@ -31,7 +32,7 @@ rfd = "0.15"
 # ICD, which many Windows machines lack (issue #282); wgpu reaches the same
 # screen through D3D12 / Vulkan. Both are built so MP3RGUI_RENDERER can switch.
 [target.'cfg(windows)'.dependencies]
-eframe = { version = "0.31", features = ["persistence", "wgpu"] }
+eframe = { version = "0.38", default-features = false, features = ["wgpu"] }
 
 [build-dependencies]
 include-po = "0.2"

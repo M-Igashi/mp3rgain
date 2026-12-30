@@ -8,14 +8,15 @@ mod widgets;
 
 use crate::app::Mp3rgainApp;
 
-pub fn render(app: &mut Mp3rgainApp, ctx: &egui::Context) {
+pub fn render(app: &mut Mp3rgainApp, ui: &mut egui::Ui) {
+    let ctx = &ui.ctx().clone();
     handle_dropped_files(app, ctx);
     handle_selection_shortcuts(app, ctx);
-    menu::render(app, ctx);
-    toolbar::render(app, ctx);
-    options::render(app, ctx);
-    status::render(app, ctx);
-    render_central_panel(app, ctx);
+    menu::render(app, ui, ctx);
+    toolbar::render(app, ui, ctx);
+    options::render(app, ui);
+    status::render(app, ui);
+    render_central_panel(app, ui, ctx);
     render_delete_confirm(app, ctx);
     render_manual_gain_modal(app, ctx);
     render_channel_gain_modal(app, ctx);
@@ -235,7 +236,7 @@ fn handle_selection_shortcuts(app: &mut Mp3rgainApp, ctx: &egui::Context) {
     if !modal_open && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape)) {
         app.clear_selection();
     }
-    if modal_open || ctx.wants_keyboard_input() {
+    if modal_open || ctx.egui_wants_keyboard_input() {
         return;
     }
     if ctx.input_mut(|i| {
@@ -276,7 +277,7 @@ fn handle_dropped_files(app: &mut Mp3rgainApp, ctx: &egui::Context) {
         i.raw
             .dropped_files
             .iter()
-            .filter_map(|f| f.path.clone())
+            .map(|f| f.path().to_path_buf())
             .collect()
     });
     if dropped.is_empty() {
@@ -290,8 +291,8 @@ fn handle_dropped_files(app: &mut Mp3rgainApp, ctx: &egui::Context) {
     app.add_files(paths);
 }
 
-fn render_central_panel(app: &mut Mp3rgainApp, ctx: &egui::Context) {
-    let frame = egui::Frame::central_panel(&ctx.style())
+fn render_central_panel(app: &mut Mp3rgainApp, ui: &mut egui::Ui, ctx: &egui::Context) {
+    let frame = egui::Frame::central_panel(ui.style())
         .fill(theme::palette_of(ctx).base)
         .inner_margin(egui::Margin {
             left: 12,
@@ -299,7 +300,7 @@ fn render_central_panel(app: &mut Mp3rgainApp, ctx: &egui::Context) {
             top: 8,
             bottom: 0,
         });
-    let panel = egui::CentralPanel::default().frame(frame).show(ctx, |ui| {
+    let panel = egui::CentralPanel::default().frame(frame).show(ui, |ui| {
         if app.files.is_empty() {
             render_drop_zone(app, ui);
         } else {
@@ -386,8 +387,8 @@ fn render_drop_zone(app: &mut Mp3rgainApp, ui: &mut egui::Ui) {
     ui.spacing_mut().button_padding = egui::vec2(12.0, 6.0);
     let padding = 2.0 * ui.spacing().button_padding.x;
     let font = egui::TextStyle::Button.resolve(ui.style());
-    let width = ui.fonts(|f| {
-        let text_width = |t: String| {
+    let width = ui.fonts_mut(|f| {
+        let mut text_width = |t: String| {
             f.layout_no_wrap(t, font.clone(), egui::Color32::WHITE)
                 .size()
                 .x
@@ -417,7 +418,7 @@ fn render_drop_overlay(ctx: &egui::Context, rect: egui::Rect) {
     }
     let painter = ctx.layer_painter(egui::LayerId::new(
         egui::Order::Foreground,
-        egui::Id::new("drop_overlay"),
+        egui::Id::unique("drop_overlay"),
     ));
     let accent = theme::palette_of(ctx).accent;
     painter.rect(

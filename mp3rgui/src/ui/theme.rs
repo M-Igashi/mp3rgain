@@ -80,7 +80,7 @@ pub fn palette(ui: &egui::Ui) -> &'static Palette {
 
 /// The palette of the theme the whole window is drawn in.
 pub fn palette_of(ctx: &egui::Context) -> &'static Palette {
-    of_mode(ctx.style().visuals.dark_mode)
+    of_mode(ctx.global_style().visuals.dark_mode)
 }
 
 fn of_mode(dark: bool) -> &'static Palette {
@@ -145,7 +145,7 @@ fn visuals(theme: Theme, p: &Palette) -> Visuals {
     v.panel_fill = p.panel;
     v.faint_bg_color = p.stripe;
     v.extreme_bg_color = p.well;
-    v.code_bg_color = p.raised;
+    v.code.bg_color = p.raised;
     v.window_stroke = Stroke::new(1.0_f32, p.line_strong);
     v.window_corner_radius = CornerRadius::same(12);
     v.menu_corner_radius = CornerRadius::same(8);
@@ -162,6 +162,8 @@ fn visuals(theme: Theme, p: &Palette) -> Visuals {
         spread: 0,
         color: shadow,
     };
-    v.striped = true;
+    v.table.striped = true;
+    v.table.cell_margin = Margin::symmetric(4, 3);
+    v.table.header_stroke = Stroke::new(1.0_f32, p.line_strong);
     v
 }

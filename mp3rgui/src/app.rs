@@ -1962,12 +1962,17 @@ fn open_in_file_manager(path: &Path) -> Result<(), String> {
 }
 
 impl eframe::App for Mp3rgainApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+    /// Runs before every `ui`, and also while the window is hidden, so a
+    /// batch keeps going when minimized.
+    fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.pump_worker_events(ctx);
         // Kick off an automatic stored-tag read for freshly imported files
         // once any prior worker has finished (issue #203).
         self.start_import_scan(ctx);
-        crate::ui::render(self, ctx);
+    }
+
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        crate::ui::render(self, ui);
     }
 
     /// Persist the user's settings (issue #202). Called by eframe on the
