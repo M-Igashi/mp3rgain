@@ -22,7 +22,7 @@ What ships today:
 - [ ] Retire the Ubuntu PPA after 2026-12-31; the two Launchpad PPAs stay in place, without further updates
 - [ ] More mp3rgui translations, one `.po` file per language (#440)
 - [ ] Homebrew core formula (#8); today it is in the `M-Igashi/tap` tap
-- [ ] Official Debian archive package (#394, ITP [#1126519](https://bugs.debian.org/1126519)): `rust-mp3rgain` 3.20.0-1 and its dependency `rust-id3` 1.17.6-1 are in testing and unstable, so `sudo apt install mp3rgain` works on both. Ubuntu synced it into 27.04 universe on 2026-12-18 (Debian import freeze 2027-02-25, release 2027-04-22). It reaches a stable release with Debian 14 (forky), whose soft freeze is planned for 2027-04-15; `indicatif` 0.18 is only in experimental, so the package builds against 0.17 for now
+- [ ] Official Debian archive package (#394, ITP [#1126519](https://bugs.debian.org/1126519)): `rust-mp3rgain` (3.20.3-1 in unstable since 2026-12-30, 3.20.0-1 in testing) and its dependency `rust-id3` 1.17.6-1 are in testing and unstable, so `sudo apt install mp3rgain` works on both. Ubuntu synced it into 27.04 universe on 2026-12-18 (Debian import freeze 2027-02-25, release 2027-04-22). It reaches a stable release with Debian 14 (forky), whose soft freeze is planned for 2027-04-15
 - [ ] Fedora/RPM package
 - [ ] Flatpak package: mp3rgui on Flathub, the next Linux channel. Needs an AppStream metainfo file first
 - [ ] FLAC support
