@@ -82,7 +82,7 @@ Notes:
 - On macOS the GUI app and DMG are signed with a Developer ID and notarized. The CLI binary is not signed.
 - Windows binaries and the installer are not code-signed.
 - `mp3rgain-bin` on the AUR is maintained by a third party. This project publishes only `mp3rgui` there.
-- `mp3rgui` is not on crates.io. To build it from a clone, run `cargo build --release --manifest-path mp3rgui/Cargo.toml` (on Linux, install the GTK 3, xkbcommon, and Wayland development packages first).
+- `mp3rgui` is not on crates.io. To build it from a clone, run `cargo build --release --manifest-path mp3rgui/Cargo.toml` with Rust 1.95 or later (on Linux, install the GTK 3, xkbcommon, and Wayland development packages first).
 
 ## Quick Start
 
