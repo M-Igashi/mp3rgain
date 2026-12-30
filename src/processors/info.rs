@@ -1,6 +1,6 @@
 use anyhow::Result;
 use colored::*;
-use mp3rgain::replaygain::{AlbumGainResult, ReplayGainResult};
+use mp3rgain::replaygain::{AlbumGainResult, AudioFileType, ReplayGainResult};
 use mp3rgain::{analyze, mp4meta, peak_to_pcm_sample};
 use std::fmt::Write as _;
 use std::path::Path;
@@ -135,8 +135,8 @@ pub fn format_rg_row(
 /// The `-o json` info record: MP3 frame statistics rather than a ReplayGain
 /// analysis, which `cmd_info` runs for text and TSV only.
 pub fn process_info(file: &Path) -> JsonFileResult {
-    // An MP4 has no MP3 frames to report on.
-    if mp4meta::is_mp4_file(file) {
+    // An MP4 or a raw ADTS stream (issue #529) has no MP3 frames to report on.
+    if mp4meta::is_mp4_file(file) || AudioFileType::from_path(file) == AudioFileType::Adts {
         return JsonFileResult {
             file: file.display().to_string(),
             status: Some(FileStatus::Info),
