@@ -2427,6 +2427,22 @@ fn raw_adts_reports_the_same_global_gain_range_as_max_amplitude() {
     assert_eq!(labeled_value(&info, "Min mp3 global gain field:"), min);
 }
 
+/// Issue #529: default `-o json` info ran the MP3 scanner on raw ADTS. The
+/// record matches the one an M4A gets.
+#[test]
+fn raw_adts_json_info_matches_m4a() {
+    let album = TempAlbum::new(&["test_adts.aac", "test_aac.m4a"]);
+    let [adts, m4a] = [0, 1].map(|i| {
+        let out = run(&["-o", "json", album.files[i].to_str().unwrap()]);
+        assert!(out.status.success(), "{}", stdout_of(&out));
+        let mut record = json_of(&out)["files"][0].clone();
+        record.as_object_mut().unwrap().remove("file");
+        record
+    });
+    assert_eq!(adts["status"], "info");
+    assert_eq!(adts, m4a);
+}
+
 /// The apply/undo round trip on a raw ADTS stream: the gain lands in the
 /// bitstream, the undo info lands in ID3v2 (there is no `moov` to hold the
 /// freeform atoms the M4A path uses), and `-u` restores the audio bytes
